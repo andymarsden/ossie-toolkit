@@ -1,0 +1,120 @@
+status: proposed
+style: dimensional-model
+source: existing CSV aggregate structure
+
+dimensions:
+  - name: dim_reporting_period
+    purpose: Identifies academic census periods and terms.
+    grain: One academic period and term.
+    primary_key: ReportingPeriodKey
+    foreign_keys: []
+    scd: "Type 1; reporting-period values are stable source labels"
+    unknown_member:
+      key: -1
+      academic_period_code: UNKNOWN
+      census_term: UNKNOWN
+    columns:
+      - name: ReportingPeriodKey
+        datatype: bigint
+        source: surrogate
+      - name: AcademicPeriodCode
+        datatype: varchar(6)
+        source: time_period
+      - name: CensusTerm
+        datatype: varchar(20)
+        source: time_identifier
+      - name: AcademicPeriodDisplay
+        datatype: varchar(20)
+        transformation: "Derived display label from AcademicPeriodCode; not a separate source authority"
+      - name: SourceRowCount
+        datatype: int
+        transformation: "Informational count of source rows for reconciliation"
+
+  - name: dim_geography
+    purpose: Identifies National, Regional and Local-authority reporting geography.
+    grain: One unique reporting geography at a supported level.
+    primary_key: ReportingGeographyKey
+    foreign_keys: []
+    scd: "Type 1; source labels only; no approved boundary history"
+    unknown_member:
+      key: -1
+      country_code: UNKNOWN
+      region_code: UNKNOWN
+      new_la_code: UNKNOWN
+    columns:
+      - name: ReportingGeographyKey
+        datatype: bigint
+        source: surrogate
+      - name: GeographicLevel
+        datatype: varchar(20)
+        source: geographic_level
+      - name: CountryCode
+        datatype: varchar(20)
+        source: country_code
+      - name: CountryName
+        datatype: varchar(100)
+        source: country_name
+      - name: RegionCode
+        datatype: varchar(20)
+        source: region_code
+        null_rule: "NULL for National"
+      - name: RegionName
+        datatype: varchar(100)
+        source: region_name
+        null_rule: "NULL for National"
+      - name: OldLACode
+        datatype: varchar(20)
+        source: old_la_code
+        null_rule: "NULL outside Local authority"
+      - name: NewLACode
+        datatype: varchar(20)
+        source: new_la_code
+        null_rule: "NULL outside Local authority"
+      - name: LAName
+        datatype: varchar(150)
+        source: la_name
+        null_rule: "NULL outside Local authority"
+
+  - name: dim_breakdown
+    purpose: Conforms sex, year-group and reason breakdown categories.
+    grain: One breakdown topic/category pair.
+    primary_key: BreakdownKey
+    foreign_keys: []
+    scd: "Type 1; source labels"
+    unknown_member:
+      key: -1
+      topic: UNKNOWN
+      category: UNKNOWN
+    columns:
+      - name: BreakdownKey
+        datatype: bigint
+        source: surrogate
+      - name: BreakdownTopic
+        datatype: varchar(30)
+        source: breakdown_topic
+      - name: BreakdownCategory
+        datatype: varchar(150)
+        source: breakdown
+
+  - name: dim_suppression_status
+    purpose: Preserves source status and prevents low/x/z values being mistaken for numeric data.
+    grain: One status code.
+    primary_key: SuppressionStatusKey
+    foreign_keys: []
+    scd: "Type 1"
+    rows:
+      - key: 1
+        code: numeric
+        meaning: Source value parsed as numeric
+      - key: 2
+        code: low
+        meaning: Positive value rounds to zero
+      - key: 3
+        code: unavailable
+        meaning: x in source
+      - key: 4
+        code: not_applicable
+        meaning: z in source
+      - key: -1
+        code: unknown
+        meaning: Unclassified or loading error

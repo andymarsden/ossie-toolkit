@@ -1,2 +1,74 @@
-# Toolkit supplemental metadata, not OSSIE. Reference supported semantic expressions.
-metrics: []
+# Toolkit supplemental metric metadata, not OSSIE.
+# The OSSIE semantic model is authoritative for expressions.
+metrics:
+  - metric_id: MET-001
+    name: published_ehe_census_count
+    business_name: Published EHE census count
+    definition: Published number of EHE children on census date.
+    semantic_expression_reference: "ehe_census_observation.published_ehe_census_count"
+    grain: One reporting term, reporting geography and breakdown category
+    population: Compulsory-school-age children reported as electively home educated in England
+    aggregation: SUM of numeric `ehe_census_count`; source-level sum only where compatible
+    unit: Children
+    date_basis: Census date for the source term
+    filters: Optional geographic level, geography, period, breakdown topic/category
+    null_low_zero_handling: low, x and z are not numeric; numeric field is NULL and status field identifies source meaning
+    rounding: National nearest 100; regional/local-authority nearest 10
+    desired_direction: neutral
+    evidence:
+      - "projects/ehe/inputs/datasets/ehe_census.csv (child_count)"
+      - "projects/ehe/inputs/reference/data-guidance.txt"
+      - "DfE methodology data-processing and rounding sections"
+    status: confirmed_source_metric
+    limitations:
+      - Values may be uprated at national/regional level.
+      - Component values may not sum to totals.
+      - Not child-level or person-level data.
+
+  - metric_id: MET-002
+    name: published_ehe_census_percentage
+    business_name: Published EHE census percentage
+    definition: Published whole-number percentage of EHE children represented by a breakdown category.
+    semantic_expression_reference: "ehe_census_observation.ehe_census_percent"
+    grain: One reporting term, reporting geography and breakdown category
+    population: EHE children in the applicable breakdown
+    aggregation: Published value; not to be recalculated from counts
+    unit: Percent
+    date_basis: Census date for the source term
+    filters: Geographic level, geography, period, breakdown topic/category
+    null_low_zero_handling: low, x and z are NULL-like or status-coded rather than zero
+    rounding: Whole number
+    desired_direction: neutral
+    evidence:
+      - "projects/ehe/inputs/datasets/ehe_census.csv (child_percent)"
+      - "DfE guidance and methodology rounding sections"
+    status: confirmed_source_metric
+    limitations:
+      - Published component percentages may not sum to 100.
+      - Denominator and recalculation logic are not present in the CSV.
+
+  - metric_id: MET-003
+    name: published_ehe_census_rate_per_100
+    business_name: Published EHE rate per 100
+    definition: Published EHE rate per 100 children aged 5 to 16 in England.
+    semantic_expression_reference: "ehe_census_observation.ehe_census_rate_per_100"
+    grain: One reporting term and reporting geography; source also contains breakdown rows where supplied
+    population: Children aged 5 to 16 in England
+    numerator: Published EHE count
+    denominator: ONS mid-year population estimate for children aged 5 to 16 in England
+    aggregation: Published value; not to be recalculated
+    unit: EHE children per 100 comparable children
+    date_basis: Census date term with corresponding ONS population basis
+    filters: Geographic level and geography
+    null_low_zero_handling: x, low or z are represented through status and numeric field is NULL
+    rounding: One decimal place
+    desired_direction: neutral
+    evidence:
+      - "projects/ehe/inputs/datasets/ehe_census.csv (rate_per_100)"
+      - "DfE methodology rate-of-EHE section"
+      - "ONS mid-year population-estimates link named in the methodology"
+    status: confirmed_source_metric_formula_context
+    limitations:
+      - The ONS denominator dataset is not supplied.
+      - Uprating/audit fields are absent.
+      - The rate must not be independently reconstructed from this CSV alone.

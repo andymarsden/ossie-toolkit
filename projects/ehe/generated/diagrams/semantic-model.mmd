@@ -1,0 +1,17 @@
+flowchart LR
+  SRC[Existing CSV<br/>ehe_census.csv] --> OBS[ehe_census_observation]
+
+  OBS --> PERIOD[Reporting period<br/>time_period + time_identifier]
+  OBS --> GEO[Reporting geography<br/>level + country + region + LA]
+  OBS --> TOPIC[Breakdown topic<br/>breakdown_topic]
+  OBS --> CATEGORY[Breakdown category<br/>breakdown]
+
+  OBS --> COUNT[Published count<br/>ehe_census_count]
+  OBS --> PCT[Published percentage<br/>ehe_census_percent]
+  OBS --> RATE[Published rate per 100<br/>ehe_census_rate_per_100]
+  OBS --> CS[Count status<br/>low/unavailable/not_applicable/numeric]
+  OBS --> PS[Percentage status]
+  OBS --> RS[Rate status]
+
+  PERIOD -. independent repeated snapshot .-> OBS
+  GEO -. national / regional / local authority .-> OBS

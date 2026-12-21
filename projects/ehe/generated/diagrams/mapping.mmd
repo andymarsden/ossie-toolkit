@@ -1,0 +1,27 @@
+flowchart LR
+  ONT[Ontology: EHE]
+  SEM[Semantic model: ehe_census]
+
+  ONT --> MAP[mapping.yaml]
+  SEM --> MAP
+
+  MAP --> P[ReportingPeriod]
+  MAP --> G[ReportingGeography]
+  MAP --> C[Country / Region / LocalAuthority]
+  MAP --> BT[BreakdownTopic]
+  MAP --> BC[BreakdownCategory]
+  MAP --> O[EHECensusObservation]
+  MAP --> M1[PublishedEHECount]
+  MAP --> M2[PublishedEHEPercentage]
+  MAP --> M3[PublishedEHERate]
+  MAP --> S[SuppressionState]
+
+  P -. time_period + time_identifier .-> SEM
+  G -. geographic_level + geography fields .-> SEM
+  BT -. breakdown_topic .-> SEM
+  BC -. breakdown_topic + breakdown_category .-> SEM
+  O -. EHE_CENSUS_OBSERVATION keys .-> SEM
+  M1 -. ehe_census_count .-> SEM
+  M2 -. ehe_census_percent .-> SEM
+  M3 -. ehe_census_rate_per_100 .-> SEM
+  S -. *_status fields .-> SEM

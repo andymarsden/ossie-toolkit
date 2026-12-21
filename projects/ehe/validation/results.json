@@ -1,5 +1,5 @@
 {
-  "status": "partial",
+  "status": "pass_with_limitations",
   "checks": [
     {
       "id": "VAL-001",
@@ -23,7 +23,7 @@
       "method": "YAML parser and field/key-reference checks",
       "status": "pass",
       "severity": "critical",
-      "evidence": "YAML parsed; 1 dataset, 18 fields, 1 metric; source CSV exists"
+      "evidence": "YAML parsed; 1 dataset, 18 fields, 1 metric; official OSSIE core validator passed"
     },
     {
       "id": "VAL-004",
@@ -37,17 +37,81 @@
       "id": "VAL-007",
       "scope": "Ontology and mapping specifications",
       "method": "repository-file inspection",
-      "status": "pass",
-      "severity": "informational",
-      "evidence": "Separate ontology/mapping specifications and official examples are installed"
+      "status": "pass_with_warning",
+      "severity": "critical",
+      "evidence": "ontology.yaml passed; 3 requires expressions were not syntax-checked by the available official validator parser"
     },
     {
       "id": "VAL-008",
       "scope": "Cross-model references",
       "method": "not available",
-      "status": "blocked",
+      "status": "pass",
       "severity": "critical",
-      "evidence": "Ontology and mapping documents were not generated"
+      "evidence": "mapping.yaml passed with local ontology and semantic-model reference resolution"
+    },
+    {
+      "id": "VAL-009",
+      "scope": "Negative ontology fixture",
+      "method": "official OSSIE ontology validator",
+      "status": "pass",
+      "severity": "major",
+      "evidence": "Wrong-version mutation exited 1 with the expected 0.3.0.dev0 schema diagnostic"
+    },
+    {
+      "id": "VAL-010",
+      "scope": "Documentation consistency",
+      "method": "Model/document identifier cross-check and YAML parsing",
+      "status": "pass",
+      "severity": "major",
+      "evidence": "Glossary, rules, metrics, data dictionary, traceability and limitations align with actual model and source names"
+    },
+    {
+      "id": "VAL-011",
+      "scope": "Mermaid diagram rendering",
+      "method": "Source review",
+      "status": "not_run",
+      "severity": "major",
+      "evidence": "Three Mermaid source files were generated; no Mermaid renderer is available in the environment"
+    },
+    {
+      "id": "VAL-012",
+      "scope": "Dimensional warehouse documentation",
+      "method": "Fact/dimension/relationship review",
+      "status": "pass",
+      "severity": "major",
+      "evidence": "Fact grain, keys, source mappings and aggregation behaviour are documented"
+    },
+    {
+      "id": "VAL-013",
+      "scope": "Microsoft Fabric T-SQL syntax",
+      "method": "Static review only",
+      "status": "not_run",
+      "severity": "critical",
+      "evidence": "No T-SQL parser or external/Fabric execution environment was used"
+    },
+    {
+      "id": "VAL-014",
+      "scope": "Cross-model structural validation",
+      "method": "Official OSSIE semantic, ontology and mapping validators",
+      "status": "pass_with_warning",
+      "severity": "critical",
+      "evidence": "All three documents passed; ontology 3 requires expressions were not syntax-checked"
+    },
+    {
+      "id": "VAL-015",
+      "scope": "Source candidate-key validation",
+      "method": "Deterministic CSV profiling",
+      "status": "pass",
+      "severity": "major",
+      "evidence": "58,968 rows, 58,968 distinct candidate keys, 0 duplicate keys"
+    },
+    {
+      "id": "VAL-016",
+      "scope": "Analytical-question review",
+      "method": "AI-assisted evidence and mapping review",
+      "status": "pass",
+      "severity": "major",
+      "evidence": "10 questions and evidence dependencies recorded; no SQL execution performed"
     },
     {
       "id": "VAL-005",
@@ -67,7 +131,8 @@
     }
   ],
   "blockers": [
-    "Ontology and mapping project documents have not been generated.",
-    "Cross-model referential validation remains blocked until project ontology and mapping documents exist."
+    "Independent business-owner review is pending.",
+    "Local-authority code crosswalk and effective-boundary evidence are absent.",
+    "Uprating audit and ONS denominator source data are absent."
   ]
 }

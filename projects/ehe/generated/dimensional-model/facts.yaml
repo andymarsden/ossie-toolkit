@@ -1,0 +1,62 @@
+status: proposed
+style: dimensional-model
+
+facts:
+  - name: fact_ehe_census_snapshot
+    purpose: Stores published EHE census observations for a term, geography and breakdown.
+    business_process: DfE published EHE census reporting.
+    fact_type: Periodic snapshot
+    grain: >-
+      One row per ReportingPeriodKey, ReportingGeographyKey and BreakdownKey.
+    primary_natural_key:
+      - ReportingPeriodKey
+      - ReportingGeographyKey
+      - BreakdownKey
+    foreign_keys:
+      - ReportingPeriodKey -> dim_reporting_period.ReportingPeriodKey
+      - ReportingGeographyKey -> dim_geography.ReportingGeographyKey
+      - BreakdownKey -> dim_breakdown.BreakdownKey
+      - CountStatusKey -> dim_suppression_status.SuppressionStatusKey
+      - PercentStatusKey -> dim_suppression_status.SuppressionStatusKey
+      - RateStatusKey -> dim_suppression_status.SuppressionStatusKey
+    columns:
+      - name: ReportingPeriodKey
+        datatype: bigint
+        source: dim_reporting_period derived
+      - name: ReportingGeographyKey
+        datatype: bigint
+        source: dim_geography derived
+      - name: BreakdownKey
+        datatype: bigint
+        source: dim_breakdown derived
+      - name: PublishedCount
+        datatype: bigint
+        source: child_count
+        null_rule: NULL for low, x or z
+      - name: PublishedPercent
+        datatype: decimal(5,2)
+        source: child_percent
+        null_rule: NULL for low, x or z
+      - name: PublishedRatePer100
+        datatype: decimal(9,7)
+        source: rate_per_100
+        null_rule: NULL for low, x or z
+      - name: CountStatusKey
+        datatype: int
+        source: child_count token
+      - name: PercentStatusKey
+        datatype: int
+        source: child_percent token
+      - name: RateStatusKey
+        datatype: int
+        source: rate_per_100 token
+      - name: SourceRowHash
+        datatype: varchar(64)
+        source: derived deterministic reconciliation aid
+      - name: LoadTimestampUtc
+        datatype: datetime2(3)
+        source: warehouse load audit
+    measure_aggregation:
+      PublishedCount: "Additive only within compatible reporting level and period; never mix geographic levels"
+      PublishedPercent: "Non-additive published value"
+      PublishedRatePer100: "Non-additive published value"

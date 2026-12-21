@@ -1,12 +1,11 @@
 ## Generated model
 
-- `semantic-model.yaml`: generated from the available OSSIE 0.3.0.dev0 core
-  specification and the approved EHE source analysis.
+## Generated documents
 
-This is a partial OSSIE package. The requested business ontology and
-ontology-to-semantic-model mapping are not generated because the local snapshot
-does not contain the separate ontology and mapping specifications.
+- `semantic-model.yaml`: OSSIE 0.3.0.dev0 core semantic model.
+- `ontology.yaml`: OSSIE 0.3.0.dev0 business ontology.
+- `mapping.yaml`: OSSIE 0.3.0.dev0 ontology-to-semantic-model mapping.
 
-The semantic model describes the existing CSV as an aggregate source, not as a
-proposed warehouse. Suppression codes are retained and numeric fields are NULL
-for `low`, `x` and `z`.
+The documents describe the existing CSV as an aggregate census source, not as
+a child-level dataset or a proposed warehouse. Suppression codes are retained;
+numeric fields are NULL for `low`, `x` and `z`.

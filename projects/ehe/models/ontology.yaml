@@ -1,0 +1,353 @@
+version: 0.3.0.dev0
+name: EHE
+description: >-
+  Business ontology for aggregate Elective Home Education census observations
+  published for England.
+ai_context:
+  instructions: >-
+    This ontology describes published aggregate census observations, not
+    individual children. It distinguishes EHE from EOTAS and CME. Repeated
+    census terms are observations over time, not person-level transitions.
+  evidence:
+    - projects/ehe/inputs/datasets/ehe_census.csv
+    - projects/ehe/inputs/reference/data-guidance.txt
+    - projects/ehe/inputs/reference/web-sources.md
+    - https://explore-education-statistics.service.gov.uk/find-statistics/elective-home-education/2025-26-autumn-term#content
+    - https://explore-education-statistics.service.gov.uk/methodology/elective-home-education
+concepts:
+  - name: EHEPopulation
+    type: EntityType
+    description: >-
+      Compulsory-school-age children reported as electively home educated in
+      England, excluding Education Otherwise Than at a School and Children
+      Missing Education.
+    identify_by: [name]
+    relationships:
+      - name: name
+        roles:
+          - concept: EHEPopulationName
+        verbalizes:
+          - '{EHEPopulation} is identified by {EHEPopulationName}'
+        multiplicity: OneToOne
+    annotations:
+      source_evidence:
+        - "DfE methodology definition of elective home education"
+        - "DfE methodology distinction from EOTAS and CME"
+
+  - name: EHEPopulationName
+    type: ValueType
+    extends: [String]
+
+  - name: ReportingPeriod
+    type: EntityType
+    description: >-
+      An academic reporting period and census term, identified by time_period
+      and time_identifier.
+    identify_by: [academic_period, term]
+    relationships:
+      - name: academic_period
+        roles:
+          - concept: AcademicPeriodCode
+        verbalizes:
+          - '{ReportingPeriod} has academic period {AcademicPeriodCode}'
+        multiplicity: OneToOne
+      - name: term
+        roles:
+          - concept: CensusTerm
+        verbalizes:
+          - '{ReportingPeriod} has census term {CensusTerm}'
+        multiplicity: OneToOne
+    annotations:
+      source_evidence:
+        - "source columns: time_period and time_identifier"
+        - "observed academic periods: 202223, 202324, 202425, 202526"
+        - "observed terms: Autumn term, Spring term, Summer term"
+
+  - name: AcademicPeriodCode
+    type: ValueType
+    extends: [String]
+    description: Six-digit academic reporting-period identifier.
+
+  - name: CensusTerm
+    type: ValueType
+    extends: [String]
+    description: Autumn, Spring or Summer census term.
+
+  - name: ReportingGeography
+    type: EntityType
+    description: >-
+      National, regional or local-authority geography at which a census
+      observation is reported.
+    identify_by: [geographic_level]
+    relationships:
+      - name: geographic_level
+        roles:
+          - concept: GeographicLevel
+        verbalizes:
+          - '{ReportingGeography} has geographic level {GeographicLevel}'
+        multiplicity: OneToOne
+      - name: located_in_country
+        roles:
+          - concept: Country
+        verbalizes:
+          - '{ReportingGeography} is located in {Country}'
+        multiplicity: ManyToOne
+      - name: in_region
+        roles:
+          - concept: Region
+        verbalizes:
+          - '{ReportingGeography} is in {Region}'
+        multiplicity: ManyToOne
+      - name: at_local_authority
+        roles:
+          - concept: LocalAuthority
+        verbalizes:
+          - '{ReportingGeography} is at {LocalAuthority}'
+        multiplicity: ManyToOne
+    annotations:
+      source_evidence:
+        - "source column: geographic_level"
+        - "source geography columns: country_code, region_code, new_la_code"
+
+  - name: GeographicLevel
+    type: ValueType
+    extends: [String]
+    requires:
+      - "GeographicLevel == 'National' OR GeographicLevel == 'Regional' OR GeographicLevel == 'Local authority'"
+
+  - name: Country
+    type: EntityType
+    description: Country that provides the reporting population.
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: CountryCode
+        verbalizes:
+          - '{Country} is identified by {CountryCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: CountryName
+        verbalizes:
+          - '{Country} is named {CountryName}'
+        multiplicity: OneToOne
+
+  - name: CountryCode
+    type: ValueType
+    extends: [String]
+  - name: CountryName
+    type: ValueType
+    extends: [String]
+
+  - name: Region
+    type: EntityType
+    description: DfE reporting region or London subdivision.
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: RegionCode
+        verbalizes:
+          - '{Region} is identified by {RegionCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: RegionName
+        verbalizes:
+          - '{Region} is named {RegionName}'
+        multiplicity: OneToOne
+
+  - name: RegionCode
+    type: ValueType
+    extends: [String]
+  - name: RegionName
+    type: ValueType
+    extends: [String]
+
+  - name: LocalAuthority
+    type: EntityType
+    description: >-
+      Local authority represented in the source. The new LA code is used for
+      mapping, but stable cross-period identity requires an authoritative code
+      crosswalk.
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: LocalAuthorityCode
+        verbalizes:
+          - '{LocalAuthority} is identified by {LocalAuthorityCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: LocalAuthorityName
+        verbalizes:
+          - '{LocalAuthority} is named {LocalAuthorityName}'
+        multiplicity: OneToOne
+      - name: in_region
+        roles:
+          - concept: Region
+        verbalizes:
+          - '{LocalAuthority} is in {Region}'
+        multiplicity: ManyToOne
+    annotations:
+      unresolved:
+        - "authoritative local-authority code crosswalk and effective boundaries"
+
+  - name: LocalAuthorityCode
+    type: ValueType
+    extends: [String]
+  - name: LocalAuthorityName
+    type: ValueType
+    extends: [String]
+
+  - name: BreakdownTopic
+    type: EntityType
+    description: Characteristic topic used for an EHE breakdown.
+    identify_by: [name]
+    relationships:
+      - name: name
+        roles:
+          - concept: BreakdownTopicName
+        verbalizes:
+          - '{BreakdownTopic} is identified by {BreakdownTopicName}'
+        multiplicity: OneToOne
+
+  - name: BreakdownTopicName
+    type: ValueType
+    extends: [String]
+    requires:
+      - "BreakdownTopicName == 'Total' OR BreakdownTopicName == 'Sex' OR BreakdownTopicName == 'Year group' OR BreakdownTopicName == 'Reason'"
+
+  - name: BreakdownCategory
+    type: EntityType
+    description: A category within a breakdown topic.
+    identify_by: [topic, name]
+    relationships:
+      - name: topic
+        roles:
+          - concept: BreakdownTopic
+        verbalizes:
+          - '{BreakdownCategory} belongs to {BreakdownTopic}'
+        multiplicity: ManyToOne
+      - name: name
+        roles:
+          - concept: BreakdownCategoryName
+        verbalizes:
+          - '{BreakdownCategory} is named {BreakdownCategoryName}'
+        multiplicity: ManyToOne
+
+  - name: BreakdownCategoryName
+    type: ValueType
+    extends: [String]
+
+  - name: SuppressionState
+    type: ValueType
+    extends: [String]
+    description: >-
+      Source state for a measure: low, unavailable or not applicable.
+    requires:
+      - "SuppressionState == 'low' OR SuppressionState == 'unavailable' OR SuppressionState == 'not_applicable'"
+    annotations:
+      source_evidence:
+        - "low: positive figure rounds to zero"
+        - "x: data unavailable"
+        - "z: data not applicable"
+
+  - name: PublishedEHECount
+    type: ValueType
+    extends: [Integer]
+    description: Published rounded EHE census count on census date.
+
+  - name: PublishedEHEPercentage
+    type: ValueType
+    extends: [Decimal]
+    description: Published rounded percentage of EHE children in a breakdown.
+
+  - name: PublishedEHERate
+    type: ValueType
+    extends: [Decimal]
+    description: Published EHE rate per 100 children aged 5 to 16.
+
+  - name: EHECensusObservation
+    type: EntityType
+    description: >-
+      One published aggregate observation for one census period, reporting
+      geography and breakdown category.
+    identify_by: [recorded_in, reported_at, classified_by]
+    relationships:
+      - name: recorded_in
+        roles:
+          - concept: ReportingPeriod
+        verbalizes:
+          - '{EHECensusObservation} is recorded in {ReportingPeriod}'
+        multiplicity: ManyToOne
+      - name: reported_at
+        roles:
+          - concept: ReportingGeography
+        verbalizes:
+          - '{EHECensusObservation} is reported at {ReportingGeography}'
+        multiplicity: ManyToOne
+      - name: classified_by
+        roles:
+          - concept: BreakdownCategory
+        verbalizes:
+          - '{EHECensusObservation} is classified by {BreakdownCategory}'
+        multiplicity: ManyToOne
+      - name: has_population
+        roles:
+          - concept: EHEPopulation
+        verbalizes:
+          - '{EHECensusObservation} has population {EHEPopulation}'
+        multiplicity: ManyToOne
+      - name: has_count
+        roles:
+          - concept: PublishedEHECount
+        verbalizes:
+          - '{EHECensusObservation} has published count {PublishedEHECount}'
+        multiplicity: ManyToOne
+      - name: has_percentage
+        roles:
+          - concept: PublishedEHEPercentage
+        verbalizes:
+          - '{EHECensusObservation} has published percentage {PublishedEHEPercentage}'
+        multiplicity: ManyToOne
+      - name: has_rate
+        roles:
+          - concept: PublishedEHERate
+        verbalizes:
+          - '{EHECensusObservation} has published rate {PublishedEHERate}'
+        multiplicity: ManyToOne
+      - name: count_status
+        roles:
+          - concept: SuppressionState
+        verbalizes:
+          - '{EHECensusObservation} has count suppression state {SuppressionState}'
+        multiplicity: ManyToOne
+      - name: percentage_status
+        roles:
+          - concept: SuppressionState
+        verbalizes:
+          - '{EHECensusObservation} has percentage suppression state {SuppressionState}'
+        multiplicity: ManyToOne
+      - name: rate_status
+        roles:
+          - concept: SuppressionState
+        verbalizes:
+          - '{EHECensusObservation} has rate suppression state {SuppressionState}'
+        multiplicity: ManyToOne
+    annotations:
+      grain:
+        - "time_period"
+        - "time_identifier"
+        - "geographic_level"
+        - "country_code"
+        - "region_code"
+        - "old_la_code"
+        - "new_la_code"
+        - "breakdown_topic"
+        - "breakdown_category"
+      source_evidence:
+        - "projects/ehe/inputs/datasets/ehe_census.csv"
+        - "projects/ehe/analysis/data-profile.json"

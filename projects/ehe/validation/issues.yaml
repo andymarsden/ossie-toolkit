@@ -7,7 +7,7 @@ issues:
     description: "Reference setup was verified and approved by Andy Marsden."
     evidence:
       - "reference/ossie/0.3.0.dev0/snapshot/ contains the core, ontology and mapping specifications"
-      - "reference-lock.json identifies commit ac32edbe3ba1a3c888a22d1eb8a8268a85307860 and status verified_pending_approval"
+      - "reference-lock.json identifies commit ac32edbe3ba1a3c888a22d1eb8a8268a85307860 and status reviewed"
   - id: ISS-002
     scope: ossie-validation
     severity: critical
@@ -16,5 +16,30 @@ issues:
   - id: ISS-003
     scope: ossie-ontology-mapping
     severity: critical
-    status: blocked
-    description: "Ontology and ontology-to-semantic-model mapping specifications were not present, so those documents were not generated."
+    status: resolved
+    description: "Ontology and ontology-to-semantic-model mapping documents were generated and validated."
+  - id: ISS-004
+    scope: ehe-business-review
+    severity: major
+    status: open
+    description: "Named business owners/reviewers have not confirmed concepts, mappings and metric interpretation."
+  - id: ISS-005
+    scope: ehe-geography
+    severity: major
+    status: open
+    description: "An authoritative local-authority code crosswalk and effective-boundary evidence are absent."
+  - id: ISS-006
+    scope: fabric-tsql
+    severity: critical
+    status: open
+    description: "Proposed Fabric Warehouse T-SQL has not been syntax-tested or executed."
+  - id: ISS-007
+    scope: ehe-ontology-expressions
+    severity: major
+    status: open
+    description: "The official validator could not syntax-check 3 ontology requires expressions."
+  - id: ISS-008
+    scope: ehe-annual-cumulative
+    severity: major
+    status: open
+    description: "The cumulative academic-year EHE population question is not supported by the supplied CSV."

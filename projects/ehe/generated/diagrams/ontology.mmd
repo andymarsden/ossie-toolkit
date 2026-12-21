@@ -1,0 +1,29 @@
+flowchart TD
+  POP[EHEPopulation]
+  OBS[EHECensusObservation]
+  PERIOD[ReportingPeriod]
+  GEO[ReportingGeography]
+  COUNTRY[Country]
+  REGION[Region - inferred hierarchy]
+  LA[LocalAuthority]
+  TOPIC[BreakdownTopic]
+  CATEGORY[BreakdownCategory]
+  COUNT[PublishedEHECount]
+  PCT[PublishedEHEPercentage]
+  RATE[PublishedEHERate]
+  STATE[SuppressionState]
+
+  PERIOD --> OBS
+  GEO --> OBS
+  CATEGORY --> OBS
+  POP --> OBS
+  OBS --> COUNT
+  OBS --> PCT
+  OBS --> RATE
+  OBS --> STATE
+  COUNTRY -. proposed .-> REGION
+  REGION -. proposed .-> LA
+  GEO --> COUNTRY
+  GEO -. optional .-> REGION
+  GEO -. optional .-> LA
+  TOPIC --> CATEGORY

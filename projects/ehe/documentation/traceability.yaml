@@ -1,2 +1,62 @@
 # Toolkit-owned evidence index, not OSSIE.
-links: []
+links:
+  - id: TR-001
+    target: "EHEPopulation"
+    target_type: ontology_concept
+    source: "https://explore-education-statistics.service.gov.uk/methodology/elective-home-education"
+    locator: "Definition section"
+    confidence: confirmed
+  - id: TR-002
+    target: "EHECensusObservation"
+    target_type: ontology_concept
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "58,968-row source profile and candidate-key grain"
+    confidence: confirmed
+  - id: TR-003
+    target: "ReportingPeriod"
+    target_type: ontology_concept
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "time_period; time_identifier"
+    confidence: confirmed
+  - id: TR-004
+    target: "ReportingGeography"
+    target_type: ontology_concept
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "geographic_level; country_code; region_code; old_la_code; new_la_code"
+    confidence: confirmed
+  - id: TR-005
+    target: "PublishedEHECount"
+    target_type: ontology_value_type
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "child_count"
+    confidence: confirmed
+  - id: TR-006
+    target: "PublishedEHEPercentage"
+    target_type: ontology_value_type
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "child_percent"
+    confidence: confirmed
+  - id: TR-007
+    target: "PublishedEHERate"
+    target_type: ontology_value_type
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "rate_per_100"
+    confidence: confirmed_source_metric
+  - id: TR-008
+    target: "EHECensusCount rounding"
+    target_type: business_rule
+    source: "projects/ehe/inputs/reference/data-guidance.txt"
+    locator: "File formats and conventions"
+    confidence: confirmed
+  - id: TR-009
+    target: "Uprating"
+    target_type: business_rule
+    source: "DfE methodology"
+    locator: "Data processing; Uprating"
+    confidence: confirmed_methodology; source-audit-data missing
+  - id: TR-010
+    target: "Local-authority cross-period identity"
+    target_type: unresolved_dimension
+    source: "projects/ehe/inputs/datasets/ehe_census.csv"
+    locator: "old_la_code; new_la_code"
+    confidence: inferred_unresolved

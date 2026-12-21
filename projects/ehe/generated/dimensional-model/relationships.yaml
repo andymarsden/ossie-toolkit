@@ -1,0 +1,27 @@
+status: proposed
+
+relationships:
+  - name: fact_period
+    from: fact_ehe_census_snapshot.ReportingPeriodKey
+    to: dim_reporting_period.ReportingPeriodKey
+    cardinality: ManyToOne
+  - name: fact_geography
+    from: fact_ehe_census_snapshot.ReportingGeographyKey
+    to: dim_geography.ReportingGeographyKey
+    cardinality: ManyToOne
+  - name: fact_breakdown
+    from: fact_ehe_census_snapshot.BreakdownKey
+    to: dim_breakdown.BreakdownKey
+    cardinality: ManyToOne
+  - name: fact_count_status
+    from: fact_ehe_census_snapshot.CountStatusKey
+    to: dim_suppression_status.SuppressionStatusKey
+    cardinality: ManyToOne
+  - name: fact_percent_status
+    from: fact_ehe_census_snapshot.PercentStatusKey
+    to: dim_suppression_status.SuppressionStatusKey
+    cardinality: ManyToOne
+  - name: fact_rate_status
+    from: fact_ehe_census_snapshot.RateStatusKey
+    to: dim_suppression_status.SuppressionStatusKey
+    cardinality: ManyToOne
