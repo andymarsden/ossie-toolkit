@@ -1,0 +1,34 @@
+name: __PROJECT_SLUG__
+description: ""
+version: "0.1.0"
+status: draft
+ossie:
+  version: "0.3.0.dev0"
+  reference_lock: "../../reference/ossie/0.3.0.dev0/reference-lock.json"
+modelling:
+  approach: null # top-down, bottom-up, hybrid
+owners: []
+reviewers: []
+sources:
+  mode: files_only
+  items: []
+models:
+  ontology: models/ontology.yaml
+  semantic_model: models/semantic-model.yaml
+  mapping: models/mapping.yaml
+generation:
+  documentation: true
+  diagrams: true
+  dimensional_model: true
+  sql: true
+sql:
+  dialect: null
+  execution_enabled: false
+assumptions:
+  critical: ask_user
+  minor: document_and_continue
+validation:
+  required: [structural, referential, semantic, physical, business]
+versioning:
+  strategy: semantic
+  require_human_approval: true

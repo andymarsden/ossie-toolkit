@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+projects/*/inputs/local/
+projects/*/inputs/datasets/*
+!projects/*/inputs/datasets/README.md
+*.pem
+*.key
+.DS_Store

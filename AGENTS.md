@@ -1,0 +1,2 @@
+# Repository guidance
+Read [.github/copilot-instructions.md](.github/copilot-instructions.md) as the canonical rules for all agents. Consult the active project and relevant standards. For repeatable tasks, load the corresponding skill under .github/skills or workflow under docs/workflows. Never assume the OSSIE reference is pinned; consult its README and lock record. Do not bypass source privacy, validation or human review gates.

@@ -1,0 +1,9 @@
+{
+  "name": "@ossie-toolkit/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ossie-toolkit/core": "0.1.0"
+  }
+}

@@ -1,0 +1,10 @@
+# Toolkit-owned template; never publish with nulls.
+project: null
+version: null
+ossie_version: "0.3.0.dev0"
+ossie_commit: null
+source_git_commit: null
+approved_by: null
+approved_at: null
+files: [] # paths and actual SHA-256 digests
+validation_evidence: []

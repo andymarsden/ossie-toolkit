@@ -1,0 +1,7 @@
+{
+  "status": "not_run",
+  "checks": [],
+  "blockers": [
+    "Reference snapshot is not installed."
+  ]
+}
