@@ -5,7 +5,7 @@ metrics:
     business_definition: Number of children on child protection plans at 31 March.
     expression_reference: models/semantic-model.yaml::A4_CPP_OBSERVATION.metrics.cpp_31march_count_numeric
     expression:
-      sql: SUM(CASE WHEN cpp_31march_count NOT IN ('c','x','u') THEN CAST(cpp_31march_count AS INTEGER) ELSE NULL END)
+      sql: SUM(cpp_31march_numeric)
     grain: Reporting year, reporting geography, breakdown category, abuse type and abuse category.
     population: Published aggregate A4 observations.
     aggregation: Sum numeric source values only.
@@ -19,7 +19,7 @@ metrics:
     business_definition: Number of child protection plans starting in the reporting year.
     expression_reference: models/semantic-model.yaml::A4_CPP_OBSERVATION.metrics.cpp_started_count_numeric
     expression:
-      sql: SUM(CASE WHEN cpp_started_count NOT IN ('c','x','u') THEN CAST(cpp_started_count AS INTEGER) ELSE NULL END)
+      sql: SUM(cpp_started_numeric)
     grain: Reporting year, reporting geography, breakdown category, abuse type and abuse category.
     population: Published aggregate A4 observations.
     aggregation: Sum numeric source values only.

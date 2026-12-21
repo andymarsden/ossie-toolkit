@@ -19,12 +19,17 @@ issues:
     severity: critical
     status: blocked
     scope: physical-schema
-    description: inputs/schemas/source-schema.csv contains EHE physical tables, not A4 CPP or public.open_data_a4_cpp; actual A4 schema evidence is unavailable.
+    description: The tagged A4 schema contains no public.open_data_a4_cpp row. Raw-source nullability and live source types are unavailable.
   - id: ISSUE-005
     severity: critical
     status: not_run
     scope: sql-execution
     description: No Supabase connection or execution result was available; duplicate facts, orphan keys and live totals cannot be claimed.
+  - id: ISSUE-007
+    severity: major
+    status: fail
+    scope: silver-physical-drift
+    description: Proposed 01_silver_schema.sql adds cpp_31march_conflict_values and cpp_started_conflict_values; these columns are absent from the actual tagged A4 schema.
   - id: ISSUE-006
     severity: major
     status: approved_change

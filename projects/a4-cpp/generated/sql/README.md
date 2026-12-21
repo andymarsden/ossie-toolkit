@@ -20,7 +20,9 @@ script revokes privileges from `PUBLIC`, `anon` and `authenticated`.
 3. `ddl/03_gold_schema.sql`
 4. `transformations/04_gold_transform.sql`
 5. `validation/05_validation.sql`
-6. Optional manual live check: `validation/06_manual_physical_validation.sql`
+6. Optional manual live checks:
+   `validation/06_manual_physical_validation.sql`
+   `validation/07_manual_schema_reconciliation.sql`
 
 `build_all.sql` executes the same five scripts in order. It contains ordinary
 PostgreSQL SQL only: no `psql` meta-commands, credentials or CSV imports.

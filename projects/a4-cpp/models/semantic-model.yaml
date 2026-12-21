@@ -1,139 +1,213 @@
 version: 0.3.0.dev0
 name: a4_cpp
 description: >-
-  Child protection plan observations published in the A4 2013-2026 data
-  extract. The source is an aggregate fact and not a person-level dataset.
+  A4 child protection plan semantic model remapped to the implemented
+  a4_cpp_silver/a4_cpp_gold PostgreSQL evidence. The source grain is aggregate
+  and not person-level.
 ai_context:
   instructions: >-
-    Use the aggregate source row as one observation. Preserve c, x and u
-    states separately from numeric counts. Do not sum National, Regional and
-    Local authority observations together. Do not sum Total rows with category
-    rows or infer exact reconciliation across rounded totals.
+    Use the active Gold fact as one observation. Preserve raw count tokens and
+    suppression status separately from numeric counts. Do not sum National,
+    Regional and Local authority observations together. Do not sum Total rows
+    with category rows or infer exact reconciliation across rounded totals.
   evidence:
     - projects/a4-cpp/inputs/datasets/a4_cpp.csv
     - projects/a4-cpp/inputs/reference/data-guidance.txt
     - projects/a4-cpp/inputs/reference/web-sources.md
     - projects/a4-cpp/analysis/data-profile.json
+    - projects/a4-cpp/inputs/schemas/source-schema.csv
 datasets:
   - name: A4_CPP_OBSERVATION
-    source: projects/a4-cpp/inputs/datasets/a4_cpp.csv
-    primary_key:
-      - time_period
-      - time_identifier
-      - geographic_level
-      - country_code
-      - region_code
-      - old_la_code
-      - new_la_code
-      - la_name
-      - breakdown_topic
-      - breakdown
-      - abuse_type
-      - abuse_category
+    source: a4_cpp_gold.fact_a4_cpp_observation
+    primary_key: [source_row_key]
     unique_keys:
-      - [time_period, time_identifier, geographic_level, country_code, region_code, old_la_code, new_la_code, la_name, breakdown_topic, breakdown, abuse_type, abuse_category]
-    description: One aggregate published A4 observation.
+      - [reporting_period_key, reporting_geography_key, breakdown_key, abuse_plan_type_key, abuse_category_key]
+    description: One active aggregate published A4 observation.
     ai_context:
       instructions: >-
-        Blank geography fields are structural. Count fields contain numeric
-        values or c, x or u publication states. no implied person-level identity.
+        Filter source_present_in_current_run = true for active facts.
+        Raw count fields preserve publication tokens. Numeric fields are NULL
+        for suppressed, unavailable and low-reliability states.
     fields:
-      - name: time_period
+      - name: source_row_key
         expression:
-          sql: time_period
+          sql: source_row_key
+        datatype: String
+      - name: reporting_period_key
+        expression:
+          sql: reporting_period_key
         datatype: Integer
-        description: Reporting year.
-        dimension:
-          is_time: true
-      - name: time_identifier
+      - name: reporting_geography_key
         expression:
-          sql: time_identifier
-        datatype: String
-      - name: geographic_level
+          sql: reporting_geography_key
+        datatype: Integer
+      - name: breakdown_key
         expression:
-          sql: geographic_level
-        datatype: String
-        dimension:
-          is_time: false
-      - name: country_code
+          sql: breakdown_key
+        datatype: Integer
+      - name: abuse_plan_type_key
         expression:
-          sql: country_code
-        datatype: String
-      - name: country_name
+          sql: abuse_plan_type_key
+        datatype: Integer
+      - name: abuse_category_key
         expression:
-          sql: country_name
-        datatype: String
-      - name: region_code
+          sql: abuse_category_key
+        datatype: Integer
+      - name: cpp_31march_raw
         expression:
-          sql: region_code
+          sql: cpp_31march_raw
         datatype: String
-      - name: region_name
+      - name: cpp_31march_numeric
         expression:
-          sql: region_name
-        datatype: String
-      - name: old_la_code
+          sql: cpp_31march_numeric
+        datatype: Integer
+      - name: at31march_status_code
         expression:
-          sql: old_la_code
+          sql: at31march_status_code
         datatype: String
-      - name: new_la_code
+      - name: cpp_started_raw
         expression:
-          sql: new_la_code
+          sql: cpp_started_raw
         datatype: String
-      - name: la_name
+      - name: cpp_started_numeric
         expression:
-          sql: la_name
-        datatype: String
-      - name: breakdown_topic
+          sql: cpp_started_numeric
+        datatype: Integer
+      - name: started_status_code
         expression:
-          sql: breakdown_topic
+          sql: started_status_code
         datatype: String
-      - name: breakdown
+      - name: source_present_in_current_run
         expression:
-          sql: breakdown
-        datatype: String
-      - name: abuse_type
-        expression:
-          sql: abuse_type
-        datatype: String
-      - name: abuse_category
-        expression:
-          sql: abuse_category
-        datatype: String
-      - name: cpp_31march_count
-        expression:
-          sql: cpp_31march_count
-        datatype: String
-        description: Raw published count or c, x or u state.
-      - name: cpp_started_count
-        expression:
-          sql: cpp_started_count
-        datatype: String
-        description: Raw published count or c, x or u state.
-      - name: cpp_31march_status
-        expression:
-          sql: "CASE WHEN cpp_31march_count IN ('c','x','u') THEN CASE WHEN cpp_31march_count = 'c' THEN 'confidentiality_suppressed' WHEN cpp_31march_count = 'x' THEN 'unavailable' ELSE 'low_reliability' END ELSE 'numeric' END"
-        datatype: String
-        description: Publication state for cpp_31march_count.
-      - name: cpp_started_status
-        expression:
-          sql: "CASE WHEN cpp_started_count IN ('c','x','u') THEN CASE WHEN cpp_started_count = 'c' THEN 'confidentiality_suppressed' WHEN cpp_started_count = 'x' THEN 'unavailable' ELSE 'low_reliability' END ELSE 'numeric' END"
-        datatype: String
-        description: Publication state for cpp_started_count.
+          sql: source_present_in_current_run
+        datatype: Boolean
     metrics:
       - name: cpp_31march_count_numeric
         expression:
-          sql: "SUM(CASE WHEN cpp_31march_count NOT IN ('c','x','u') THEN CAST(cpp_31march_count AS INTEGER) ELSE NULL END)"
+          sql: "SUM(cpp_31march_numeric)"
         datatype: Integer
         display_name: Children on child protection plans at 31 March
         description: >-
-          Numeric published count on 31 March. Suppressed, unavailable and
-          low-reliability states are excluded from the numeric sum.
+          Numeric published count on 31 March. NULL states are excluded.
       - name: cpp_started_count_numeric
         expression:
-          sql: "SUM(CASE WHEN cpp_started_count NOT IN ('c','x','u') THEN CAST(cpp_started_count AS INTEGER) ELSE NULL END)"
+          sql: "SUM(cpp_started_numeric)"
         datatype: Integer
         display_name: Child protection plans starting in year
         description: >-
           Numeric published count for plans starting in the reporting year.
-          Suppressed, unavailable and low-reliability states are excluded from
-          the numeric sum.
+          NULL states are excluded.
+
+  - name: REPORTING_PERIOD
+    source: a4_cpp_gold.dim_reporting_period
+    primary_key: [reporting_period_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: reporting_period_key
+        expression: {sql: reporting_period_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: time_period
+        expression: {sql: time_period}
+        datatype: Integer
+        dimension: {is_time: true}
+      - name: time_identifier
+        expression: {sql: time_identifier}
+        datatype: String
+
+  - name: GEOGRAPHY
+    source: a4_cpp_gold.dim_geography
+    primary_key: [reporting_geography_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: reporting_geography_key
+        expression: {sql: reporting_geography_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: geographic_level
+        expression: {sql: geographic_level}
+        datatype: String
+      - name: country_code
+        expression: {sql: country_code}
+        datatype: String
+      - name: country_name
+        expression: {sql: country_name}
+        datatype: String
+      - name: region_code
+        expression: {sql: region_code}
+        datatype: String
+      - name: region_name
+        expression: {sql: region_name}
+        datatype: String
+      - name: old_la_code
+        expression: {sql: old_la_code}
+        datatype: String
+      - name: new_la_code
+        expression: {sql: new_la_code}
+        datatype: String
+      - name: la_name
+        expression: {sql: la_name}
+        datatype: String
+
+  - name: BREAKDOWN
+    source: a4_cpp_gold.dim_breakdown
+    primary_key: [breakdown_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: breakdown_key
+        expression: {sql: breakdown_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: breakdown_topic
+        expression: {sql: breakdown_topic}
+        datatype: String
+      - name: breakdown
+        expression: {sql: breakdown}
+        datatype: String
+
+  - name: ABUSE_PLAN_TYPE
+    source: a4_cpp_gold.dim_abuse_plan_type
+    primary_key: [abuse_plan_type_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: abuse_plan_type_key
+        expression: {sql: abuse_plan_type_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: abuse_type
+        expression: {sql: abuse_type}
+        datatype: String
+
+  - name: ABUSE_CATEGORY
+    source: a4_cpp_gold.dim_abuse_category
+    primary_key: [abuse_category_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: abuse_category_key
+        expression: {sql: abuse_category_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: abuse_category
+        expression: {sql: abuse_category}
+        datatype: String
+
+  - name: SUPPRESSION_STATUS
+    source: a4_cpp_gold.dim_suppression_status
+    primary_key: [suppression_status_code]
+    fields:
+      - name: suppression_status_code
+        expression: {sql: suppression_status_code}
+        datatype: String
+      - name: status_meaning
+        expression: {sql: status_meaning}
+        datatype: String
