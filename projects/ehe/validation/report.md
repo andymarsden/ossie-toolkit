@@ -20,6 +20,12 @@ Status: pass with documented limitations
 | VAL-014 | Cross-model structural validation | Official OSSIE semantic, ontology and mapping validators | All three documents passed; ontology has 3 requires expressions not syntax-checked | pass with warning | critical | automated |
 | VAL-015 | Source candidate-key validation | Deterministic CSV profiling | 58,968 rows, 58,968 distinct candidate keys, 0 duplicate keys | pass | major | automated |
 | VAL-016 | Analytical-question review | AI-assisted evidence and mapping review | 10 questions documented; no SQL execution performed | pass as AI review, not execution | major | AI-assisted |
+| VAL-017 | PostgreSQL implementation inventory | Static file and source-structure review | Individual and consolidated Silver/Gold scripts generated; no SQL executed | pass as static inventory | critical | automated |
+| VAL-018 | PostgreSQL/Supabase syntax and execution | Supabase SQL Editor execution was not performed | No parser or database execution was used | not_run | critical | automated |
+| VAL-019 | Gold-aligned OSSIE semantic model and mapping | Official OSSIE semantic and mapping validators | Gold physical references pass after review; ontology unchanged | pass with static physical limitation | critical | automated |
+| VAL-020 | PostgreSQL physical warehouse review | Static schema-to-model comparison | Missing physical columns, types, measures, relationships and fan-out risks reviewed | pass as static review | critical | AI-assisted |
+| VAL-021 | Physical warehouse execution | Supabase SQL Editor was not used | No physical pass/fail claim | not_run | critical | automated |
+| VAL-022 | 15 analytical PostgreSQL test queries | Static inventory and Gold field review | 15 numbered query files and a question catalogue generated; no SQL parser or execution used | not_run | major | automated |
 | VAL-005 | Semantic grain and aggregation | Deterministic CSV profiling and approved modelling plan | 58,968 rows; tested candidate key is unique; source analysis and plan reviewed | pass | major | not yet business-approved |
 | VAL-006 | Toolkit starter tests | `npm test` | Node test runner: 1 test passed, 0 failed | pass | informational | automated |
 
@@ -29,6 +35,7 @@ Status: pass with documented limitations
 - Independent confirmation of the local-authority code crosswalk
 - Independent reproduction of DfE uprating and denominator calculations
 - T-SQL parser/schema validation and execution against Fabric
+- PostgreSQL/Supabase parser validation and SQL Editor execution
 - Synthetic local execution of generated SQL
 - Business acceptance
 

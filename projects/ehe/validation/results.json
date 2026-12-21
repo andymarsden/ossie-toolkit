@@ -114,6 +114,54 @@
       "evidence": "10 questions and evidence dependencies recorded; no SQL execution performed"
     },
     {
+      "id": "VAL-017",
+      "scope": "PostgreSQL implementation inventory",
+      "method": "Static file and source-structure review",
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "Individual and consolidated Silver/Gold scripts generated; no SQL executed"
+    },
+    {
+      "id": "VAL-018",
+      "scope": "PostgreSQL/Supabase syntax and execution",
+      "method": "Not performed",
+      "status": "not_run",
+      "severity": "critical",
+      "evidence": "No PostgreSQL parser or Supabase SQL Editor execution was used"
+    },
+    {
+      "id": "VAL-019",
+      "scope": "Gold-aligned OSSIE semantic model and mapping",
+      "method": "Official OSSIE semantic and mapping validators",
+      "status": "pass_with_warning",
+      "severity": "critical",
+      "evidence": "Semantic model and mapping validate against OSSIE 0.3.0.dev0 after Gold physical references"
+    },
+    {
+      "id": "VAL-020",
+      "scope": "PostgreSQL physical warehouse review",
+      "method": "AI-assisted schema-to-model comparison",
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "Physical review recorded in analysis/physical-validation-review.md"
+    },
+    {
+      "id": "VAL-021",
+      "scope": "Physical warehouse execution",
+      "method": "Supabase SQL Editor not used",
+      "status": "not_run",
+      "severity": "critical",
+      "evidence": "No execution result has been supplied"
+    },
+    {
+      "id": "VAL-022",
+      "scope": "15 analytical PostgreSQL test queries",
+      "method": "Static inventory and Gold field review",
+      "status": "not_run",
+      "severity": "major",
+      "evidence": "15 numbered query files and a question catalogue were generated; no SQL parser or execution was used"
+    },
+    {
       "id": "VAL-005",
       "scope": "CSV grain and aggregation",
       "method": "deterministic CSV profiling",

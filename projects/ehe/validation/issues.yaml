@@ -43,3 +43,18 @@ issues:
     severity: major
     status: open
     description: "The cumulative academic-year EHE population question is not supported by the supplied CSV."
+  - id: ISS-009
+    scope: supabase-postgresql
+    severity: critical
+    status: open
+    description: "The generated PostgreSQL implementation has not been syntax-tested or executed in Supabase."
+  - id: ISS-010
+    scope: physical-execution
+    severity: critical
+    status: open
+    description: "Physical warehouse validation is unexecuted; no pass/fail result is available."
+  - id: ISS-011
+    scope: analytical-postgresql
+    severity: major
+    status: open
+    description: "The 15 generated PostgreSQL analytical test queries have not been syntax-tested or executed."

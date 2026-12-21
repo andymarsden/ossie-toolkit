@@ -2,321 +2,315 @@ version: 0.3.0.dev0
 name: ehe_census
 description: >-
   Elective home education census observations published for England at national,
-  regional and local-authority levels. This is an existing aggregate source
-  model, not a child-level dataset or a proposed warehouse structure.
+  regional and local-authority levels. The physical implementation uses the
+  proposed ehe_gold star schema; ehe_silver is an intermediate source-cleaning
+  layer and is not a semantic fact or dimension.
 ai_context:
   instructions: >-
-    Use this model for aggregate census observations only. The row grain is
-    reporting term, reporting geography and breakdown category. Do not interpret
-    repeated terms as person-level longitudinal observations or infer individual
-    EHE transitions. Do not sum national, regional and local-authority rows
-    together, and do not recalculate published percentages or rates without the
-    applicable denominator and rounding methodology.
+    Use the aggregate Gold fact only for published census observations. Filter
+    on geographic level before aggregating counts. Never sum National, Regional
+    and Local authority observations together. Published percentages and rates
+    are non-additive. Low, unavailable and not-applicable states are separate
+    from numeric values.
   synonyms:
     - elective home education
     - EHE
     - EHE census
   examples:
     - How many EHE children were reported in the 2025/26 Autumn term?
-    - What is the sex breakdown of EHE children by reporting geography?
+    - What is the sex breakdown of EHE children in a selected geography?
     - Which primary reasons were reported for EHE?
   evidence:
+    - public.open_data_ehe_at_census_date
     - projects/ehe/inputs/datasets/ehe_census.csv
     - projects/ehe/inputs/reference/data-guidance.txt
-    - projects/ehe/inputs/reference/web-sources.md
-    - https://explore-education-statistics.service.gov.uk/find-statistics/elective-home-education/2025-26-autumn-term#content
     - https://explore-education-statistics.service.gov.uk/methodology/elective-home-education
+    - projects/ehe/generated/sql/ddl/03_gold_schema.sql
+    - projects/ehe/generated/sql/transformations/04_gold_transform.sql
 
 datasets:
-  - name: ehe_census_observation
-    source: projects/ehe/inputs/datasets/ehe_census.csv
-    primary_key:
-      - time_period
-      - time_identifier
-      - geographic_level
-      - country_code
-      - region_code
-      - old_la_code
-      - new_la_code
-      - breakdown_topic
-      - breakdown_category
+  - name: EHE_CENSUS_OBSERVATION
+    source: ehe_gold.fact_ehe_census_snapshot
+    primary_key: [source_row_key]
     unique_keys:
-      - - time_period
-        - time_identifier
-        - geographic_level
-        - country_code
-        - region_code
-        - old_la_code
-        - new_la_code
-        - breakdown_topic
-        - breakdown_category
+      - [reporting_period_key, geography_key, breakdown_key]
     description: >-
-      Existing published DfE aggregate observation source. One row represents
-      one census term, reporting geography and breakdown category.
+      Proposed Gold periodic snapshot fact. One row represents one reporting
+      period, reporting geography and breakdown category.
     ai_context:
       instructions: >-
-        Preserve source suppression codes through the status fields. The
-        numeric fields return NULL for low, x and z. low is a positive value
-        rounded to zero, not an actual zero. National counts are rounded to the
-        nearest 100; regional and local-authority counts are rounded to the
-        nearest 10. Components may not sum to totals.
-      evidence:
-        - projects/ehe/inputs/datasets/ehe_census.csv
-        - projects/ehe/inputs/reference/data-guidance.txt
-        - https://explore-education-statistics.service.gov.uk/methodology/elective-home-education
+        Preserve count/status, percentage/status and rate/status pairs. Numeric
+        measures are NULL for low, unavailable and not-applicable states.
+        Aggregate published_count only at a compatible reporting level.
     fields:
-      - name: time_period
+      - name: source_row_key
         expression:
-          sql: time_period
+          sql: source_row_key
         datatype: String
+        description: Stable source natural-key hash for the observation.
+      - name: reporting_period_key
+        expression:
+          sql: reporting_period_key
+        datatype: Integer
+        description: Foreign key to dim_reporting_period.
+      - name: geography_key
+        expression:
+          sql: geography_key
+        datatype: Integer
+        description: Foreign key to dim_geography.
+      - name: breakdown_key
+        expression:
+          sql: breakdown_key
+        datatype: Integer
+        description: Foreign key to dim_breakdown.
+      - name: published_count
+        expression:
+          sql: published_count
+        datatype: Integer
+        display_name: Published EHE census count
+        description: >-
+          Published count on census date. NULL for low, unavailable,
+          not-applicable or invalid states.
+      - name: published_percent
+        expression:
+          sql: published_percent
+        datatype: Decimal
+        display_name: Published EHE census percentage
+        description: Published rounded percentage. Non-additive.
+      - name: published_rate_per_100
+        expression:
+          sql: published_rate_per_100
+        datatype: Decimal
+        display_name: Published EHE rate per 100
+        description: >-
+          Published EHE rate per 100 children aged 5 to 16. Non-additive;
+          denominator and uprating audit data are not in the source table.
+      - name: count_status_code
+        expression:
+          sql: count_status_code
+        datatype: String
+        description: numeric, low, unavailable, not_applicable or invalid.
+      - name: percent_status_code
+        expression:
+          sql: percent_status_code
+        datatype: String
+        description: numeric, low, unavailable, not-applicable or invalid.
+      - name: rate_status_code
+        expression:
+          sql: rate_status_code
+        datatype: String
+        description: numeric, low, unavailable, not-applicable or invalid.
+      - name: source_present_in_current_run
+        expression:
+          sql: source_present_in_current_run
+        datatype: Boolean
+        dimension:
+          is_time: false
+        description: Whether the source row was present in the latest load.
+      - name: source_row_count
+        expression:
+          sql: source_row_count
+        datatype: Integer
+        description: >-
+          Count of raw source rows consolidated into this Silver/Gold source row.
+          Physical loading metadata, not a business measure.
+      - name: duplicate_conflict
+        expression:
+          sql: duplicate_conflict
+        datatype: Boolean
+        description: >-
+          Whether duplicate source rows had conflicting measure values. Physical
+          data-quality metadata, not a business measure.
+    metrics:
+      - name: published_ehe_census_count
+        expression:
+          sql: SUM(published_count)
+        datatype: Integer
+        display_name: Published EHE census count
+        description: >-
+          Semi-additive published count. Use only for compatible rows at one
+          reporting level and term; never sum National, Regional and Local
+          authority rows together or sum characteristic breakdown rows unless
+          reconciling intentionally.
+        extended_metadata:
+          desired_direction: neutral
+
+  - name: REPORTING_PERIOD
+    source: ehe_gold.dim_reporting_period
+    primary_key: [reporting_period_key]
+    unique_keys:
+      - [natural_key]
+    description: Academic census reporting-period dimension.
+    fields:
+      - name: reporting_period_key
+        expression:
+          sql: reporting_period_key
+        datatype: Integer
+      - name: natural_key
+        expression:
+          sql: natural_key
+        datatype: String
+      - name: academic_period_code
+        expression:
+          sql: academic_period_code
+        datatype: Integer
         dimension:
           is_time: false
         display_name: Academic period
-        description: >-
-          Six-digit academic-period code such as 202526. This is an academic
-          reporting identifier, not a calendar date.
-        ai_context:
-          evidence:
-            - "source column: time_period"
-            - "observed values: 202223, 202324, 202425, 202526"
-
-      - name: time_identifier
+        description: Six-digit academic reporting-period code.
+      - name: academic_year_start
         expression:
-          sql: time_identifier
+          sql: academic_year_start
+        datatype: Integer
+        dimension:
+          is_time: false
+      - name: academic_year_end
+        expression:
+          sql: academic_year_end
+        datatype: Integer
+        dimension:
+          is_time: false
+      - name: academic_year_display
+        expression:
+          sql: academic_year_display
+        datatype: String
+      - name: census_term
+        expression:
+          sql: census_term
         datatype: String
         dimension:
           is_time: false
-        display_name: Census term
-        description: Academic-term name reported by the DfE source.
-        ai_context:
-          evidence:
-            - "source column: time_identifier"
-            - "observed values: Autumn term, Spring term, Summer term"
 
+  - name: GEOGRAPHY
+    source: ehe_gold.dim_geography
+    primary_key: [geography_key]
+    unique_keys:
+      - [natural_key]
+    description: National, regional and local-authority reporting geography dimension.
+    fields:
+      - name: geography_key
+        expression:
+          sql: geography_key
+        datatype: Integer
+      - name: natural_key
+        expression:
+          sql: natural_key
+        datatype: String
       - name: geographic_level
         expression:
           sql: geographic_level
         datatype: String
         dimension:
           is_time: false
-        display_name: Geographic level
-        description: >-
-          Reporting level. One of National, Regional or Local authority.
-        ai_context:
-          evidence:
-            - "source column: geographic_level"
-            - "observed values: National, Regional, Local authority"
-
       - name: country_code
         expression:
           sql: country_code
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Country code
-        description: Reporting-country code.
-
       - name: country_name
         expression:
           sql: country_name
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Country
-        description: Reporting-country name.
-        ai_context:
-          evidence:
-            - "observed value: E92000001, England"
-
       - name: region_code
         expression:
           sql: region_code
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Region code
-        description: >-
-          Region code. Blank for national observations and populated for
-          regional and local-authority observations.
-
       - name: region_name
         expression:
           sql: region_name
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Region
-        description: >-
-          Region or London subdivision display name. Blank for national
-          observations.
-
       - name: old_la_code
         expression:
           sql: old_la_code
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Old local-authority code
-        description: >-
-          Legacy local-authority code preserved from the source. It is not
-          designated as the stable semantic identity until an authoritative
-          code crosswalk is approved.
-
       - name: new_la_code
         expression:
           sql: new_la_code
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Local-authority code
-        description: >-
-          New local-authority code. Blank outside local-authority observations.
-          Stable cross-period identity requires an authoritative code crosswalk.
-
-      - name: local_authority_name
+      - name: la_name
         expression:
           sql: la_name
         datatype: String
-        dimension:
-          is_time: false
-        display_name: Local authority
-        description: >-
-          Local-authority display name. Blank outside local-authority
-          observations.
 
+  - name: BREAKDOWN
+    source: ehe_gold.dim_breakdown
+    primary_key: [breakdown_key]
+    unique_keys:
+      - [natural_key]
+    description: Breakdown-topic and category dimension.
+    fields:
+      - name: breakdown_key
+        expression:
+          sql: breakdown_key
+        datatype: Integer
+      - name: natural_key
+        expression:
+          sql: natural_key
+        datatype: String
       - name: breakdown_topic
         expression:
           sql: breakdown_topic
         datatype: String
         dimension:
           is_time: false
-        display_name: Breakdown topic
-        description: >-
-          Characteristic topic. Observed values are Total, Sex, Year group and
-          Reason.
-
       - name: breakdown_category
         expression:
-          sql: breakdown
+          sql: breakdown_category
         datatype: String
         dimension:
           is_time: false
-        display_name: Breakdown category
-        description: >-
-          Value within breakdown_topic. Values are valid only within their
-          topic, such as Female/Male/Unknown for Sex or a primary reason for
-          Reason.
 
-      - name: ehe_census_count
+  - name: SUPPRESSION_STATUS
+    source: ehe_gold.dim_suppression_status
+    primary_key: [suppression_status_code]
+    unique_keys:
+      - [suppression_status_code]
+    description: Published measure source-state dimension.
+    fields:
+      - name: suppression_status_code
         expression:
-          sql: >-
-            CASE WHEN child_count IN ('low', 'x', 'z') THEN NULL
-                 ELSE CAST(child_count AS INTEGER) END
-        datatype: Integer
-        dimension:
-          is_time: false
-        display_name: EHE census count
-        description: >-
-          Published number of EHE children on census date. NULL is used for
-          low, x and z source states; use count_status for the source meaning.
-          The result is rounded and may be uprated at national or regional level.
-        ai_context:
-          evidence:
-            - "source column: child_count"
-            - "low, x and z remain visible in ehe_census_count_status"
-
-      - name: ehe_census_count_status
-        expression:
-          sql: >-
-            CASE WHEN child_count = 'low' THEN 'low'
-                 WHEN child_count = 'x' THEN 'unavailable'
-                 WHEN child_count = 'z' THEN 'not_applicable'
-                 ELSE 'numeric' END
+          sql: suppression_status_code
         datatype: String
-        dimension:
-          is_time: false
-        display_name: EHE count source status
-        description: >-
-          Source interpretation of child_count: numeric, low, unavailable or
-          not_applicable.
-
-      - name: ehe_census_percent
+      - name: status_meaning
         expression:
-          sql: >-
-            CASE WHEN child_percent IN ('low', 'x', 'z') THEN NULL
-                 ELSE CAST(child_percent AS DECIMAL) END
-        datatype: Decimal
-        dimension:
-          is_time: false
-        display_name: EHE census percentage
-        description: >-
-          Published whole-number percentage of EHE children in the breakdown.
-          NULL is used for low, x and z. The source percentage is rounded and
-          must not be recalculated from child_count without an approved method.
-
-      - name: ehe_census_percent_status
-        expression:
-          sql: >-
-            CASE WHEN child_percent = 'low' THEN 'low'
-                 WHEN child_percent = 'x' THEN 'unavailable'
-                 WHEN child_percent = 'z' THEN 'not_applicable'
-                 ELSE 'numeric' END
+          sql: status_meaning
         datatype: String
-        dimension:
-          is_time: false
-        display_name: EHE percentage source status
-        description: Source interpretation of child_percent.
 
-      - name: ehe_census_rate_per_100
-        expression:
-          sql: >-
-            CASE WHEN rate_per_100 IN ('low', 'x', 'z') THEN NULL
-                 ELSE CAST(rate_per_100 AS DECIMAL) END
-        datatype: Decimal
-        dimension:
-          is_time: false
-        display_name: EHE rate per 100
-        description: >-
-          Published EHE rate per 100 children aged 5 to 16. NULL is used for
-          low, x or z states. This source measure must not be recalculated
-          because the ONS denominator and uprating audit data are not in this
-          file.
-        ai_context:
-          evidence:
-            - "source column: rate_per_100"
-            - "official methodology: ONS mid-year population estimates for children aged 5 to 16 in England"
+relationships:
+  - name: observation_to_period
+    from: EHE_CENSUS_OBSERVATION
+    to: REPORTING_PERIOD
+    from_columns: [reporting_period_key]
+    to_columns: [reporting_period_key]
+    cardinality: ManyToOne
+  - name: observation_to_geography
+    from: EHE_CENSUS_OBSERVATION
+    to: GEOGRAPHY
+    from_columns: [geography_key]
+    to_columns: [geography_key]
+    cardinality: ManyToOne
+  - name: observation_to_breakdown
+    from: EHE_CENSUS_OBSERVATION
+    to: BREAKDOWN
+    from_columns: [breakdown_key]
+    to_columns: [breakdown_key]
+    cardinality: ManyToOne
+  - name: observation_to_count_status
+    from: EHE_CENSUS_OBSERVATION
+    to: SUPPRESSION_STATUS
+    from_columns: [count_status_code]
+    to_columns: [suppression_status_code]
+    cardinality: ManyToOne
+  - name: observation_to_percent_status
+    from: EHE_CENSUS_OBSERVATION
+    to: SUPPRESSION_STATUS
+    from_columns: [percent_status_code]
+    to_columns: [suppression_status_code]
+    cardinality: ManyToOne
+  - name: observation_to_rate_status
+    from: EHE_CENSUS_OBSERVATION
+    to: SUPPRESSION_STATUS
+    from_columns: [rate_status_code]
+    to_columns: [suppression_status_code]
+    cardinality: ManyToOne
 
-      - name: ehe_census_rate_status
-        expression:
-          sql: >-
-            CASE WHEN rate_per_100 = 'low' THEN 'low'
-                 WHEN rate_per_100 = 'x' THEN 'unavailable'
-                 WHEN rate_per_100 = 'z' THEN 'not_applicable'
-                 ELSE 'numeric' END
-        datatype: String
-        dimension:
-          is_time: false
-        display_name: EHE rate source status
-        description: Source interpretation of rate_per_100.
-
-    metrics:
-      - name: published_ehe_census_count
-        expression:
-          sql: SUM(ehe_census_count)
-        datatype: Integer
-        display_name: Published EHE census count
-        description: >-
-          Sum of numeric published census-count values. This metric is not
-          automatically additive across reporting geographies or breakdown
-          categories. Use only when aggregating comparable published observations
-          and retaining rounding and uprating caveats.
-        extended_metadata:
-          desired_direction: neutral
-        ai_context:
-          evidence:
-            - "source field: ehe_census_count"
-            - "methodology: national, regional and local-authority counts are rounded"
-            - "national and regional values may be uprated for non-response"
-
-relationships: []
 metrics: []

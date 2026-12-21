@@ -1,7 +1,8 @@
 version: 0.3.0.dev0
 name: ehe_census_mapping
 description: >-
-  Maps the EHE census ontology onto the EHE census semantic model.
+  Maps the EHE census ontology onto the proposed ehe_gold PostgreSQL physical
+  implementation. ehe_silver is an intermediate source-cleaning layer only.
 ontology_ref:
   name: EHE
   iri: ./ontology.yaml
@@ -13,39 +14,39 @@ concept_mappings:
     object_mappings:
       - referent_mappings:
           - relationship: academic_period
-            expression: EHE_CENSUS_OBSERVATION.time_period
+            expression: REPORTING_PERIOD.academic_period_code
           - relationship: term
-            expression: EHE_CENSUS_OBSERVATION.time_identifier
+            expression: REPORTING_PERIOD.census_term
 
   - concept: Country
     object_mappings:
       - referent_mappings:
           - relationship: code
-            expression: EHE_CENSUS_OBSERVATION.country_code
+            expression: GEOGRAPHY.country_code
 
   - concept: Region
     object_mappings:
       - referent_mappings:
           - relationship: code
-            expression: EHE_CENSUS_OBSERVATION.region_code
+            expression: GEOGRAPHY.region_code
 
   - concept: LocalAuthority
     object_mappings:
       - referent_mappings:
           - relationship: code
-            expression: EHE_CENSUS_OBSERVATION.new_la_code
+            expression: GEOGRAPHY.new_la_code
 
   - concept: ReportingGeography
     object_mappings:
       - referent_mappings:
           - relationship: geographic_level
-            expression: EHE_CENSUS_OBSERVATION.geographic_level
+            expression: GEOGRAPHY.geographic_level
 
   - concept: BreakdownTopic
     object_mappings:
       - referent_mappings:
           - relationship: name
-            expression: EHE_CENSUS_OBSERVATION.breakdown_topic
+            expression: BREAKDOWN.breakdown_topic
 
   - concept: BreakdownCategory
     object_mappings:
@@ -53,9 +54,9 @@ concept_mappings:
           - relationship: topic
             referent_mappings:
               - relationship: name
-                expression: EHE_CENSUS_OBSERVATION.breakdown_topic
+                expression: BREAKDOWN.breakdown_topic
           - relationship: name
-            expression: EHE_CENSUS_OBSERVATION.breakdown_category
+            expression: BREAKDOWN.breakdown_category
 
   - concept: EHECensusObservation
     object_mappings:
@@ -63,64 +64,64 @@ concept_mappings:
           - relationship: recorded_in
             referent_mappings:
               - relationship: academic_period
-                expression: EHE_CENSUS_OBSERVATION.time_period
+                expression: REPORTING_PERIOD.academic_period_code
               - relationship: term
-                expression: EHE_CENSUS_OBSERVATION.time_identifier
+                expression: REPORTING_PERIOD.census_term
           - relationship: reported_at
             referent_mappings:
               - relationship: geographic_level
-                expression: EHE_CENSUS_OBSERVATION.geographic_level
+                expression: GEOGRAPHY.geographic_level
           - relationship: classified_by
             referent_mappings:
               - relationship: topic
                 referent_mappings:
                   - relationship: name
-                    expression: EHE_CENSUS_OBSERVATION.breakdown_topic
+                    expression: BREAKDOWN.breakdown_topic
               - relationship: name
-                expression: EHE_CENSUS_OBSERVATION.breakdown_category
+                expression: BREAKDOWN.breakdown_category
     link_mappings:
       - object_mapping:
           referent_mappings:
             - relationship: recorded_in
               referent_mappings:
                 - relationship: academic_period
-                  expression: EHE_CENSUS_OBSERVATION.time_period
+                  expression: REPORTING_PERIOD.academic_period_code
                 - relationship: term
-                  expression: EHE_CENSUS_OBSERVATION.time_identifier
+                  expression: REPORTING_PERIOD.census_term
             - relationship: reported_at
               referent_mappings:
                 - relationship: geographic_level
-                  expression: EHE_CENSUS_OBSERVATION.geographic_level
+                  expression: GEOGRAPHY.geographic_level
             - relationship: classified_by
               referent_mappings:
                 - relationship: topic
                   referent_mappings:
                     - relationship: name
-                      expression: EHE_CENSUS_OBSERVATION.breakdown_topic
+                      expression: BREAKDOWN.breakdown_topic
                 - relationship: name
-                  expression: EHE_CENSUS_OBSERVATION.breakdown_category
+                  expression: BREAKDOWN.breakdown_category
         children:
           - relationship: has_count
             object_mapping:
               concept: PublishedEHECount
-              expression: EHE_CENSUS_OBSERVATION.ehe_census_count
+              expression: EHE_CENSUS_OBSERVATION.published_count
           - relationship: has_percentage
             object_mapping:
               concept: PublishedEHEPercentage
-              expression: EHE_CENSUS_OBSERVATION.ehe_census_percent
+              expression: EHE_CENSUS_OBSERVATION.published_percent
           - relationship: has_rate
             object_mapping:
               concept: PublishedEHERate
-              expression: EHE_CENSUS_OBSERVATION.ehe_census_rate_per_100
+              expression: EHE_CENSUS_OBSERVATION.published_rate_per_100
           - relationship: count_status
             object_mapping:
               concept: SuppressionState
-              expression: EHE_CENSUS_OBSERVATION.ehe_census_count_status
+              expression: EHE_CENSUS_OBSERVATION.count_status_code
           - relationship: percentage_status
             object_mapping:
               concept: SuppressionState
-              expression: EHE_CENSUS_OBSERVATION.ehe_census_percent_status
+              expression: EHE_CENSUS_OBSERVATION.percent_status_code
           - relationship: rate_status
             object_mapping:
               concept: SuppressionState
-              expression: EHE_CENSUS_OBSERVATION.ehe_census_rate_status
+              expression: EHE_CENSUS_OBSERVATION.rate_status_code

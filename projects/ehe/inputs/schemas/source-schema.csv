@@ -1,0 +1,16 @@
+column_name,data_type,is_nullable,ordinal_position
+time_period,bigint,YES,1
+time_identifier,text,YES,2
+geographic_level,text,YES,3
+country_code,text,YES,4
+country_name,text,YES,5
+region_code,text,YES,6
+region_name,text,YES,7
+old_la_code,text,YES,8
+new_la_code,text,YES,9
+la_name,text,YES,10
+breakdown_topic,text,YES,11
+breakdown,text,YES,12
+child_count,text,YES,13
+child_percent,text,YES,14
+rate_per_100,text,YES,15
