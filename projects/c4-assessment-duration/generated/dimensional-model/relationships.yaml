@@ -1,0 +1,47 @@
+status: proposed
+evidence:
+  - SRC-001
+  - SRC-002
+relationships:
+  - from: fact_assessment_duration_observation
+    to: dim_reporting_year
+    from_column: reporting_year_key
+    to_column: reporting_year_key
+    cardinality: ManyToOne
+    enforced: no_physical_ddl_proposed
+  - from: fact_assessment_duration_observation
+    to: dim_geography
+    from_column: geography_key
+    to_column: geography_key
+    cardinality: ManyToOne
+    enforced: no_physical_ddl_proposed
+  - from: fact_assessment_duration_observation
+    to: dim_breakdown
+    from_column: breakdown_key
+    to_column: breakdown_key
+    cardinality: ManyToOne
+    enforced: no_physical_ddl_proposed
+  - from: fact_assessment_duration_observation
+    to: dim_publication_status
+    from_column: count_status_key
+    to_column: publication_status_key
+    cardinality: ManyToOne
+    role: count status
+  - from: fact_assessment_duration_observation
+    to: dim_publication_status
+    from_column: rate_status_key
+    to_column: publication_status_key
+    cardinality: ManyToOne
+    role: rate status
+  - from: fact_assessment_duration_observation
+    to: dim_publication_status
+    from_column: percentage_status_key
+    to_column: publication_status_key
+    cardinality: ManyToOne
+    role: percentage status
+  - from: fact_assessment_duration_observation
+    to: dim_publication_status
+    from_column: percentile_status_key
+    to_column: publication_status_key
+    cardinality: ManyToOne
+    role: percentile status

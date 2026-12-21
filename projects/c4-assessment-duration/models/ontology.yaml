@@ -1,0 +1,206 @@
+version: 0.3.0.dev0
+name: C4 Assessment Duration Ontology
+description: >
+  Ontology for assessments completed in the year and their duration,
+  at England national, regional and local-authority reporting levels.
+concepts:
+- name: ReportingYearCode
+  description: Reporting-year label ending 31 March.
+  type: ValueType
+  extends: [ Integer ]
+- name: ReportingYear
+  description: Annual reporting period for published C4 assessment-duration statistics.
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles:
+    - concept: ReportingYearCode
+    verbalizes:
+    - '{ReportingYear} is identified by {ReportingYearCode}'
+    multiplicity: OneToOne
+- name: CountryCode
+  description: Code identifying England in the C4 source.
+  type: ValueType
+  extends: [ String ]
+- name: CountryName
+  description: Name of the country geographic area.
+  type: ValueType
+  extends: [ String ]
+- name: Country
+  description: England geographic area.
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles:
+    - concept: CountryCode
+    verbalizes:
+    - '{Country} is identified by {CountryCode}'
+    multiplicity: OneToOne
+  - name: name
+    roles:
+    - concept: CountryName
+    verbalizes:
+    - '{Country} has {CountryName}'
+    multiplicity: ManyToOne
+- name: RegionCode
+  description: Code identifying an English statistical region.
+  type: ValueType
+  extends: [ String ]
+- name: RegionName
+  description: Name of an English statistical region.
+  type: ValueType
+  extends: [ String ]
+- name: Region
+  description: English statistical region.
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles:
+    - concept: RegionCode
+    verbalizes:
+    - '{Region} is identified by {RegionCode}'
+    multiplicity: OneToOne
+  - name: name
+    roles:
+    - concept: RegionName
+    verbalizes:
+    - '{Region} has {RegionName}'
+    multiplicity: ManyToOne
+  - name: country
+    roles:
+    - concept: Country
+    verbalizes:
+    - '{Region} belongs to {Country}'
+    multiplicity: ManyToOne
+- name: LocalAuthorityCode
+  description: Current ONS local-authority code used as the C4 local-authority identity.
+  type: ValueType
+  extends: [ String ]
+- name: LocalAuthorityName
+  description: Name of an England local-authority geographic area.
+  type: ValueType
+  extends: [ String ]
+- name: LocalAuthority
+  description: England local-authority geographic area identified by new_la_code.
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles:
+    - concept: LocalAuthorityCode
+    verbalizes:
+    - '{LocalAuthority} is identified by {LocalAuthorityCode}'
+    multiplicity: OneToOne
+  - name: name
+    roles:
+    - concept: LocalAuthorityName
+    verbalizes:
+    - '{LocalAuthority} has {LocalAuthorityName}'
+    multiplicity: ManyToOne
+  - name: region
+    roles:
+    - concept: Region
+    verbalizes:
+    - '{LocalAuthority} belongs to {Region}'
+    multiplicity: ManyToOne
+- name: GeographicLevelName
+  description: C4 geographic granularity name.
+  type: ValueType
+  extends: [ String ]
+  requires:
+  - "GeographicLevelName == 'National' OR GeographicLevelName == 'Regional' OR GeographicLevelName == 'Local authority'"
+- name: BreakdownTopicName
+  description: C4 breakdown topic name.
+  type: ValueType
+  extends: [ String ]
+  requires:
+  - "BreakdownTopicName == 'Total' OR BreakdownTopicName == 'Assessment duration' OR BreakdownTopicName == 'Assessment duration: summary statistic'"
+- name: BreakdownName
+  description: C4 breakdown category name.
+  type: ValueType
+  extends: [ String ]
+- name: AssessmentDurationBand
+  description: A published duration category or source summary category for completed assessments.
+  type: EntityType
+  identify_by: [ topic, name ]
+  relationships:
+  - name: topic
+    roles:
+    - concept: BreakdownTopicName
+    verbalizes:
+    - '{AssessmentDurationBand} belongs to {BreakdownTopicName}'
+    multiplicity: ManyToOne
+  - name: name
+    roles:
+    - concept: BreakdownName
+    verbalizes:
+    - '{AssessmentDurationBand} is identified by {BreakdownName}'
+    multiplicity: OneToOne
+- name: AssessmentDurationObservation
+  description: >
+    A published aggregate row for one reporting year, geographic area and
+    C4 breakdown category. It is not an individual assessment or child.
+  type: EntityType
+  identify_by: [ reporting_year, geographic_area, duration_band ]
+  relationships:
+  - name: reporting_year
+    roles:
+    - concept: ReportingYear
+    verbalizes:
+    - '{AssessmentDurationObservation} is for {ReportingYear}'
+    multiplicity: ManyToOne
+  - name: geographic_area
+    roles:
+    - concept: GeographicLevelName
+    verbalizes:
+    - '{AssessmentDurationObservation} is at {GeographicLevelName}'
+    multiplicity: ManyToOne
+  - name: duration_band
+    roles:
+    - concept: AssessmentDurationBand
+    verbalizes:
+    - '{AssessmentDurationObservation} uses {AssessmentDurationBand}'
+    multiplicity: ManyToOne
+  - name: completed_assessment_count
+    roles:
+    - concept: CompletedAssessmentCount
+    verbalizes:
+    - '{AssessmentDurationObservation} reports {CompletedAssessmentCount}'
+    multiplicity: ManyToOne
+  - name: completed_assessment_rate
+    roles:
+    - concept: CompletedAssessmentRate
+    verbalizes:
+    - '{AssessmentDurationObservation} reports {CompletedAssessmentRate}'
+    multiplicity: ManyToOne
+  - name: completed_assessment_percentage
+    roles:
+    - concept: CompletedAssessmentPercentage
+    verbalizes:
+    - '{AssessmentDurationObservation} reports {CompletedAssessmentPercentage}'
+    multiplicity: ManyToOne
+  - name: assessment_duration_days
+    roles:
+    - concept: AssessmentDurationDays
+    verbalizes:
+    - '{AssessmentDurationObservation} reports {AssessmentDurationDays}'
+    multiplicity: ManyToOne
+- name: CompletedAssessmentCount
+  description: Published count of assessments completed in the reporting year.
+  type: ValueType
+  extends: [ Integer ]
+- name: CompletedAssessmentRate
+  description: Published rate of assessments completed per 10,000 children aged 0-17.
+  type: ValueType
+  extends: [ Decimal ]
+- name: CompletedAssessmentPercentage
+  description: Published percentage of completed assessments in a breakdown category.
+  type: ValueType
+  extends: [ Decimal ]
+- name: AssessmentDurationDays
+  description: Published assessment-duration percentile value in calendar days for project use.
+  type: ValueType
+  extends: [ Integer ]

@@ -1,0 +1,15 @@
+# Assumptions
+
+| ID | Assumption | Rationale | Impact | Status |
+| --- | --- | --- | --- | --- |
+| ASM-001 | A reporting-year observation is the aggregate grain for one geography and one breakdown value | Supported by repeated 15-row combinations and the candidate key | Controls deduplication and grain checks | Minor, reversible |
+| ASM-002 | National, regional and local-authority values are separate observational grains, not addable across geographic levels | Source has distinct geographic levels and guidance warns against summing rounded totals | Prevents cross-level double counting | Minor, reversible |
+| ASM-003 | `z` means not applicable and `k` means rounded to zero is the source guidance; `c/x/u` require the published meanings | Source guidance documents the symbols | Controls numeric cleansing | Minor, reversible |
+| ASM-004 | Reconciliation differences of 10-20 assessments and percentage differences of 0.2 are likely rounding effects | Guidance states counts and percentages are rounded | Avoids treating every mismatch as a data defect | Minor, provisional |
+| ASM-005 | Old and new local-authority codes may represent boundary transitions rather than the same stable identity | CSV contains both code systems and known reorganisations are described in official methodology | Requires identity review before time-series joins | Minor, reversible |
+| ASM-006 | C4 observations from 2014 onward fall after the single continuous assessment methodology introduced through statutory guidance in 2013 | The official methodology states all local authorities now carry out a single continuous assessment within 45 working days | Supports a consistent high-level C4 period interpretation, while local-year quality issues remain | Minor, reversible |
+| ASM-007 | The project will treat `days_count` and duration bands as calendar-day values | Human owner decision on 2026-12-21 | Resolves the project interpretation, although the official methodology also refers to 45 working days | Confirmed by owner |
+| ASM-008 | Suppression codes `c`, `u`, `x`, `z` and `k` are retained as categorical data and excluded from numeric calculations | Human owner decision on 2026-12-21 | Prevents special tokens being converted to numeric values | Confirmed by owner |
+| ASM-009 | Count and percentage reconciliation will accept published rounding without a fixed project tolerance | Human owner decision on 2026-12-21 | Avoids false reconciliation failures for source-rounded aggregates | Confirmed by owner |
+| ASM-010 | The current `new_la_code` is the local-authority identity for all project analysis | Human owner decision on 2026-12-21 | Old codes remain source fields but are not the selected stable identity | Confirmed by owner |
+| ASM-011 | `Total`, `Completed within 45 days` and summary percentiles remain source breakdown categories rather than separate semantic measures | Human owner decision and plan approval on 2026-12-21 | Preserves source grain and avoids unsupported aggregation semantics | Confirmed by owner |

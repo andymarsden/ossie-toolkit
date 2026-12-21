@@ -1,0 +1,64 @@
+# Toolkit-owned issue register.
+issues:
+  - id: ISS-C4-001
+    severity: blocking
+    scope: physical
+    status: unresolved
+    summary: No raw public-table schema export or SQL execution evidence is available locally.
+    evidence:
+      - source-schema CSV contains Gold/Silver implemented schemas only
+      - public.open_data_c4_assessment_duration execution was not performed
+    required_action: Import actual raw-table schema export and execute read-only manual checks.
+  - id: ISS-C4-002
+    severity: blocking
+    scope: physical_identity
+    status: unresolved
+    summary: Implemented geography natural key and Silver grain retain old_la_code instead of approved new_la_code-only identity.
+    evidence:
+      - generated SQL Gold dim_geography natural_key
+      - generated SQL Silver grain
+      - approved dimensional and plan decisions
+    required_action: Obtain approval for SQL and semantic grain correction.
+  - id: ISS-C4-003
+    severity: review
+    scope: semantic
+    status: proposed
+    summary: Semantic model source remains the CSV instead of public.open_data_c4_assessment_duration.
+    evidence:
+      - semantic-model.yaml source field
+      - implemented SQL raw table reference
+    required_action: Verify raw-table columns and approve source change.
+  - id: ISS-C4-004
+    severity: review
+    scope: semantic
+    summary: Numeric OSSIE metrics preserve raw text in ELSE branches and rely on metric datatype rather than explicit casts.
+    status: proposed
+    required_action: Add explicit casts after status checks and validate expression syntax.
+  - id: ISS-C4-005
+    severity: resolved
+    scope: mapping
+    status: resolved
+    summary: Ontology concepts for count, rate, percentage and duration percentile are now mapped to raw semantic fields.
+    evidence:
+      - ontology concept names
+      - mapping concept_mappings
+      - pinned official validator passed 2026-12-21
+    required_action: Revalidate after any semantic field or ontology relationship change.
+  - id: ISS-C4-006
+    severity: blocking
+    scope: business
+    status: unresolved
+    summary: Calendar-day versus working-day interpretation remains conflicting.
+    evidence:
+      - approved plan calendar-day assumption
+      - official methodology 45-working-day statement
+    required_action: Obtain business/source clarification before changing business definitions.
+  - id: ISS-C4-007
+    severity: blocked
+    scope: physical
+    status: blocked
+    summary: Duplicate facts, orphan keys, official totals and SQL execution results are unavailable without database access.
+    evidence:
+      - no database execution results
+      - manual read-only checks prepared
+    required_action: Run manual checks in Supabase SQL Editor and import results.

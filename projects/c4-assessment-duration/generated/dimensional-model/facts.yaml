@@ -1,0 +1,153 @@
+status: proposed
+evidence:
+  - SRC-001
+  - SRC-002
+  - SRC-004
+facts:
+  - name: fact_assessment_duration_observation
+    description: >
+      One published C4 assessment-duration aggregate observation for a
+      reporting year, geographic area and breakdown category.
+    process: Published assessment-duration observation
+    grain: >
+      One row per reporting year, geography row and breakdown topic/category.
+    natural_key:
+      - reporting_year
+      - geographic_level
+      - country_code
+      - region_code
+      - old_la_code
+      - new_la_code
+      - breakdown_topic
+      - breakdown
+    surrogate_key:
+      name: assessment_duration_observation_key
+      type: integer
+      status: proposed
+    population:
+      include:
+        - All source rows for reporting years 2014-2026.
+        - National, regional and local-authority observations.
+        - Total, Assessment duration and Assessment duration: summary statistic rows.
+      exclude:
+        - No source rows should be excluded solely because they contain suppression codes.
+        - Individual-assessment and individual-child populations are not available.
+    source_mapping:
+      reporting_year:
+        source: time_period
+        transformation: Parse integer; validate 2014-2026.
+        datatype: integer
+      geographic_level:
+        source: geographic_level
+        transformation: Trim and validate National, Regional or Local authority.
+        datatype: varchar
+      country_code:
+        source: country_code
+        transformation: Preserve source code; map national/area context from geographic_level.
+        datatype: varchar
+      region_code:
+        source: region_code
+        transformation: Preserve source code; convert blank to not-applicable geography key.
+        datatype: varchar
+      old_la_code:
+        source: old_la_code
+        transformation: Preserve as lineage; convert blank to null.
+        datatype: varchar
+      new_la_code:
+        source: new_la_code
+        transformation: Preserve current code; use as local-authority identity; blank means no local-authority role.
+        datatype: varchar
+      breakdown_topic:
+        source: breakdown_topic
+        transformation: Trim and validate the three source topics.
+        datatype: varchar
+      breakdown:
+        source: breakdown
+        transformation: Trim and preserve the source category.
+        datatype: varchar
+    measures:
+      - name: assessments_completed_count_raw
+        source: assessments_completed_count
+        datatype: varchar
+        population: Every observation row
+        null_status: c/u/x/z remain raw status values, not nulls
+        additivity: non-additive
+        aggregation: >
+          Do not sum across geographic levels or breakdown categories.
+          Count is a published aggregate, not an assessment-event count.
+      - name: assessments_completed_count
+        source: assessments_completed_count
+        datatype: bigint
+        population: Numeric source values only
+        transformation: >
+          Convert to numeric only when value is not c/u/x/z.
+        null_status: c/u/x/z produce null
+        additivity: non-additive
+        aggregation: >
+          Do not sum across geographic levels or breakdown categories.
+          Any consumer aggregation requires a separate approved rule.
+      - name: assessments_completed_rate_raw
+        source: assessments_completed_rate
+        datatype: varchar
+        population: Every observation row
+        null_status: c/u/x/z remain raw status values
+        additivity: non-additive
+        aggregation: No implicit sum or average; preserve published rate.
+      - name: assessments_completed_rate
+        source: assessments_completed_rate
+        datatype: decimal
+        population: Numeric source values only
+        transformation: Convert numeric values; c/u/x/z produce null.
+        unit: assessments per 10,000 children aged 0-17
+        additivity: non-additive
+        aggregation: No implicit sum or average.
+      - name: assessments_completed_percentage_raw
+        source: assessments_completed_pct
+        datatype: varchar
+        population: Every observation row
+        null_status: c/u/x/z/k remain raw status values or rounded markers
+        additivity: non-additive
+        aggregation: No implicit sum or average.
+      - name: assessments_completed_percentage
+        source: assessments_completed_pct
+        datatype: decimal
+        population: Numeric source values only
+        transformation: Convert numeric values; c/u/x/z/k produce null.
+        unit: percent
+        additivity: non-additive
+        aggregation: No implicit sum or average.
+      - name: assessment_duration_days_raw
+        source: days_count
+        datatype: varchar
+        population: Every observation row
+        null_status: z/u remain raw status values
+        additivity: non-additive
+        aggregation: >
+          Preserve published percentile values only; do not sum or average.
+      - name: assessment_duration_days
+        source: days_count
+        datatype: integer
+        population: Numeric source values only
+        transformation: Convert numeric values; z/u produce null.
+        unit: calendar days for project use
+        additivity: non-additive
+        aggregation: >
+          Preserve published percentile values only; do not sum or average.
+        unresolved:
+          - Official methodology uses 45 working days, which conflicts with the project calendar-day assumption.
+      - name: source_row_count
+        source: derived
+        datatype: integer
+        population: One per source row
+        value: 1
+        additivity: additive only for QA row-count operations
+        aggregation: SUM(source_row_count) for source completeness checks only
+    status:
+      name: count_status_code
+      source: assessments_completed_count
+      allowed: [c, u, x, z]
+    status_roles:
+      - count_status_code
+      - rate_status_code
+      - percentage_status_code
+      - percentile_status_code

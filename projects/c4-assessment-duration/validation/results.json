@@ -1,0 +1,38 @@
+{
+  "status": "partial_blocked",
+  "checks": [
+    {"id": "VAL-001", "check": "yaml_parsing", "method": "Python yaml.safe_load", "status": "pass", "scope": "three C4 model files"},
+    {"id": "VAL-002", "check": "semantic_schema", "method": "Pinned official OSSIE validator", "status": "pass", "scope": "models/semantic-model.yaml"},
+    {"id": "VAL-003", "check": "ontology_schema", "method": "Pinned official OSSIE validator", "status": "pass", "scope": "models/ontology.yaml"},
+    {"id": "VAL-004", "check": "ontology_expression_parser", "method": "Pinned official OSSIE validator", "status": "warning", "scope": "2 requires expressions not syntax-checked"},
+    {"id": "VAL-005", "check": "mapping_schema_and_references", "method": "Pinned official OSSIE validator", "status": "pass", "scope": "models/mapping.yaml"},
+    {"id": "VAL-006", "check": "candidate_key_duplicate_check", "method": "Python csv.DictReader complete-file parse", "status": "pass", "scope": "31,995 source rows"},
+    {"id": "VAL-007", "check": "geographic_grain_profile", "method": "Python csv.DictReader complete-file parse", "status": "pass", "scope": "13 years and 3 geographic levels"},
+    {"id": "VAL-008", "check": "suppression_null_policy", "method": "Schema review and source guidance", "status": "pass", "scope": "raw fields and numeric expressions"},
+    {"id": "VAL-009", "check": "postgres_sql_static_parse", "method": "sqlglot PostgreSQL parse", "status": "pass", "scope": "5 individual SQL scripts and 1 manual SQL script"},
+    {"id": "VAL-010", "check": "postgres_sql_destructive_scan", "method": "Static pattern scan", "status": "pass", "scope": "no DROP, TRUNCATE, raw-table DELETE, COPY or psql meta-command"},
+    {"id": "VAL-011", "check": "supabase_exposure_controls", "method": "Static DDL review", "status": "pass", "scope": "RLS enabled; PUBLIC, anon and authenticated revoked"},
+    {"id": "VAL-012", "check": "pinned_ossie_official_revalidation", "method": "Pinned official validators", "status": "pass", "scope": "ontology, semantic model and mapping; 2 ontology requires expressions warning"},
+    {"id": "VAL-013", "check": "local_csv_source_grain", "method": "Complete Python csv.DictReader parse", "status": "pass", "scope": "31,995 rows; 13 years; 3 geographic levels; zero duplicate candidate-key groups"},
+    {"id": "VAL-014", "check": "local_2026_national_total", "method": "Complete CSV filter", "status": "pass", "scope": "653580 count; 546.6 rate; 100 percent"},
+    {"id": "VAL-015", "check": "implemented_postgresql_schema_evidence", "method": "source-schema.csv inventory", "status": "pass", "scope": "86 Gold/Silver physical columns; raw public table schema absent"},
+    {"id": "VAL-016", "check": "raw_public_table_schema", "method": "Not run", "status": "blocked", "scope": "public.open_data_c4_assessment_duration"},
+    {"id": "VAL-017", "check": "supabase_duplicate_gold_facts", "method": "Manual read-only SQL prepared", "status": "blocked", "scope": "database not connected"},
+    {"id": "VAL-018", "check": "supabase_orphan_keys", "method": "Manual read-only SQL prepared", "status": "blocked", "scope": "database not connected"},
+    {"id": "VAL-019", "check": "supabase_source_silver_gold_reconciliation", "method": "Manual read-only SQL prepared", "status": "blocked", "scope": "database not connected"},
+    {"id": "VAL-020", "check": "supabase_official_totals", "method": "Manual SQL and local CSV comparison", "status": "partial", "scope": "local 2026 Total pass; Supabase Total not executed"},
+    {"id": "VAL-021", "check": "semantic_source_alignment", "method": "Static model/SQL comparison", "status": "fail", "scope": "semantic source is CSV; implementation source is public.open_data_c4_assessment_duration"},
+    {"id": "VAL-022", "check": "geographic_identity_alignment", "method": "Static plan/SQL comparison", "status": "fail", "scope": "SQL/Silver retains old_la_code while approved identity is new_la_code"},
+    {"id": "VAL-023", "check": "numeric_metric_casts", "method": "Semantic expression review", "status": "fail", "scope": "four text-source numeric expressions lack explicit casts"},
+    {"id": "VAL-024", "check": "ontology_mapping_measure_coverage", "method": "Ontology/mapping static comparison and pinned official validator", "status": "pass", "scope": "count, rate, percentage and percentile concepts mapped to raw semantic fields"}
+  ],
+  "blockers": [
+    "No Supabase execution evidence is available",
+    "Raw public-table schema export is unavailable",
+    "Approved new_la_code identity is not consistently implemented in Silver/Gold",
+    "Semantic source reference points to the CSV rather than public.open_data_c4_assessment_duration",
+    "Four numeric metric expressions need explicit casts",
+    "Calendar-day versus working-day duration interpretation remains unresolved",
+    "Formal business acceptance of proposed semantic or mapping changes is pending"
+  ]
+}

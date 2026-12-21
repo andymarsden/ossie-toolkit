@@ -1,0 +1,126 @@
+version: 0.3.0.dev0
+name: C4 Assessment Duration mapping
+description: Maps supported C4 ontology concepts onto the C4 assessment-duration semantic model.
+ontology_ref:
+  name: C4 Assessment Duration Ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: C4 Assessment Duration semantic model
+  iri: ./semantic-model.yaml
+concept_mappings:
+- concept: ReportingYear
+  object_mappings:
+  - referent_mappings:
+    - relationship: code
+      expression: C4_ASSESSMENT_DURATION.time_period
+- concept: Country
+  object_mappings:
+  - referent_mappings:
+    - relationship: code
+      expression: C4_ASSESSMENT_DURATION.country_code
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: code
+        expression: C4_ASSESSMENT_DURATION.country_code
+    children:
+    - object_mapping:
+        concept: CountryName
+        expression: C4_ASSESSMENT_DURATION.country_name
+      relationship: name
+- concept: Region
+  object_mappings:
+  - referent_mappings:
+    - relationship: code
+      expression: C4_ASSESSMENT_DURATION.region_code
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: code
+        expression: C4_ASSESSMENT_DURATION.region_code
+    children:
+    - object_mapping:
+        concept: RegionName
+        expression: C4_ASSESSMENT_DURATION.region_name
+      relationship: name
+    - object_mapping:
+        concept: Country
+        referent_mappings:
+        - relationship: code
+          expression: C4_ASSESSMENT_DURATION.country_code
+      relationship: country
+- concept: LocalAuthority
+  object_mappings:
+  - referent_mappings:
+    - relationship: code
+      expression: C4_ASSESSMENT_DURATION.new_la_code
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: code
+        expression: C4_ASSESSMENT_DURATION.new_la_code
+    children:
+    - object_mapping:
+        concept: LocalAuthorityName
+        expression: C4_ASSESSMENT_DURATION.la_name
+      relationship: name
+    - object_mapping:
+        concept: Region
+        referent_mappings:
+        - relationship: code
+          expression: C4_ASSESSMENT_DURATION.region_code
+      relationship: region
+- concept: AssessmentDurationBand
+  object_mappings:
+  - referent_mappings:
+    - relationship: topic
+      expression: C4_ASSESSMENT_DURATION.breakdown_topic
+    - relationship: name
+      expression: C4_ASSESSMENT_DURATION.breakdown
+- concept: AssessmentDurationObservation
+  object_mappings:
+  - referent_mappings:
+    - relationship: reporting_year
+      referent_mappings:
+      - relationship: code
+        expression: C4_ASSESSMENT_DURATION.time_period
+    - relationship: geographic_area
+      expression: C4_ASSESSMENT_DURATION.geographic_level
+    - relationship: duration_band
+      referent_mappings:
+      - relationship: topic
+        expression: C4_ASSESSMENT_DURATION.breakdown_topic
+      - relationship: name
+        expression: C4_ASSESSMENT_DURATION.breakdown
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: reporting_year
+        referent_mappings:
+        - relationship: code
+          expression: C4_ASSESSMENT_DURATION.time_period
+      - relationship: geographic_area
+        expression: C4_ASSESSMENT_DURATION.geographic_level
+      - relationship: duration_band
+        referent_mappings:
+        - relationship: topic
+          expression: C4_ASSESSMENT_DURATION.breakdown_topic
+        - relationship: name
+          expression: C4_ASSESSMENT_DURATION.breakdown
+    children:
+    - object_mapping:
+        concept: CompletedAssessmentCount
+        expression: C4_ASSESSMENT_DURATION.assessments_completed_count
+      relationship: completed_assessment_count
+    - object_mapping:
+        concept: CompletedAssessmentRate
+        expression: C4_ASSESSMENT_DURATION.assessments_completed_rate
+      relationship: completed_assessment_rate
+    - object_mapping:
+        concept: CompletedAssessmentPercentage
+        expression: C4_ASSESSMENT_DURATION.assessments_completed_pct
+      relationship: completed_assessment_percentage
+    - object_mapping:
+        concept: AssessmentDurationDays
+        expression: C4_ASSESSMENT_DURATION.days_count
+      relationship: assessment_duration_days

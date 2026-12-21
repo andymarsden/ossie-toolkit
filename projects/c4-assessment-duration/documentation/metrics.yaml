@@ -1,0 +1,54 @@
+# Toolkit supplemental metadata, not OSSIE. Reference supported semantic expressions.
+metrics:
+  - identifier: assessments_completed_count_numeric
+    business_definition: Assessments completed in the reporting year, excluding source suppression codes.
+    semantic_expression_reference: C4_ASSESSMENT_DURATION.assessments_completed_count_numeric
+    grain: One reporting year, geographic area and breakdown category
+    unit: assessments
+    population: Assessments completed in the annual collection period
+    aggregation: Published aggregate count; source rows must not be summed across geography levels or breakdown categories
+    date_basis: Reporting year ending 31 March
+    filters: Exclude c, u, x and z
+    null_handling: c, u, x and z evaluate to null in the numeric expression
+    desired_direction: higher_is_better
+    evidence: [SRC-001, SRC-002, SRC-004]
+    status: supported
+  - identifier: assessments_completed_rate_numeric
+    business_definition: Completed assessments per 10,000 children aged 0-17.
+    semantic_expression_reference: C4_ASSESSMENT_DURATION.assessments_completed_rate_numeric
+    grain: One reporting year, geographic area and breakdown category
+    unit: assessments per 10,000 children
+    population: Children aged 0-17 denominator population
+    aggregation: Published aggregate rate; do not recompute or sum across geography levels
+    date_basis: Reporting year ending 31 March
+    filters: Exclude c, u, x and z
+    null_handling: c, u, x and z evaluate to null in the numeric expression
+    desired_direction: neutral
+    evidence: [SRC-002, SRC-004]
+    status: supported
+  - identifier: assessments_completed_percentage_numeric
+    business_definition: Percentage of completed assessments in the breakdown category.
+    semantic_expression_reference: C4_ASSESSMENT_DURATION.assessments_completed_percentage_numeric
+    grain: One reporting year, geographic area and breakdown category
+    unit: percent
+    population: Published completed-assessment denominator
+    aggregation: Published aggregate percentage; do not sum across breakdown categories
+    date_basis: Reporting year ending 31 March
+    filters: Exclude c, u, x, z and k
+    null_handling: c, u, x, z and k evaluate to null in the numeric expression
+    desired_direction: neutral
+    evidence: [SRC-002, SRC-004]
+    status: supported
+  - identifier: assessment_duration_days_numeric
+    business_definition: Published assessment-duration percentile value in calendar days for project use.
+    semantic_expression_reference: C4_ASSESSMENT_DURATION.assessment_duration_days_numeric
+    grain: One reporting year, geographic area and duration summary category
+    unit: calendar days
+    population: Published assessment-duration distribution
+    aggregation: Published percentile value; do not sum or average percentile rows
+    date_basis: Reporting year ending 31 March
+    filters: Use summary-statistic breakdown rows
+    null_handling: z and u evaluate to null in the numeric expression
+    desired_direction: lower_is_better
+    evidence: [SRC-001, SRC-004, SRC-005]
+    status: critical unit assumption
