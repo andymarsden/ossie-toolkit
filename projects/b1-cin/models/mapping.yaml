@@ -1,0 +1,164 @@
+version: 0.3.0.dev0
+name: b1_cin_mapping
+description: Maps the B1 Children in Need ontology onto the implemented Gold semantic model.
+ontology_ref:
+  name: B1 Children in Need
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: b1_cin
+  iri: ./semantic-model.yaml
+concept_mappings:
+  - concept: ReportingYear
+    object_mappings:
+      - referent_mappings:
+          - relationship: year
+            expression: REPORTING_PERIOD.time_period
+
+  - concept: Country
+    object_mappings:
+      - referent_mappings:
+          - relationship: code
+            expression: GEOGRAPHY.country_code
+
+  - concept: Region
+    object_mappings:
+      - referent_mappings:
+          - relationship: code
+            expression: GEOGRAPHY.region_code
+
+  - concept: LocalAuthority
+    object_mappings:
+      - referent_mappings:
+          - relationship: code
+            expression: GEOGRAPHY.new_la_code
+
+  - concept: ReportingGeography
+    object_mappings:
+      - referent_mappings:
+          - relationship: geographic_level
+            expression: GEOGRAPHY.geographic_level
+    link_mappings:
+      - object_mapping:
+          referent_mappings:
+            - relationship: geographic_level
+              expression: GEOGRAPHY.geographic_level
+        children:
+          - relationship: in_country
+            object_mapping:
+              concept: Country
+              referent_mappings:
+                - relationship: code
+                  expression: GEOGRAPHY.country_code
+
+  - concept: SuppressionState
+    object_mappings:
+      - expression: B1_CIN_OBSERVATION.episodes_any_point_count_status
+      - expression: B1_CIN_OBSERVATION.episodes_any_point_rate_status
+      - expression: B1_CIN_OBSERVATION.cin_any_point_count_status
+      - expression: B1_CIN_OBSERVATION.cin_any_point_rate_status
+      - expression: B1_CIN_OBSERVATION.episodes_started_count_status
+      - expression: B1_CIN_OBSERVATION.episodes_started_rate_status
+      - expression: B1_CIN_OBSERVATION.cin_started_count_status
+      - expression: B1_CIN_OBSERVATION.cin_started_rate_status
+      - expression: B1_CIN_OBSERVATION.episodes_ended_count_status
+      - expression: B1_CIN_OBSERVATION.episodes_ended_rate_status
+      - expression: B1_CIN_OBSERVATION.cin_ended_count_status
+      - expression: B1_CIN_OBSERVATION.cin_ended_rate_status
+      - expression: B1_CIN_OBSERVATION.cin_31march_count_status
+      - expression: B1_CIN_OBSERVATION.cin_31march_rate_status
+      - expression: B1_CIN_OBSERVATION.awaiting_assessment_start_count_status
+      - expression: B1_CIN_OBSERVATION.awaiting_assessment_start_rate_status
+
+  - concept: MethodologyVersion
+    object_mappings:
+      - referent_mappings:
+          - relationship: name
+            expression: METHODOLOGY_COMPARABILITY.comparability_code
+
+  - concept: ChildrenInNeedObservation
+    object_mappings:
+      - referent_mappings:
+          - relationship: reporting_year
+            referent_mappings:
+              - relationship: year
+                expression: REPORTING_PERIOD.time_period
+          - relationship: reported_at
+            referent_mappings:
+              - relationship: geographic_level
+                expression: GEOGRAPHY.geographic_level
+    link_mappings:
+      - object_mapping:
+          referent_mappings:
+            - relationship: reporting_year
+              referent_mappings:
+                - relationship: year
+                  expression: REPORTING_PERIOD.time_period
+            - relationship: reported_at
+              referent_mappings:
+                - relationship: geographic_level
+                  expression: GEOGRAPHY.geographic_level
+        children:
+          - relationship: cin_31_march_count
+            object_mapping:
+              concept: CIN31MarchCount
+              expression: B1_CIN_OBSERVATION.cin_31march_count_numeric
+          - relationship: cin_31_march_rate
+            object_mapping:
+              concept: CIN31MarchRate
+              expression: B1_CIN_OBSERVATION.cin_31march_rate_published
+          - relationship: cin_any_point_count
+            object_mapping:
+              concept: CINAnyPointCount
+              expression: B1_CIN_OBSERVATION.cin_any_point_count_numeric
+          - relationship: cin_any_point_rate
+            object_mapping:
+              concept: CINAnyPointRate
+              expression: B1_CIN_OBSERVATION.cin_any_point_rate_published
+          - relationship: cin_started_count
+            object_mapping:
+              concept: CINStartedCount
+              expression: B1_CIN_OBSERVATION.cin_started_count_numeric
+          - relationship: cin_started_rate
+            object_mapping:
+              concept: CINStartedRate
+              expression: B1_CIN_OBSERVATION.cin_started_rate_published
+          - relationship: cin_ended_count
+            object_mapping:
+              concept: CINEndedCount
+              expression: B1_CIN_OBSERVATION.cin_ended_count_numeric
+          - relationship: cin_ended_rate
+            object_mapping:
+              concept: CINEndedRate
+              expression: B1_CIN_OBSERVATION.cin_ended_rate_published
+          - relationship: episodes_any_point_count
+            object_mapping:
+              concept: EpisodesAnyPointCount
+              expression: B1_CIN_OBSERVATION.episodes_any_point_count_numeric
+          - relationship: episodes_any_point_rate
+            object_mapping:
+              concept: EpisodesAnyPointRate
+              expression: B1_CIN_OBSERVATION.episodes_any_point_rate_published
+          - relationship: episodes_started_count
+            object_mapping:
+              concept: EpisodesStartedCount
+              expression: B1_CIN_OBSERVATION.episodes_started_count_numeric
+          - relationship: episodes_started_rate
+            object_mapping:
+              concept: EpisodesStartedRate
+              expression: B1_CIN_OBSERVATION.episodes_started_rate_published
+          - relationship: episodes_ended_count
+            object_mapping:
+              concept: EpisodesEndedCount
+              expression: B1_CIN_OBSERVATION.episodes_ended_count_numeric
+          - relationship: episodes_ended_rate
+            object_mapping:
+              concept: EpisodesEndedRate
+              expression: B1_CIN_OBSERVATION.episodes_ended_rate_published
+          - relationship: cin_awaiting_assessment_count
+            object_mapping:
+              concept: CINAwaitingAssessmentCount
+              expression: B1_CIN_OBSERVATION.awaiting_assessment_start_count_numeric
+          - relationship: cin_awaiting_assessment_rate
+            object_mapping:
+              concept: CINAwaitingAssessmentRate
+              expression: B1_CIN_OBSERVATION.awaiting_assessment_start_rate_published

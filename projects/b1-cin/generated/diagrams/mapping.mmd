@@ -1,0 +1,25 @@
+flowchart TD
+    ONT["Ontology<br/>B1 Children in Need"]
+    SEM["Semantic Model<br/>b1_cin"]
+    MAP["Standalone Mapping<br/>b1_cin_mapping"]
+    RY["ReportingYear<br/>Mapped"]
+    COUNTRY["Country<br/>Mapped"]
+    REGION["Region<br/>Mapped"]
+    GEO["ReportingGeography<br/>Mapped"]
+    OBS["ChildrenInNeedObservation<br/>Mapped"]
+    STATE["SuppressionState<br/>Mapped"]
+    LA["LocalAuthority<br/>Unmapped/unresolved"]
+    LIFE["Person/episode lifecycle<br/>Explicitly not mapped"]
+    MV["MethodologyVersion<br/>Proposed/unmapped"]
+
+    ONT --> MAP
+    SEM --> MAP
+    MAP --> RY
+    MAP --> COUNTRY
+    MAP --> REGION
+    MAP --> GEO
+    MAP --> OBS
+    MAP --> STATE
+    MAP -. "No crosswalk" .-> LA
+    MAP -. "Aggregate source boundary" .-> LIFE
+    MAP -. "Not currently mapped" .-> MV

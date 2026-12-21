@@ -1,0 +1,36 @@
+issues:
+  - id: ISS-001
+    severity: critical
+    status: unresolved
+    scope: geography
+    description: No approved effective-date old/new local-authority code crosswalk.
+  - id: ISS-002
+    severity: major
+    scope: methodology
+    status: unresolved
+    description: Pre-2018 episode values require explicit comparability caveats under the revised 2018 method.
+  - id: ISS-003
+    severity: critical
+    scope: physical_sql
+    status: blocked
+    description: SQL dialect and target are not configured.
+  - id: ISS-004
+    severity: critical
+    scope: business_acceptance
+    status: blocked
+    description: Independent business-owner and reviewer acceptance has not been recorded.
+  - id: ISS-005
+    severity: critical
+    status: approved_and_remapped
+    scope: semantic_physical_alignment
+    description: Semantic model and mapping approved for remap to implemented b1_cin Gold fact/dimension tables; ontology unchanged.
+  - id: ISS-006
+    severity: critical
+    status: blocked
+    scope: physical_execution
+    description: No live SQL execution results are available, so duplicate facts, orphan keys, 2026 totals and database constraints are not claimed passed.
+  - id: ISS-007
+    severity: major
+    status: blocked
+    scope: raw_source_schema
+    description: Tagged schema extract contains no public.open_data_b1_cin row set, so raw source table existence and live column types cannot be independently confirmed here.

@@ -1,0 +1,44 @@
+# Toolkit-owned evidence index, not OSSIE.
+links:
+  - source: projects/b1-cin/inputs/datasets/b1_cin_2013_to_2026.csv
+    artifact: models/semantic-model.yaml
+    elements:
+      - B1_CIN_OBSERVATION
+      - 43 semantic fields
+      - 16 dataset metrics
+    status: confirmed
+  - source: projects/b1-cin/inputs/reference/data-guidance.txt
+    artifact: models/ontology.yaml
+    elements:
+      - ReportingYear
+      - ReportingGeography
+      - ChildrenInNeedPopulation
+      - CIN and episode measure concepts
+    status: confirmed
+  - source: projects/b1-cin/analysis/modelling-plan.md
+    artifact: models/mapping.yaml
+    elements:
+      - concept_mappings
+      - unmapped local-authority and lifecycle scope
+    status: approved
+  - source: projects/b1-cin/analysis/data-profile.json
+    artifact: models/semantic-model.yaml
+    elements:
+      - proposed source_row_key
+      - unique key
+      - c/u/x suppression fields
+      - metric exclusions
+    status: inferred
+  - source: projects/b1-cin/analysis/data-gaps.md
+    artifact: models/ontology.yaml
+    elements:
+      - Region
+      - LocalAuthority
+      - region-to-local-authority hierarchy
+    status: unresolved
+  - source: https://explore-education-statistics.service.gov.uk/methodology/children-in-need
+    artifact: models/ontology.yaml
+    elements:
+      - MethodologyVersion
+      - revised episode-method caveat
+    status: proposed

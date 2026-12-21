@@ -1,0 +1,354 @@
+version: 0.3.0.dev0
+name: b1_cin
+description: >-
+  B1 Children in Need semantic model remapped to the implemented
+  b1_cin_silver/b1_cin_gold PostgreSQL evidence.
+ai_context:
+  instructions: >-
+    Use the Gold fact and dimensions for the 2013-2026 annual aggregate population.
+    Preserve raw count/rate publication values separately from nullable numeric
+    values and status codes. Exclude c/u/x/z/k states from numeric metrics; do not
+    convert publication states to zero. Do not sum rates or mixed reporting levels.
+    National and regional totals are rounded and may differ from component sums.
+  evidence:
+    - projects/b1-cin/inputs/datasets/b1_cin_2013_to_2026.csv
+    - projects/b1-cin/inputs/schemas/source-schema.csv
+    - projects/b1-cin/analysis/data-profile.json
+    - projects/b1-cin/analysis/modelling-plan.md
+datasets:
+  - name: B1_CIN_OBSERVATION
+    source: b1_cin_gold.fact_b1_cin_observation
+    primary_key: [source_row_key]
+    unique_keys:
+      - [reporting_period_key, reporting_geography_key]
+    description: >-
+      One implemented Gold aggregate observation per reporting period and geography.
+      Person-level and episode-level identities are not present.
+    fields:
+      - name: source_row_key
+        expression: {sql: source_row_key}
+        datatype: String
+      - name: reporting_period_key
+        expression: {sql: reporting_period_key}
+        datatype: Integer
+      - name: reporting_geography_key
+        expression: {sql: reporting_geography_key}
+        datatype: Integer
+      - name: methodology_comparability_key
+        expression: {sql: methodology_comparability_key}
+        datatype: Integer
+      - name: episodes_any_point_count_raw
+        expression: {sql: episodes_any_point_count_raw}
+        datatype: String
+      - name: episodes_any_point_count_numeric
+        expression: {sql: episodes_any_point_count_numeric}
+        datatype: Integer
+      - name: episodes_any_point_count_status
+        expression: {sql: episodes_any_point_count_status}
+        datatype: String
+      - name: cin_any_point_count_raw
+        expression: {sql: cin_any_point_count_raw}
+        datatype: String
+      - name: cin_any_point_count_numeric
+        expression: {sql: cin_any_point_count_numeric}
+        datatype: Integer
+      - name: cin_any_point_count_status
+        expression: {sql: cin_any_point_count_status}
+        datatype: String
+      - name: episodes_started_count_raw
+        expression: {sql: episodes_started_count_raw}
+        datatype: String
+      - name: episodes_started_count_numeric
+        expression: {sql: episodes_started_count_numeric}
+        datatype: Integer
+      - name: episodes_started_count_status
+        expression: {sql: episodes_started_count_status}
+        datatype: String
+      - name: cin_started_count_raw
+        expression: {sql: cin_started_count_raw}
+        datatype: String
+      - name: cin_started_count_numeric
+        expression: {sql: cin_started_count_numeric}
+        datatype: Integer
+      - name: cin_started_count_status
+        expression: {sql: cin_started_count_status}
+        datatype: String
+      - name: episodes_ended_count_raw
+        expression: {sql: episodes_ended_count_raw}
+        datatype: String
+      - name: episodes_ended_count_numeric
+        expression: {sql: episodes_ended_count_numeric}
+        datatype: Integer
+      - name: episodes_ended_count_status
+        expression: {sql: episodes_ended_count_status}
+        datatype: String
+      - name: cin_ended_count_raw
+        expression: {sql: cin_ended_count_raw}
+        datatype: String
+      - name: cin_ended_count_numeric
+        expression: {sql: cin_ended_count_numeric}
+        datatype: Integer
+      - name: cin_ended_count_status
+        expression: {sql: cin_ended_count_status}
+        datatype: String
+      - name: cin_31march_count_raw
+        expression: {sql: cin_31march_count_raw}
+        datatype: String
+      - name: cin_31march_count_numeric
+        expression: {sql: cin_31march_count_numeric}
+        datatype: Integer
+      - name: cin_31march_count_status
+        expression: {sql: cin_31march_count_status}
+        datatype: String
+      - name: awaiting_assessment_start_count_raw
+        expression: {sql: awaiting_assessment_start_count_raw}
+        datatype: String
+      - name: awaiting_assessment_start_count_numeric
+        expression: {sql: awaiting_assessment_start_count_numeric}
+        datatype: Integer
+      - name: awaiting_assessment_start_count_status
+        expression: {sql: awaiting_assessment_start_count_status}
+        datatype: String
+      - name: episodes_any_point_rate_raw
+        expression: {sql: episodes_any_point_rate_raw}
+        datatype: String
+      - name: episodes_any_point_rate_published
+        expression: {sql: episodes_any_point_rate_published}
+        datatype: Decimal
+      - name: episodes_any_point_rate_status
+        expression: {sql: episodes_any_point_rate_status}
+        datatype: String
+      - name: cin_any_point_rate_raw
+        expression: {sql: cin_any_point_rate_raw}
+        datatype: String
+      - name: cin_any_point_rate_published
+        expression: {sql: cin_any_point_rate_published}
+        datatype: Decimal
+      - name: cin_any_point_rate_status
+        expression: {sql: cin_any_point_rate_status}
+        datatype: String
+      - name: episodes_started_rate_raw
+        expression: {sql: episodes_started_rate_raw}
+        datatype: String
+      - name: episodes_started_rate_published
+        expression: {sql: episodes_started_rate_published}
+        datatype: Decimal
+      - name: episodes_started_rate_status
+        expression: {sql: episodes_started_rate_status}
+        datatype: String
+      - name: cin_started_rate_raw
+        expression: {sql: cin_started_rate_raw}
+        datatype: String
+      - name: cin_started_rate_published
+        expression: {sql: cin_started_rate_published}
+        datatype: Decimal
+      - name: cin_started_rate_status
+        expression: {sql: cin_started_rate_status}
+        datatype: String
+      - name: episodes_ended_rate_raw
+        expression: {sql: episodes_ended_rate_raw}
+        datatype: String
+      - name: episodes_ended_rate_published
+        expression: {sql: episodes_ended_rate_published}
+        datatype: Decimal
+      - name: episodes_ended_rate_status
+        expression: {sql: episodes_ended_rate_status}
+        datatype: String
+      - name: cin_ended_rate_raw
+        expression: {sql: cin_ended_rate_raw}
+        datatype: String
+      - name: cin_ended_rate_published
+        expression: {sql: cin_ended_rate_published}
+        datatype: Decimal
+      - name: cin_ended_rate_status
+        expression: {sql: cin_ended_rate_status}
+        datatype: String
+      - name: cin_31march_rate_raw
+        expression: {sql: cin_31march_rate_raw}
+        datatype: String
+      - name: cin_31march_rate_published
+        expression: {sql: cin_31march_rate_published}
+        datatype: Decimal
+      - name: cin_31march_rate_status
+        expression: {sql: cin_31march_rate_status}
+        datatype: String
+      - name: awaiting_assessment_start_rate_raw
+        expression: {sql: awaiting_assessment_start_rate_raw}
+        datatype: String
+      - name: awaiting_assessment_start_rate_published
+        expression: {sql: awaiting_assessment_start_rate_published}
+        datatype: Decimal
+      - name: awaiting_assessment_start_rate_status
+        expression: {sql: awaiting_assessment_start_rate_status}
+        datatype: String
+      - name: source_row_count
+        expression: {sql: source_row_count}
+        datatype: Integer
+      - name: duplicate_conflict
+        expression: {sql: duplicate_conflict}
+        datatype: Boolean
+      - name: source_present_in_current_run
+        expression: {sql: source_present_in_current_run}
+        datatype: Boolean
+    metrics:
+      - name: episodes_any_point_count_sum
+        expression: {sql: "SUM(episodes_any_point_count_numeric)"}
+        datatype: Integer
+        display_name: Episodes of need at any point
+      - name: episodes_any_point_rate_sum
+        expression: {sql: "SUM(episodes_any_point_rate_published)"}
+        datatype: Decimal
+        display_name: Episodes of need rate at any point
+        description: Source-published value; non-additive.
+      - name: cin_any_point_count_sum
+        expression: {sql: "SUM(cin_any_point_count_numeric)"}
+        datatype: Integer
+        display_name: Children in need at any point
+      - name: cin_any_point_rate_sum
+        expression: {sql: "SUM(cin_any_point_rate_published)"}
+        datatype: Decimal
+        display_name: Children in need rate at any point
+        description: Source-published value; non-additive.
+      - name: episodes_started_count_sum
+        expression: {sql: "SUM(episodes_started_count_numeric)"}
+        datatype: Integer
+        display_name: Episodes of need started
+        description: Revised-method comparability caveat applies to pre-2018 values.
+      - name: episodes_started_rate_sum
+        expression: {sql: "SUM(episodes_started_rate_published)"}
+        datatype: Decimal
+        display_name: Episodes of need started rate
+        description: Source-published value; non-additive.
+      - name: cin_started_count_sum
+        expression: {sql: "SUM(cin_started_count_numeric)"}
+        datatype: Integer
+        display_name: Children in need starting an episode
+      - name: cin_started_rate_sum
+        expression: {sql: "SUM(cin_started_rate_published)"}
+        datatype: Decimal
+        display_name: Children in need starting an episode rate
+        description: Source-published value; non-additive.
+      - name: episodes_ended_count_sum
+        expression: {sql: "SUM(episodes_ended_count_numeric)"}
+        datatype: Integer
+        display_name: Episodes of need ended
+        description: Revised-method comparability caveat applies to pre-2018 values.
+      - name: episodes_ended_rate_sum
+        expression: {sql: "SUM(episodes_ended_rate_published)"}
+        datatype: Decimal
+        display_name: Episodes of need ended rate
+        description: Source-published value; non-additive.
+      - name: cin_ended_count_sum
+        expression: {sql: "SUM(cin_ended_count_numeric)"}
+        datatype: Integer
+        display_name: Children in need ending an episode
+      - name: cin_ended_rate_sum
+        expression: {sql: "SUM(cin_ended_rate_published)"}
+        datatype: Decimal
+        display_name: Children in need ending an episode rate
+        description: Source-published value; non-additive.
+      - name: cin_31march_count_sum
+        expression: {sql: "SUM(cin_31march_count_numeric)"}
+        datatype: Integer
+        display_name: Children in need at 31 March
+      - name: cin_31march_rate_sum
+        expression: {sql: "SUM(cin_31march_rate_published)"}
+        datatype: Decimal
+        display_name: Children in need rate at 31 March
+        description: Source-published value; non-additive.
+      - name: awaiting_assessment_start_count_sum
+        expression: {sql: "SUM(awaiting_assessment_start_count_numeric)"}
+        datatype: Integer
+        display_name: Children in need awaiting assessment at 31 March
+      - name: awaiting_assessment_start_rate_sum
+        expression: {sql: "SUM(awaiting_assessment_start_rate_published)"}
+        datatype: Decimal
+        display_name: Children in need awaiting assessment rate at 31 March
+        description: Source-published value; non-additive.
+
+  - name: REPORTING_PERIOD
+    source: b1_cin_gold.dim_reporting_period
+    primary_key: [reporting_period_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: reporting_period_key
+        expression: {sql: reporting_period_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: time_period
+        expression: {sql: time_period}
+        datatype: Integer
+        dimension: {is_time: true}
+      - name: time_identifier
+        expression: {sql: time_identifier}
+        datatype: String
+
+  - name: GEOGRAPHY
+    source: b1_cin_gold.dim_geography
+    primary_key: [reporting_geography_key]
+    unique_keys: [[natural_key]]
+    fields:
+      - name: reporting_geography_key
+        expression: {sql: reporting_geography_key}
+        datatype: Integer
+      - name: natural_key
+        expression: {sql: natural_key}
+        datatype: String
+      - name: geographic_level
+        expression: {sql: geographic_level}
+        datatype: String
+      - name: country_code
+        expression: {sql: country_code}
+        datatype: String
+      - name: country_name
+        expression: {sql: country_name}
+        datatype: String
+      - name: region_code
+        expression: {sql: region_code}
+        datatype: String
+      - name: region_name
+        expression: {sql: region_name}
+        datatype: String
+      - name: old_la_code
+        expression: {sql: old_la_code}
+        datatype: String
+      - name: new_la_code
+        expression: {sql: new_la_code}
+        datatype: String
+      - name: la_name
+        expression: {sql: la_name}
+        datatype: String
+
+  - name: SUPPRESSION_STATUS
+    source: b1_cin_gold.dim_suppression_status
+    primary_key: [suppression_status_code]
+    fields:
+      - name: suppression_status_code
+        expression: {sql: suppression_status_code}
+        datatype: String
+      - name: status_meaning
+        expression: {sql: status_meaning}
+        datatype: String
+
+  - name: METHODOLOGY_COMPARABILITY
+    source: b1_cin_gold.dim_methodology_comparability
+    primary_key: [methodology_comparability_key]
+    unique_keys: [[comparability_code]]
+    fields:
+      - name: methodology_comparability_key
+        expression: {sql: methodology_comparability_key}
+        datatype: Integer
+      - name: comparability_code
+        expression: {sql: comparability_code}
+        datatype: String
+      - name: reporting_year_start
+        expression: {sql: reporting_year_start}
+        datatype: Integer
+      - name: reporting_year_end
+        expression: {sql: reporting_year_end}
+        datatype: Integer
+      - name: status_meaning
+        expression: {sql: status_meaning}
+        datatype: String
