@@ -1,6 +1,6 @@
 version: 0.3.0.dev0
 name: a4_cpp_mapping
-description: Maps the A4 CPP ontology onto the aggregate CSV semantic model.
+description: Maps the A4 CPP ontology onto the implemented A4 CPP Silver/Gold semantic model.
 ontology_ref:
   name: A4 Child Protection Plans
   iri: ./ontology.yaml
@@ -12,37 +12,37 @@ concept_mappings:
     object_mappings:
       - referent_mappings:
           - relationship: year
-            expression: A4_CPP_OBSERVATION.time_period
+            expression: REPORTING_PERIOD.time_period
 
   - concept: Country
     object_mappings:
       - referent_mappings:
           - relationship: code
-            expression: A4_CPP_OBSERVATION.country_code
+            expression: GEOGRAPHY.country_code
 
   - concept: Region
     object_mappings:
       - referent_mappings:
           - relationship: code
-            expression: A4_CPP_OBSERVATION.region_code
+            expression: GEOGRAPHY.region_code
 
   - concept: LocalAuthority
     object_mappings:
       - referent_mappings:
           - relationship: code
-            expression: A4_CPP_OBSERVATION.new_la_code
+            expression: GEOGRAPHY.new_la_code
 
   - concept: ReportingGeography
     object_mappings:
       - referent_mappings:
           - relationship: geographic_level
-            expression: A4_CPP_OBSERVATION.geographic_level
+            expression: GEOGRAPHY.geographic_level
 
   - concept: BreakdownTopic
     object_mappings:
       - referent_mappings:
           - relationship: name
-            expression: A4_CPP_OBSERVATION.breakdown_topic
+            expression: BREAKDOWN.breakdown_topic
 
   - concept: BreakdownCategory
     object_mappings:
@@ -50,21 +50,26 @@ concept_mappings:
           - relationship: topic
             referent_mappings:
               - relationship: name
-                expression: A4_CPP_OBSERVATION.breakdown_topic
+                expression: BREAKDOWN.breakdown_topic
           - relationship: name
-            expression: A4_CPP_OBSERVATION.breakdown
+            expression: BREAKDOWN.breakdown
 
   - concept: AbusePlanType
     object_mappings:
       - referent_mappings:
           - relationship: name
-            expression: A4_CPP_OBSERVATION.abuse_type
+            expression: ABUSE_PLAN_TYPE.abuse_type
 
   - concept: AbuseCategory
     object_mappings:
       - referent_mappings:
           - relationship: name
-            expression: A4_CPP_OBSERVATION.abuse_category
+            expression: ABUSE_CATEGORY.abuse_category
+
+  - concept: SuppressionState
+    object_mappings:
+      - expression: A4_CPP_OBSERVATION.at31march_status_code
+      - expression: A4_CPP_OBSERVATION.started_status_code
 
   - concept: A4CppObservation
     object_mappings:
@@ -72,60 +77,60 @@ concept_mappings:
           - relationship: reporting_year
             referent_mappings:
               - relationship: year
-                expression: A4_CPP_OBSERVATION.time_period
+                expression: REPORTING_PERIOD.time_period
           - relationship: reported_at
             referent_mappings:
               - relationship: geographic_level
-                expression: A4_CPP_OBSERVATION.geographic_level
+                expression: GEOGRAPHY.geographic_level
           - relationship: classified_by
             referent_mappings:
               - relationship: topic
                 referent_mappings:
                   - relationship: name
-                    expression: A4_CPP_OBSERVATION.breakdown_topic
+                    expression: BREAKDOWN.breakdown_topic
               - relationship: name
-                expression: A4_CPP_OBSERVATION.breakdown
+                expression: BREAKDOWN.breakdown
           - relationship: abuse_type
             referent_mappings:
               - relationship: name
-                expression: A4_CPP_OBSERVATION.abuse_type
+                expression: ABUSE_PLAN_TYPE.abuse_type
           - relationship: abuse_category
             referent_mappings:
               - relationship: name
-                expression: A4_CPP_OBSERVATION.abuse_category
+                expression: ABUSE_CATEGORY.abuse_category
     link_mappings:
       - object_mapping:
           referent_mappings:
             - relationship: reporting_year
               referent_mappings:
                 - relationship: year
-                  expression: A4_CPP_OBSERVATION.time_period
+                  expression: REPORTING_PERIOD.time_period
             - relationship: reported_at
               referent_mappings:
                 - relationship: geographic_level
-                  expression: A4_CPP_OBSERVATION.geographic_level
+                  expression: GEOGRAPHY.geographic_level
             - relationship: classified_by
               referent_mappings:
                 - relationship: topic
                   referent_mappings:
                     - relationship: name
-                      expression: A4_CPP_OBSERVATION.breakdown_topic
+                      expression: BREAKDOWN.breakdown_topic
                 - relationship: name
-                  expression: A4_CPP_OBSERVATION.breakdown
+                  expression: BREAKDOWN.breakdown
             - relationship: abuse_type
               referent_mappings:
                 - relationship: name
-                  expression: A4_CPP_OBSERVATION.abuse_type
+                  expression: ABUSE_PLAN_TYPE.abuse_type
             - relationship: abuse_category
               referent_mappings:
                 - relationship: name
-                  expression: A4_CPP_OBSERVATION.abuse_category
+                  expression: ABUSE_CATEGORY.abuse_category
         children:
           - relationship: at_31_march_count
             object_mapping:
               concept: A4CppAt31MarchCount
-              expression: A4_CPP_OBSERVATION.cpp_31march_count
+              expression: A4_CPP_OBSERVATION.cpp_31march_numeric
           - relationship: started_count
             object_mapping:
               concept: A4CppStartedCount
-              expression: A4_CPP_OBSERVATION.cpp_started_count
+              expression: A4_CPP_OBSERVATION.cpp_started_numeric

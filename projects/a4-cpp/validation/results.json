@@ -1,5 +1,5 @@
 {
-  "status": "pass_with_blocked_physical_validation",
+  "status": "pass_with_blocked_execution_and_physical_discrepancy",
   "checks": [
     {"id": "VAL-001", "scope": "reference-lock", "method": "lock-file inspection", "status": "pass", "severity": "critical"},
     {"id": "VAL-002", "scope": "ontology-schema", "method": "official OSSIE ontology validator", "status": "pass", "severity": "critical"},
@@ -11,10 +11,15 @@
     {"id": "VAL-008", "scope": "suppression-profile", "method": "Python csv.DictReader", "status": "pass", "evidence": "31march c=3664,x=712,u=16; started c=2963,x=1342,u=16", "severity": "major"},
     {"id": "VAL-009", "scope": "official-national-totals", "method": "Python csv.DictReader", "status": "pass", "evidence": "Initial/Latest category sums and grand totals recorded; rounded differences observed", "severity": "major"},
     {"id": "VAL-010", "scope": "proposed-sql-syntax", "method": "SQLGlot PostgreSQL parser", "status": "pass", "severity": "major"},
-    {"id": "VAL-011", "scope": "a4-physical-schema-evidence", "method": "local file inspection", "status": "blocked", "severity": "critical", "evidence": "source-schema.csv describes ehe_* tables, not public.open_data_a4_cpp"},
-    {"id": "VAL-012", "scope": "live-supabase-execution", "method": "not connected", "status": "not_run", "severity": "critical"},
-    {"id": "VAL-013", "scope": "duplicate-fact-live-check", "method": "no execution evidence", "status": "not_run", "severity": "critical"},
-    {"id": "VAL-014", "scope": "orphan-key-live-check", "method": "no execution evidence", "status": "not_run", "severity": "critical"},
-    {"id": "VAL-015", "scope": "geography-crosswalk", "method": "evidence review", "status": "blocked", "severity": "critical"}
+    {"id": "VAL-011", "scope": "implemented-a4-schema-evidence", "method": "local source-schema.csv inspection", "status": "pass", "evidence": "82 column rows across 8 A4 Silver/Gold tables", "severity": "major"},
+    {"id": "VAL-012", "scope": "raw-source-schema", "method": "local source-schema.csv inspection", "status": "blocked", "severity": "critical", "evidence": "No public.open_data_a4_cpp row is present"},
+    {"id": "VAL-013", "scope": "proposed-versus-implemented-silver-drift", "method": "static column comparison", "status": "fail", "severity": "major", "evidence": "Proposed SQL adds cpp_31march_conflict_values and cpp_started_conflict_values, absent from the tagged schema"},
+    {"id": "VAL-014", "scope": "gold-column-and-type-alignment", "method": "static column/type comparison", "status": "pass", "severity": "major", "evidence": "Tagged Gold names and key/numeric/text/timestamp types match proposed DDL"},
+    {"id": "VAL-015", "scope": "live-supabase-execution", "method": "not connected", "status": "not_run", "severity": "critical"},
+    {"id": "VAL-016", "scope": "duplicate-fact-live-check", "method": "no execution evidence", "status": "not_run", "severity": "critical"},
+    {"id": "VAL-017", "scope": "orphan-key-live-check", "method": "no execution evidence", "status": "not_run", "severity": "critical"},
+    {"id": "VAL-018", "scope": "geography-crosswalk", "method": "evidence review", "status": "blocked", "severity": "critical"},
+    {"id": "VAL-019", "scope": "approved-gold-semantic-remap", "method": "official OSSIE semantic and mapping validation", "status": "pass", "evidence": "Semantic model and mapping pass pinned validators after Gold remap", "severity": "critical"},
+    {"id": "VAL-020", "scope": "ontology-preservation", "method": "file diff and validator", "status": "pass", "evidence": "ontology.yaml unchanged", "severity": "major"}
   ]
 }

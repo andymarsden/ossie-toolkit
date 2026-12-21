@@ -1,5 +1,5 @@
 # Validation report
-Status: pass with documented limitations
+Status: pass with documented limitations; live execution checks not_run
 
 | Check | Method | Evidence | Status |
 | --- | --- | --- | --- |
@@ -20,6 +20,23 @@ Status: pass with documented limitations
 - Physical database execution
 - SQL dialect-specific execution
 - Live Supabase schema, table/column, constraint or execution-result comparison
+
+## Current actual physical evidence
+
+The tagged A4 schema extract contains 82 column rows across eight implemented
+tables:
+
+- `a4_cpp_silver.a4_cpp_observation`
+- `a4_cpp_gold.dim_reporting_period`
+- `a4_cpp_gold.dim_geography`
+- `a4_cpp_gold.dim_breakdown`
+- `a4_cpp_gold.dim_abuse_plan_type`
+- `a4_cpp_gold.dim_abuse_category`
+- `a4_cpp_gold.dim_suppression_status`
+- `a4_cpp_gold.fact_a4_cpp_observation`
+
+It contains no `public.open_data_a4_cpp` row. It provides schema evidence, not
+row-count or execution evidence.
 
 ## Added validation review
 
@@ -47,10 +64,17 @@ Ontology `requires` expressions were reported by the validator as not syntax-che
 
 | Check | Evidence | Status |
 | --- | --- | --- |
-| Source schema `public.open_data_a4_cpp` | No A4-specific live or schema extract; tagged source-schema.csv is for `ehe_*` | blocked |
-| Proposed Silver/Gold SQL structure | SQLGlot parser accepted all individual and consolidated scripts | pass as static syntax check only |
-| Implemented Supabase schema types/constraints | Not available without database access | blocked |
-| SQL execution results, duplicate facts, orphan keys | No execution evidence | blocked |
+| Implemented A4 table/column set | 82 tagged rows across eight A4 Silver/Gold tables | pass as static schema evidence |
+| Raw source table `public.open_data_a4_cpp` | No schema row in tagged source-schema.csv | blocked |
+| Implemented Silver/Gold data types | Gold keys bigint; text names/status; numeric bigint; booleans; timestamps | pass as static schema evidence |
+| Generated DDL column/type alignment | Gold names and types match tagged schema extract; conflict-array columns do not | fail for proposed DDL drift |
+| Implemented constraints and joins | Source-schema extract does not include constraint or key metadata | not_run |
+| SQL execution results, duplicate facts, orphan keys | No execution evidence | not_run |
+
+Further read-only checks are in
+[06_manual_physical_validation.sql](/workspaces/ossie-toolkit/projects/a4-cpp/generated/sql/validation/06_manual_physical_validation.sql)
+and
+[07_manual_schema_reconciliation.sql](/workspaces/ossie-toolkit/projects/a4-cpp/generated/sql/validation/07_manual_schema_reconciliation.sql).
 
 ### Business validation
 
@@ -65,21 +89,30 @@ Ontology `requires` expressions were reported by the validator as not syntax-che
 
 ## Discrepancies and proposed changes
 
-No ontology meaning change is recommended.
+No ontology meaning change was made.
 
-1. **Physical evidence mismatch:** `inputs/schemas/source-schema.csv` describes EHE,
-   not A4 CPP or `public.open_data_a4_cpp`. It cannot validate A4 physical tables.
-2. **Semantic model source:** the current semantic model references the local CSV.
-   It should remain CSV-authoritative until live Gold evidence proves that a
-   physical implementation matches the grain and field semantics.
-3. **Conflict handling:** the proposed Silver transform previously could choose
-   one raw value arbitrarily for conflicting duplicate grain rows. No duplicate
-   exists in the supplied CSV, but live duplicates require an approved rule.
-   **Approved change:** preserve conflict values and block fact population
-   rather than choosing silently.
-4. **Status scope:** the semantic model currently handles `c`, `x`, `u`; the
-   supplied guidance and CSV also mention `z`/`k`, but neither is observed in
-   the A4 count columns. No unsupported business conversion is recommended.
-5. **Mapping:** no mapping change is recommended until Gold implementation
-   evidence is available. The mapping should remain on the current CSV semantic
-   source, not be repointed speculatively.
+### Approved material change
+
+The semantic model and mapping were approved for remapping to the implemented
+A4 Gold fact and dimensions. The ontology was unchanged.
+
+1. **Conflict-array DDL drift:** the proposed `01_silver_schema.sql` adds
+   `cpp_31march_conflict_values` and `cpp_started_conflict_values`, but the
+   actual tagged Silver schema has neither column. The proposed SQL also fills
+   those columns. Until approved, do not claim proposed and implemented Silver
+   schemas match. Proposed SQL change: remove both arrays and either add a
+   separate approved conflict table or leave conflict evidence in
+   `duplicate_conflict` plus an external/manual review output.
+2. **Semantic model source remap:** `A4_CPP_OBSERVATION` now maps to
+   `a4_cpp_gold.fact_a4_cpp_observation`; five Gold dimensions/status datasets
+   are declared for reporting period, geography, breakdown, abuse plan type,
+   abuse category and suppression status.
+3. **Mapping scope:** ontology concepts now map to the implemented Gold
+   dimension/fact datasets; no ontology concept definitions changed.
+4. **Conflict handling:** no duplicate fact or execution evidence is available.
+   The local CSV has zero candidate-key duplicates. Keep Gold fact population
+   blocked for conflicts as a proposed safeguard, but do not claim the
+   implemented database uses this rule.
+5. **Status scope:** the semantic model handles `c`, `x`, `u`; the guidance
+   defines `z`/`k`, but no `z` or `k` was observed in the A4 count columns.
+   No unsupported conversion is recommended.

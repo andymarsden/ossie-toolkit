@@ -35,3 +35,14 @@ links:
       - LocalAuthority
       - region-to-local-authority hierarchy
     status: unresolved
+  - source: projects/a4-cpp/inputs/schemas/source-schema.csv
+    artifact: models/semantic-model.yaml
+    elements:
+      - A4_CPP_OBSERVATION
+      - REPORTING_PERIOD
+      - GEOGRAPHY
+      - BREAKDOWN
+      - ABUSE_PLAN_TYPE
+      - ABUSE_CATEGORY
+      - SUPPRESSION_STATUS
+    status: confirmed
