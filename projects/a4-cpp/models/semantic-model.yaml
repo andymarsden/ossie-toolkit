@@ -1,0 +1,139 @@
+version: 0.3.0.dev0
+name: a4_cpp
+description: >-
+  Child protection plan observations published in the A4 2013-2026 data
+  extract. The source is an aggregate fact and not a person-level dataset.
+ai_context:
+  instructions: >-
+    Use the aggregate source row as one observation. Preserve c, x and u
+    states separately from numeric counts. Do not sum National, Regional and
+    Local authority observations together. Do not sum Total rows with category
+    rows or infer exact reconciliation across rounded totals.
+  evidence:
+    - projects/a4-cpp/inputs/datasets/a4_cpp.csv
+    - projects/a4-cpp/inputs/reference/data-guidance.txt
+    - projects/a4-cpp/inputs/reference/web-sources.md
+    - projects/a4-cpp/analysis/data-profile.json
+datasets:
+  - name: A4_CPP_OBSERVATION
+    source: projects/a4-cpp/inputs/datasets/a4_cpp.csv
+    primary_key:
+      - time_period
+      - time_identifier
+      - geographic_level
+      - country_code
+      - region_code
+      - old_la_code
+      - new_la_code
+      - la_name
+      - breakdown_topic
+      - breakdown
+      - abuse_type
+      - abuse_category
+    unique_keys:
+      - [time_period, time_identifier, geographic_level, country_code, region_code, old_la_code, new_la_code, la_name, breakdown_topic, breakdown, abuse_type, abuse_category]
+    description: One aggregate published A4 observation.
+    ai_context:
+      instructions: >-
+        Blank geography fields are structural. Count fields contain numeric
+        values or c, x or u publication states. no implied person-level identity.
+    fields:
+      - name: time_period
+        expression:
+          sql: time_period
+        datatype: Integer
+        description: Reporting year.
+        dimension:
+          is_time: true
+      - name: time_identifier
+        expression:
+          sql: time_identifier
+        datatype: String
+      - name: geographic_level
+        expression:
+          sql: geographic_level
+        datatype: String
+        dimension:
+          is_time: false
+      - name: country_code
+        expression:
+          sql: country_code
+        datatype: String
+      - name: country_name
+        expression:
+          sql: country_name
+        datatype: String
+      - name: region_code
+        expression:
+          sql: region_code
+        datatype: String
+      - name: region_name
+        expression:
+          sql: region_name
+        datatype: String
+      - name: old_la_code
+        expression:
+          sql: old_la_code
+        datatype: String
+      - name: new_la_code
+        expression:
+          sql: new_la_code
+        datatype: String
+      - name: la_name
+        expression:
+          sql: la_name
+        datatype: String
+      - name: breakdown_topic
+        expression:
+          sql: breakdown_topic
+        datatype: String
+      - name: breakdown
+        expression:
+          sql: breakdown
+        datatype: String
+      - name: abuse_type
+        expression:
+          sql: abuse_type
+        datatype: String
+      - name: abuse_category
+        expression:
+          sql: abuse_category
+        datatype: String
+      - name: cpp_31march_count
+        expression:
+          sql: cpp_31march_count
+        datatype: String
+        description: Raw published count or c, x or u state.
+      - name: cpp_started_count
+        expression:
+          sql: cpp_started_count
+        datatype: String
+        description: Raw published count or c, x or u state.
+      - name: cpp_31march_status
+        expression:
+          sql: "CASE WHEN cpp_31march_count IN ('c','x','u') THEN CASE WHEN cpp_31march_count = 'c' THEN 'confidentiality_suppressed' WHEN cpp_31march_count = 'x' THEN 'unavailable' ELSE 'low_reliability' END ELSE 'numeric' END"
+        datatype: String
+        description: Publication state for cpp_31march_count.
+      - name: cpp_started_status
+        expression:
+          sql: "CASE WHEN cpp_started_count IN ('c','x','u') THEN CASE WHEN cpp_started_count = 'c' THEN 'confidentiality_suppressed' WHEN cpp_started_count = 'x' THEN 'unavailable' ELSE 'low_reliability' END ELSE 'numeric' END"
+        datatype: String
+        description: Publication state for cpp_started_count.
+    metrics:
+      - name: cpp_31march_count_numeric
+        expression:
+          sql: "SUM(CASE WHEN cpp_31march_count NOT IN ('c','x','u') THEN CAST(cpp_31march_count AS INTEGER) ELSE NULL END)"
+        datatype: Integer
+        display_name: Children on child protection plans at 31 March
+        description: >-
+          Numeric published count on 31 March. Suppressed, unavailable and
+          low-reliability states are excluded from the numeric sum.
+      - name: cpp_started_count_numeric
+        expression:
+          sql: "SUM(CASE WHEN cpp_started_count NOT IN ('c','x','u') THEN CAST(cpp_started_count AS INTEGER) ELSE NULL END)"
+        datatype: Integer
+        display_name: Child protection plans starting in year
+        description: >-
+          Numeric published count for plans starting in the reporting year.
+          Suppressed, unavailable and low-reliability states are excluded from
+          the numeric sum.

@@ -1,0 +1,11 @@
+flowchart TD
+  Source[A4_CPP_OBSERVATION<br/>Existing CSV; aggregate grain] -->|time_period| ReportingPeriod[ReportingPeriod<br/>Confirmed]
+  Source -->|geographic_level/codes/names| Geography[Country, Region, LocalAuthority]
+  Source -->|breakdown_topic/breakdown| Breakdown[BreakdownTopic and BreakdownCategory]
+  Source -->|abuse_type| AbuseType[AbusePlanType]
+  Source -->|abuse_category| AbuseCategory[AbuseCategory]
+  Source -->|cpp_31march_count/status| At31March[31 March count and state<br/>Confirmed]
+  Source -->|cpp_started_count/status| Started[Started count and state<br/>Confirmed]
+  Source -->|numeric metric| Metric31[cpp_31march_count_numeric<br/>Confirmed expression]
+  Source -->|numeric metric| MetricStarted[cpp_started_count_numeric<br/>Confirmed expression]
+  Geography -. crosswalk/effective dates unavailable .- Gap[Unresolved geography identity]

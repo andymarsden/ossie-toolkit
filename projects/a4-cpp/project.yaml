@@ -1,0 +1,48 @@
+name: a4-cpp
+description: >
+  Knowledge models for analysing 2026 Children in Need data and child
+  protection plans in England, covering national, regional and local
+  authority observations from the annual Children in Need census.
+version: "0.1.0"
+status: draft
+ossie:
+  version: "0.3.0.dev0"
+  reference_lock: "../../reference/ossie/0.3.0.dev0/reference-lock.json"
+modelling:
+  approach: hybrid
+owners:
+  - James Fredio
+reviewers:
+  - Andy Marsden
+sources:
+  mode: files_only
+  items:
+    - name: a4_cpp_dataset
+      type: csv
+      path: inputs/datasets/a4_cpp.csv
+    - name: data_guidance
+      type: document
+      path: inputs/reference/data-guidance.txt
+    - name: official_methodology
+      type: reference
+      path: inputs/reference/web-sources.md
+models:
+  ontology: models/ontology.yaml
+  semantic_model: models/semantic-model.yaml
+  mapping: models/mapping.yaml
+generation:
+  documentation: true
+  diagrams: true
+  dimensional_model: true
+  sql: true
+sql:
+  dialect: null
+  execution_enabled: false
+assumptions:
+  critical: ask_user
+  minor: document_and_continue
+validation:
+  required: [structural, referential, semantic, physical, business]
+versioning:
+  strategy: semantic
+  require_human_approval: true

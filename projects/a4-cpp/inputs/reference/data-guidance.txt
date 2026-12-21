@@ -1,0 +1,67 @@
+Children in need
+Reporting year 2026
+
+Description
+
+This guidance describes the data included in the underlying data files of the 2026 Accredited Official Statistics release Children in Need (https://explore-education-statistics.service.gov.uk/find-statistics/characteristics-of-children-in-need).
+
+This data is released under the terms of the  Open Government Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) and is intended to meet at least 3 stars for  Open Data (https://www.gov.uk/government/publications/2010-to-2015-government-policy-government-transparency-and-accountability/2010-to-2015-government-policy-government-transparency-and-accountability#appendix-3-releasing-data-in-open-and-anonymised-formats).
+
+The  methodology (https://explore-education-statistics.service.gov.uk/methodology/characteristics-of-children-in-need-methodology) page should be referenced alongside this data.
+
+Coverage
+
+This annual release contains statistics on children in need in England and referrals to and assessments completed by children’s social care services. Each reporting year covers the year ending 31 March.
+
+Data is collected by the Department for Education in the annual Children in need census (https://www.gov.uk/guidance/children-in-need-census) from all local authorities in England.
+
+The underlying data files include national, regional and local authority level information for the years 2013 to 2026.
+
+File formats and conventions
+
+Confidentiality
+
+The following symbols are used in the underlying data files as follows:
+
+     c     to protect confidentiality - secondary suppression may also be applied to figures to protect confidentiality
+
+     z      data not applicable
+
+     x      data not available
+
+     u      low reliability
+
+     k      value rounds to zero but is not zero, for example where a percentage is less than 0.05%
+
+Where any number is shown as zero, the original figure submitted was zero.
+
+Rounding
+
+England and regional totals are rounded to the nearest 10, therefore totals may not equal the sum of their component parts.
+
+Percentages are rounded to one decimal place, therefore component parts may not sum to 100.
+
+Rates per 10,000 children aged 0 to 17 years are rounded to one decimal place.
+
+Data files
+
+A4 Child protection plans by sex, age, ethnicity, and category of abuse
+
+Filename: a4_cpp_by_sex_age_ethnicity_category_of_abuse_2013_to_2026.csv
+Geographic levels: Local authority; National; Regional
+Time period: 2013 to 2026
+Content summary: Children on child protection plans at 31 March and child protection plans starting in the year by age, sex, ethnicity, and category of abuse.
+
+Variable names and descriptions for this file are provided below:
+
+Variable name      |  Variable description
+-----------------  |  ----------------------------------------------
+abuse_category     |  Category of abuse
+breakdown          |  Breakdown
+cpp_31march_count  |  Children on child protection plans at 31 March
+cpp_started_count  |  Child protection plans starting in the year
+
+Footnotes:
+
+1. Data for the years ending 31 March 2021 and 2022 is not available for Hackney local authority, therefore 2020 data for Hackney has been included in the 2021 and 2022 national totals and regional totals. Data for the year ending 31 March 2024 is not available for Hampshire local authority, therefore 2023 data for Hampshire has been included in the 2024 national and regional totals. Refer to the methodology page for more information.
+2. 'Multiple' refers to instances where there is more than one main category of abuse. Children included in this category are not included in any other category of abuse, therefore a child is counted only once in this measure.

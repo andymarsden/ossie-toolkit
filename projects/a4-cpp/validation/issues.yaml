@@ -1,0 +1,32 @@
+# Toolkit-owned issue register.
+issues:
+  - id: ISSUE-001
+    severity: critical
+    status: unresolved
+    scope: geography
+    description: No authoritative period-aware old/new local-authority crosswalk or region hierarchy was supplied.
+  - id: ISSUE-002
+    severity: major
+    status: unresolved
+    scope: ontology-constraints
+    description: Official validator has no parser for ontology derived_by/requires expressions; constraint expressions were not syntax-checked.
+  - id: ISSUE-003
+    severity: major
+    status: unresolved
+    scope: business-acceptance
+    description: Independent business-owner and reviewer acceptance of concepts, measures and mappings is not recorded.
+  - id: ISSUE-004
+    severity: critical
+    status: blocked
+    scope: physical-schema
+    description: inputs/schemas/source-schema.csv contains EHE physical tables, not A4 CPP or public.open_data_a4_cpp; actual A4 schema evidence is unavailable.
+  - id: ISSUE-005
+    severity: critical
+    status: not_run
+    scope: sql-execution
+    description: No Supabase connection or execution result was available; duplicate facts, orphan keys and live totals cannot be claimed.
+  - id: ISSUE-006
+    severity: major
+    status: approved_change
+    scope: silver-conflict-handling
+    description: Conflicting duplicate grain rows must be preserved in conflict arrays and blocked from Gold fact population rather than silently selecting an arbitrary raw value. Approved for implementation planning on 2026-12-21.

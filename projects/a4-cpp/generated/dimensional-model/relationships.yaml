@@ -1,0 +1,45 @@
+status: proposed
+approval_status: approved_for_implementation_planning
+
+relationships:
+  - name: fact_reporting_period
+    from: fact_a4_cpp_observation.ReportingPeriodKey
+    to: dim_reporting_period.ReportingPeriodKey
+    cardinality: ManyToOne
+    evidence: Direct time_period/time_identifier grain mapping
+  - name: fact_geography
+    from: fact_a4_cpp_observation.ReportingGeographyKey
+    to: dim_geography.ReportingGeographyKey
+    cardinality: ManyToOne
+    evidence: Direct geography code/name grain mapping
+  - name: fact_breakdown
+    from: fact_a4_cpp_observation.BreakdownKey
+    to: dim_breakdown.BreakdownKey
+    cardinality: ManyToOne
+    evidence: Direct breakdown_topic/breakdown mapping
+  - name: fact_abuse_plan_type
+    from: fact_a4_cpp_observation.AbusePlanTypeKey
+    to: dim_abuse_plan_type.AbusePlanTypeKey
+    cardinality: ManyToOne
+    evidence: Direct abuse_type mapping
+  - name: fact_abuse_category
+    from: fact_a4_cpp_observation.AbuseCategoryKey
+    to: dim_abuse_category.AbuseCategoryKey
+    cardinality: ManyToOne
+    evidence: Direct abuse_category mapping
+  - name: fact_at_31_march_status
+    from: fact_a4_cpp_observation.At31MarchStatusKey
+    to: dim_suppression_status.SuppressionStatusKey
+    cardinality: ManyToOne
+    evidence: Derived from cpp_31march_count
+  - name: fact_started_status
+    from: fact_a4_cpp_observation.StartedStatusKey
+    to: dim_suppression_status.SuppressionStatusKey
+    cardinality: ManyToOne
+    evidence: Derived from cpp_started_count
+  - name: region_local_authority
+    from: dim_geography.region_code
+    to: dim_geography.new_la_code
+    cardinality: Proposed but unresolved
+    evidence: Repeated geography fields in the flat source
+    status: not_approved

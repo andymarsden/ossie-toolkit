@@ -1,0 +1,13 @@
+flowchart TD
+  ReportingYear[ReportingYear<br/>Confirmed] -->|ManyToOne| Observation[A4CppObservation<br/>Inferred grain]
+  ReportingGeography[ReportingGeography<br/>Confirmed] -->|ManyToOne| Observation
+  BreakdownCategory[BreakdownCategory<br/>Confirmed] -->|ManyToOne| Observation
+  AbusePlanType[AbusePlanType<br/>Confirmed] -->|ManyToOne| Observation
+  AbuseCategory[AbuseCategory<br/>Confirmed] -->|ManyToOne| Observation
+  Observation -->|ManyToOne| At31March[A4CppAt31MarchCount<br/>Confirmed]
+  Observation -->|ManyToOne| Started[A4CppStartedCount<br/>Confirmed]
+  ReportingGeography --> Country[Country<br/>Confirmed]
+  ReportingGeography --> Region[Region<br/>Confirmed; hierarchy unresolved]
+  ReportingGeography --> LocalAuthority[LocalAuthority<br/>Confirmed; period identity unresolved]
+  Region -. period hierarchy unavailable .- LocalAuthority
+  BreakdownTopic[BreakdownTopic<br/>Confirmed] -->|ManyToOne categories| BreakdownCategory
