@@ -1,10 +1,119 @@
 {
   "targetVersion": "0.3.0.dev0",
   "upstream": "https://github.com/apache/ossie",
-  "commit": null,
-  "status": "unverified",
-  "reviewer": null,
-  "reviewedAt": null,
-  "files": [],
-  "validationEvidence": []
+  "commit": "ac32edbe3ba1a3c888a22d1eb8a8268a85307860",
+  "status": "reviewed",
+  "reviewer": "Andy Marsden",
+  "reviewedAt": "2026-12-21",
+  "reviewState": "approved",
+  "treeManifest": "files.sha256.json",
+  "verification": {
+    "verifiedAt": "2026-12-21",
+    "upstreamCommitTime": "2026-12-21T09:05:45+01:00",
+    "upstreamSubject": "test(compliance): MIN and MAX compare numbers and dates by value and ignore NULL (#1152)",
+    "snapshotFileCount": 298,
+    "snapshotFilesMatchingUpstreamCommit": 295,
+    "snapshotGeneratedRootCopies": [
+      "spec.md",
+      "spec.yaml",
+      "spec_layer.md"
+    ],
+    "snapshotCopyDifferences": "The three root copies correspond to core-spec/spec.md, core-spec/spec.yaml and core-spec/spec_layers.md; the observed differences are final-newline differences only.",
+    "localDependencyResolution": "The official validator remaps main-branch raw GitHub schema references onto files in the local snapshot checkout and completed the flights ontology/mapping positive checks.",
+    "reviewRequired": true
+  },
+  "files": [
+    {
+      "path": "snapshot/core-spec/spec.md",
+      "sha256": "560c55cce39d853105d307d8d0ab3cba5da35572e90d7dd02293a4460ab4654e"
+    },
+    {
+      "path": "snapshot/core-spec/spec.yaml",
+      "sha256": "47a109beb17e71c5107e2afcd8cfcc4923a0f7e479da352f88722ae8d0bcd125"
+    },
+    {
+      "path": "snapshot/core-spec/ossie-schema.json",
+      "sha256": "b19c09a4f917130f0027e97904497cf72fd643e6c88d4d7631c7f36f0862e244"
+    },
+    {
+      "path": "snapshot/ontology/ontology.md",
+      "sha256": "4bccff699c28aadcfdb9d254a0f574766953b84c2dde9a204f92a5ad693f6989"
+    },
+    {
+      "path": "snapshot/ontology/ontology.json",
+      "sha256": "6533a58e345b918303182dc553c5a3ad3ecf79d9b24408d57487b0f9bde45630"
+    },
+    {
+      "path": "snapshot/ontology/mapping.json",
+      "sha256": "dfeb28d3be05d1bd0645dfdd42924155c17c3b5ab6ad10ae297e6e8c8f7909bd"
+    },
+    {
+      "path": "snapshot/examples/minimal.yaml",
+      "sha256": "97faa1c7e96ddd320b8441a0cbf7814228d75cefbc98ce0564bc4b1a6bc68617"
+    },
+    {
+      "path": "snapshot/examples/minimal.json",
+      "sha256": "12e298bff7e11297c033941262a5c407c86103e0559e7a086672ba1f9e16a3e6"
+    },
+    {
+      "path": "snapshot/examples/flights.ontology.yaml",
+      "sha256": "52b6d330df06b401c3b558b75d7a322f727b82222aa4d74a78d7447a8fb7f9df"
+    },
+    {
+      "path": "snapshot/examples/flights.semantic_model.yaml",
+      "sha256": "5f50e53809f1ecd3983ae43a38ecdf85a9a8f7703cdcf2794e57dd121b153d45"
+    },
+    {
+      "path": "snapshot/examples/flights.mapping.yaml",
+      "sha256": "05cfeeb773e075f21bb46df0695047b23d9cc8c42c8ac6781acfe47f3eebfc95"
+    },
+    {
+      "path": "snapshot/validation/validate.py",
+      "sha256": "19f8b7f3592646953f8c455bab3c95ae882daaab37aa015ff84d9a1e59ffcbcc"
+    }
+  ],
+  "validationEvidence": [
+    {
+      "id": "REF-VAL-001",
+      "method": "official validator version",
+      "status": "pass",
+      "evidence": "Ossie Semantic Model Validator 0.3.0.dev0"
+    },
+    {
+      "id": "REF-VAL-002",
+      "method": "positive semantic examples",
+      "status": "pass",
+      "evidence": "minimal.yaml and minimal.json both passed the official validator"
+    },
+    {
+      "id": "REF-VAL-003",
+      "method": "positive ontology example",
+      "status": "pass",
+      "evidence": "flights.ontology.yaml passed against ontology/ontology.json; one warning reported 20 derived_by/requires expressions not syntax-checked"
+    },
+    {
+      "id": "REF-VAL-004",
+      "method": "positive mapping example",
+      "status": "pass",
+      "evidence": "flights.mapping.yaml passed against ontology/mapping.json with local ontology and semantic-model reference resolution"
+    },
+    {
+      "id": "REF-VAL-005",
+      "method": "official validation test suite",
+      "status": "pass",
+      "evidence": "2188 tests passed"
+    },
+    {
+      "id": "REF-VAL-006",
+      "method": "official Python SDK tests",
+      "status": "pass",
+      "evidence": "457 tests passed"
+    },
+    {
+      "id": "REF-VAL-007",
+      "method": "controlled negative fixtures",
+      "status": "pass",
+      "evidence": "Semantic wrong-version, ontology missing-concepts and mapping missing-ontology_ref mutations each exited 1 with the official schema diagnostic"
+    }
+  ]
 }

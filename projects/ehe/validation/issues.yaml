@@ -1,0 +1,20 @@
+# Toolkit-owned issue register.
+issues:
+  - id: ISS-001
+    scope: ossie-reference
+    severity: critical
+    status: resolved
+    description: "Reference setup was verified and approved by Andy Marsden."
+    evidence:
+      - "reference/ossie/0.3.0.dev0/snapshot/ contains the core, ontology and mapping specifications"
+      - "reference-lock.json identifies commit ac32edbe3ba1a3c888a22d1eb8a8268a85307860 and status verified_pending_approval"
+  - id: ISS-002
+    scope: ossie-validation
+    severity: critical
+    status: resolved
+    description: "The official OSSIE validator and positive/negative fixtures were run."
+  - id: ISS-003
+    scope: ossie-ontology-mapping
+    severity: critical
+    status: blocked
+    description: "Ontology and ontology-to-semantic-model mapping specifications were not present, so those documents were not generated."

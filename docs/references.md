@@ -1,10 +1,42 @@
-# Reference review — 21 December 2026
-Authoritative upstream: https://ossie.apache.org/ and https://github.com/apache/ossie (Apache Ossie, incubating).
-- Core metadata spec: https://github.com/apache/ossie/blob/main/core-spec/spec.md (viewed; identifies 0.3.0.dev0 as draft).
-- Ontology and standalone mapping specification: https://github.com/apache/ossie/blob/main/ontology/ontology.md (viewed).
-- Change log: https://github.com/apache/ossie/blob/main/docs/spec_changes.md (viewed; breaking changes even within dev0, including ontology naming).
-- Schema path leads to check in selected checkout: core-spec/ossie-schema.json, ontology/ontology.json, ontology/mapping.json. These bytes and versions were not independently verified or vendored; use repository tree at reviewed commit.
-- A third-party article https://www.dremio.com/blog/apache-ossie-ontology-mappings-connect-business-concepts-to-a-semantic-model/ identifies candidate SHA b796238b4b296aa0817274dfef6f10d59952805b; direct lookup of that commit did not succeed in this research environment. It is not an approved pin.
-- VS Code customization references: https://code.visualstudio.com/docs/agent-customization/prompt-files ; https://code.visualstudio.com/docs/agent-customization/custom-agents ; https://code.visualstudio.com/docs/agent-customization/agent-skills ; https://code.visualstudio.com/docs/agent-customization/custom-instructions . Current docs indicate Local prompt-file sessions are being phased out; use skills with newer Copilot sessions. Verify discovery in your Codespace.
+# OSSIE reference and validator
 
-Web references were reviewed at mutable main URLs, not as a reproducible schema snapshot. Do not infer exact schema compatibility from this review.
+The pinned local snapshot for target `0.3.0.dev0` is stored at
+`reference/ossie/0.3.0.dev0/snapshot/`.
+
+Authoritative documents:
+
+- Core specification: `snapshot/core-spec/spec.md`
+- Core machine-readable schema: `snapshot/core-spec/ossie-schema.json`
+- Ontology specification: `snapshot/ontology/ontology.md`
+- Ontology machine-readable schema: `snapshot/ontology/ontology.json`
+- Mapping machine-readable schema: `snapshot/ontology/mapping.json`
+- Official examples: `snapshot/examples/`
+- Official validator: `snapshot/validation/validate.py`
+
+The snapshot and lock identify upstream commit
+`ac32edbe3ba1a3c888a22d1eb8a8268a85307860`. The lock status is
+`reviewed` and is approved by Andy Marsden.
+
+## Future project validation
+
+Run the official validator from the snapshot root:
+
+```bash
+cd reference/ossie/0.3.0.dev0/snapshot
+python3 validation/validate.py /absolute/or/relative/path/to/model.yaml
+python3 validation/validate.py /path/to/ontology.yaml --schema ontology/ontology.json
+python3 validation/validate.py /path/to/mapping.yaml --schema ontology/mapping.json
+```
+
+The validator's PEP 723 header declares `jsonschema`, `pyyaml`, and `sqlglot`.
+The official documentation also supports direct Python execution or
+`uv run --no-project validation/validate.py`.
+
+Before model generation:
+
+1. Confirm `reference-lock.json` has `status: "reviewed"` and a named reviewer.
+2. Confirm the upstream commit and selected schema files match the lock manifest.
+3. Use the local core, ontology and mapping schemas; do not follow floating
+   upstream branches or invent fields.
+4. Run positive official examples and project-specific negative fixtures.
+5. Record project validation evidence outside the OSSIE documents.

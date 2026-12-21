@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "method": "Python 3 csv.DictReader deterministic structural/profile checks",
+  "datasets": [
+    {
+      "path": "inputs/datasets/ehe_census.csv",
+      "row_count": 58968,
+      "column_count": 15,
+      "time_periods": ["202223", "202324", "202425", "202526"],
+      "time_identifiers": ["Autumn term", "Spring term", "Summer term"],
+      "geographic_levels": ["National", "Regional", "Local authority"],
+      "region_count": 10,
+      "local_authority_count": 154,
+      "breakdown_topics": ["Total", "Sex", "Year group", "Reason"],
+      "candidate_key": [
+        "time_period",
+        "time_identifier",
+        "geographic_level",
+        "country_code",
+        "region_code",
+        "old_la_code",
+        "new_la_code",
+        "breakdown_topic",
+        "breakdown"
+      ],
+      "candidate_key_distinct": 58968,
+      "candidate_key_duplicate_rows": 0,
+      "observed_period_terms": [
+        {"time_period": "202223", "time_identifier": "Autumn term", "row_count": 5868},
+        {"time_period": "202223", "time_identifier": "Spring term", "row_count": 5868},
+        {"time_period": "202223", "time_identifier": "Summer term", "row_count": 5904},
+        {"time_period": "202324", "time_identifier": "Autumn term", "row_count": 5904},
+        {"time_period": "202324", "time_identifier": "Spring term", "row_count": 5904},
+        {"time_period": "202324", "time_identifier": "Summer term", "row_count": 5904},
+        {"time_period": "202425", "time_identifier": "Autumn term", "row_count": 5904},
+        {"time_period": "202425", "time_identifier": "Spring term", "row_count": 5904},
+        {"time_period": "202425", "time_identifier": "Summer term", "row_count": 5904},
+        {"time_period": "202526", "time_identifier": "Autumn term", "row_count": 5904}
+      ],
+      "breakdown_topics": {
+        "Total": ["Total"],
+        "Sex": ["Female", "Male", "Unknown"],
+        "Year group": ["Reception", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6", "Year 7", "Year 8", "Year 9", "Year 10", "Year 11", "Unknown"],
+        "Reason": ["Physical health", "Mental health", "Health concerns related to COVID19", "Did not get school preference", "Permanent exclusion", "Risk of school exclusion", "Difficulty accessing suitable school place", "Offered school place but not yet accepted", "Did not apply for school place at compulsory school age", "Philosophical or preferential", "Religious", "Lifestyle", "School suggestion", "School dissatisfaction general", "School dissatisfaction SEND", "School dissatisfaction bullying", "No reason given", "Other", "Unknown"]
+      },
+      "null_like_fields": {
+        "region_code": 360,
+        "region_name": 360,
+        "old_la_code": 3960,
+        "new_la_code": 3960,
+        "la_name": 3960
+      },
+      "special_values": {
+        "child_count": {"x": 4109, "z": 2948, "low": 5281},
+        "child_percent": {"x": 1223, "z": 2948, "low": 17996},
+        "rate_per_100": {"x": 57361, "low": 19}
+      }
+    }
+  ],
+  "limitations": [
+    "Schema-only and aggregate profile cannot establish individual-child identity or longitudinal person-level relationships.",
+    "Blank and special values require published-methodology interpretation; they have not been coerced into numeric measures.",
+    "Data quality and official revision history should be confirmed from the methodology.",
+    "No OSSIE schema validation was performed."
+  ]
+}

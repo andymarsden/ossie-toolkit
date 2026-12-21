@@ -1,0 +1,42 @@
+Elective home education
+Autumn term 2025/26
+
+Coverage
+
+The release provides information on the number of children in elective home education in England at census date in each term, plus the number of children in elective home education education at any time in the previous academic year. The methodology document should be referenced alongside this data. It provides information on the data sources, their coverage and quality as well as explaining methodology used in producing the data.
+
+File formats and conventions
+
+Local authority and regional data has been rounded to the nearest 10, national figures are rounded to the nearest 100.
+
+The following convention is used throughout the underlying data.
+
+x - unavailable
+
+z - not applicable
+
+low - denotes figures based on count that rounds to 0, but is not 0. Figures may not sum to breakdowns due to rounding.
+
+Data files
+
+Elective home education at census date
+
+Filename: ehe_census.csv
+Geographic levels: Local authority; National; Regional
+Time period: 2022/23 Autumn term to 2025/26 Autumn term
+Content summary: The number of children in elective home education in England at the census date in each term by sex, year group and primary reason for EHE.
+
+Variable names and descriptions for this file are provided below:
+
+Variable name  |  Variable description
+-------------  |  ------------------------------------------------
+breakdown      |  EHE children on census date by characteristics
+child_count    |  Number of EHE children on census date
+child_percent  |  Percentage of EHE children on census date
+rate_per_100   |  Rate of EHE children on census day by population
+
+Footnotes:
+
+1. Local authority response rates to the data collection vary by census date. To account for non-response, where required national and regional figures have been uprated based on local authority pupil populations.
+2. A figure that rounds to 0, but is not 0 is denoted by 'low', 'x' represents not available and 'z' is not applicable.
+3. Primary reason ‘other’ includes instances where local authority systems record two or more of the data collection reasons in a single category, for example mental and physical health, or religious and philosophical reasons.

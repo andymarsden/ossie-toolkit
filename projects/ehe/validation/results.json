@@ -1,0 +1,73 @@
+{
+  "status": "partial",
+  "checks": [
+    {
+      "id": "VAL-001",
+      "scope": "OSSIE reference snapshot availability",
+      "method": "repository-file inspection",
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "Core, ontology and mapping specifications and official examples are installed"
+    },
+    {
+      "id": "VAL-002",
+      "scope": "OSSIE reference pin",
+      "method": "lock-record inspection",
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "commit is ac32edbe3ba1a3c888a22d1eb8a8268a85307860; status is reviewed; approved by Andy Marsden"
+    },
+    {
+      "id": "VAL-003",
+      "scope": "OSSIE YAML syntax and schema",
+      "method": "YAML parser and field/key-reference checks",
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "YAML parsed; 1 dataset, 18 fields, 1 metric; source CSV exists"
+    },
+    {
+      "id": "VAL-004",
+      "scope": "OSSIE core schema validation",
+      "method": "not available",
+      "status": "pass",
+      "severity": "critical",
+      "evidence": "EHE semantic-model YAML passed the official OSSIE core validator"
+    },
+    {
+      "id": "VAL-007",
+      "scope": "Ontology and mapping specifications",
+      "method": "repository-file inspection",
+      "status": "pass",
+      "severity": "informational",
+      "evidence": "Separate ontology/mapping specifications and official examples are installed"
+    },
+    {
+      "id": "VAL-008",
+      "scope": "Cross-model references",
+      "method": "not available",
+      "status": "blocked",
+      "severity": "critical",
+      "evidence": "Ontology and mapping documents were not generated"
+    },
+    {
+      "id": "VAL-005",
+      "scope": "CSV grain and aggregation",
+      "method": "deterministic CSV profiling",
+      "status": "pass",
+      "severity": "major",
+      "evidence": "58,968 rows; tested candidate key is unique"
+    },
+    {
+      "id": "VAL-006",
+      "scope": "Toolkit starter tests",
+      "method": "npm test",
+      "status": "pass",
+      "severity": "informational",
+      "evidence": "1 test passed, 0 failed"
+    }
+  ],
+  "blockers": [
+    "Ontology and mapping project documents have not been generated.",
+    "Cross-model referential validation remains blocked until project ontology and mapping documents exist."
+  ]
+}

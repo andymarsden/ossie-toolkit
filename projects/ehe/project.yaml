@@ -1,0 +1,33 @@
+name: ehe
+
+description: >
+  Knowledge models for understanding and analysing
+  Elective Home Education data.
+
+version: "0.1.0"
+status: draft
+
+ossie:
+  version: "0.3.0.dev0"
+  reference_lock: "../../reference/ossie/0.3.0.dev0/reference-lock.json"
+
+modelling:
+  approach: hybrid
+
+sources:
+  mode: files_only
+  items:
+    - name: ehe_dataset
+      type: csv
+      path: inputs/datasets/ehe_census.csv
+
+    - name: dataset_documentation
+      type: document
+      path: inputs/reference/data-guidance.txt
+    - name: official_methodology
+      type: reference
+      path: inputs/reference/web-sources.md
+
+sql:
+  dialect: null
+  execution_enabled: false
