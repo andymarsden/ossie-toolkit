@@ -1,0 +1,163 @@
+status: proposed
+style: dimensional-model
+approval_status: approved_for_implementation_planning
+
+dimensions:
+  - name: dim_reporting_period
+    purpose: Identifies annual reporting periods ending 31 March.
+    grain: One reporting year and source reporting-year label.
+    primary_key: ReportingPeriodKey
+    natural_key: [time_period, time_identifier]
+    scd: Type 1; source period values are proposed to be stable.
+    unknown_member:
+      key: -1
+      time_period: null
+      time_identifier: UNKNOWN
+      reporting_year_end_month: 3
+      reporting_year_end_day: 31
+    source_columns: [time_period, time_identifier]
+    columns:
+      - name: ReportingPeriodKey
+        datatype: bigint
+        source: surrogate
+      - name: time_period
+        datatype: integer
+        source: time_period
+      - name: time_identifier
+        datatype: varchar(30)
+        source: time_identifier
+      - name: reporting_year_end_month
+        datatype: integer
+        source: transformation
+        population_rule: 3 for every reporting year
+      - name: reporting_year_end_day
+        datatype: integer
+        source: transformation
+        population_rule: 31 for every reporting year
+
+  - name: dim_geography
+    purpose: Preserves National, Regional and Local-authority reporting geography attributes.
+    grain: One observed combination of reporting level and source geography codes/names.
+    primary_key: ReportingGeographyKey
+    natural_key:
+      - geographic_level
+      - country_code
+      - region_code
+      - old_la_code
+      - new_la_code
+      - la_name
+    scd: >-
+      Proposed Type 1 source-label dimension. Period-aware crosswalk and effective
+      dates are unresolved and must not be inferred.
+    unknown_member:
+      key: -1
+      geographic_level: UNKNOWN
+      country_code: UNKNOWN
+      country_name: UNKNOWN
+      region_code: null
+      region_name: null
+      old_la_code: null
+      new_la_code: null
+      la_name: UNKNOWN
+    source_columns:
+      - geographic_level
+      - country_code
+      - country_name
+      - region_code
+      - region_name
+      - old_la_code
+      - new_la_code
+      - la_name
+    columns:
+      - name: ReportingGeographyKey
+        datatype: bigint
+        source: surrogate
+      - name: geographic_level
+        datatype: varchar(30)
+        source: geographic_level
+      - name: country_code
+        datatype: varchar(20)
+        source: country_code
+      - name: country_name
+        datatype: varchar(100)
+        source: country_name
+      - name: region_code
+        datatype: varchar(20)
+        source: region_code
+        null_rule: NULL for National
+      - name: region_name
+        datatype: varchar(150)
+        source: region_name
+        null_rule: NULL for National
+      - name: old_la_code
+        datatype: varchar(20)
+        source: old_la_code
+        null_rule: NULL outside Local authority
+      - name: new_la_code
+        datatype: varchar(20)
+        source: new_la_code
+        null_rule: NULL outside Local authority
+      - name: la_name
+        datatype: varchar(150)
+        source: la_name
+        null_rule: NULL outside Local authority
+
+  - name: dim_suppression_status
+    purpose: Preserves publication-state meaning for each raw count or rate field.
+    grain: One count/rate publication status.
+    primary_key: SuppressionStatusKey
+    natural_key: [status_code]
+    scd: Type 1
+    unknown_member:
+      key: -1
+      status_code: unknown
+      meaning: Unclassified or loading error
+    source_columns:
+      - derived from 16 count/rate source columns
+    rows:
+      - key: 1
+        status_code: numeric
+        meaning: Source token is parsed as a number.
+      - key: 2
+        status_code: confidentiality_suppressed
+        meaning: Source token is c.
+      - key: 3
+        status_code: unavailable
+        meaning: Source token is x.
+      - key: 4
+        status_code: low_reliability
+        meaning: Source token is u.
+      - key: 5
+        status_code: not_applicable
+        meaning: Source token is z, if future source data contains it.
+      - key: 6
+        status_code: rounds_to_zero
+        meaning: Source token is k, if future source data contains it.
+      - key: -1
+        status_code: unknown
+        meaning: Unclassified or loading error.
+
+  - name: dim_methodology_comparability
+    purpose: Retains the revised episode-method comparability context.
+    grain: One reporting-year methodology comparability class.
+    primary_key: MethodologyComparabilityKey
+    natural_key: [comparability_code]
+    scd: Type 1
+    unknown_member:
+      key: -1
+      comparability_code: unknown
+      meaning: Comparability not established
+    source_columns:
+      - derived from time_period and official methodology
+    rows:
+      - key: 1
+        comparability_code: pre_revised_episode_method_caveat
+        reporting_year_range: 2013-2017
+        meaning: Episode measures require pre-revision comparability caveat.
+      - key: 2
+        comparability_code: revised_episode_method
+        reporting_year_range: 2018-2026
+        meaning: Revised episode calculation period identified by methodology.
+      - key: -1
+        comparability_code: unknown
+        meaning: Comparability not established.

@@ -1,0 +1,46 @@
+status: proposed
+approval_status: approved_for_implementation_planning
+
+relationships:
+  - name: fact_reporting_period
+    from: fact_b1_cin_observation.ReportingPeriodKey
+    to: dim_reporting_period.ReportingPeriodKey
+    cardinality: ManyToOne
+    evidence: Direct time_period/time_identifier grain mapping
+  - name: fact_geography
+    from: fact_b1_cin_observation.ReportingGeographyKey
+    to: dim_geography.ReportingGeographyKey
+    cardinality: ManyToOne
+    evidence: Direct geography code/name grain mapping
+  - name: fact_methodology_comparability
+    from: fact_b1_cin_observation.MethodologyComparabilityKey
+    to: dim_methodology_comparability.MethodologyComparabilityKey
+    cardinality: ManyToOne
+    evidence: Derived from reporting year and official methodology
+  - name: fact_suppression_statuses
+    from:
+      - fact_b1_cin_observation.episodes_any_point_count_status_key
+      - fact_b1_cin_observation.episodes_any_point_rate_status_key
+      - fact_b1_cin_observation.cin_any_point_count_status_key
+      - fact_b1_cin_observation.cin_any_point_rate_status_key
+      - fact_b1_cin_observation.episodes_started_count_status_key
+      - fact_b1_cin_observation.episodes_started_rate_status_key
+      - fact_b1_cin_observation.cin_started_count_status_key
+      - fact_b1_cin_observation.cin_started_rate_status_key
+      - fact_b1_cin_observation.episodes_ended_count_status_key
+      - fact_b1_cin_observation.episodes_ended_rate_status_key
+      - fact_b1_cin_observation.cin_ended_count_status_key
+      - fact_b1_cin_observation.cin_ended_rate_status_key
+      - fact_b1_cin_observation.cin_31march_count_status_key
+      - fact_b1_cin_observation.cin_31march_rate_status_key
+      - fact_b1_cin_observation.awaiting_assessment_start_count_status_key
+      - fact_b1_cin_observation.awaiting_assessment_start_rate_status_key
+    to: dim_suppression_status.SuppressionStatusKey
+    cardinality: ManyToOne for each status role
+    evidence: Derived independently from each raw count/rate source column
+  - name: region_local_authority
+    from: dim_geography.region_code
+    to: dim_geography.new_la_code
+    cardinality: Proposed but unresolved
+    evidence: Repeated geography fields in the flat source
+    status: not_approved

@@ -1,0 +1,21 @@
+flowchart TD
+    RY["Reporting Year<br/>Confirmed"]
+    RG["Reporting Geography<br/>Confirmed"]
+    OBS["Children In Need Observation<br/>Inferred"]
+    COUNTRY["Country<br/>Confirmed"]
+    REGION["Region<br/>Confirmed; hierarchy unresolved"]
+    LA["Local Authority<br/>Confirmed; identity unresolved"]
+    POP["Children in Need Population<br/>Proposed"]
+    MV["Methodology Version<br/>Proposed caveat"]
+    SUP["Suppression State<br/>Confirmed for c/u/x"]
+    MEAS["CIN and Episode Measures<br/>Confirmed source concepts"]
+
+    RY -->|"Many-to-One"| OBS
+    RG -->|"Many-to-One"| OBS
+    OBS -->|"Many-to-One"| POP
+    OBS --> MEAS
+    RG -->|"Many-to-One"| COUNTRY
+    RG -->|"Many-to-One"| REGION
+    RG -. "Unmapped/unresolved" .-> LA
+    RY -. "Episode comparability" .-> MV
+    OBS -. "Source publication state" .-> SUP

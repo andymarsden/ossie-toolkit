@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "datasets": [
+    {
+      "path": "projects/b1-cin/inputs/datasets/b1_cin_2013_to_2026.csv",
+      "method": "Python 3 csv.DictReader",
+      "scope": "2,297 aggregate rows; reporting years 2013-2026",
+      "row_count": 2297,
+      "column_count": 26,
+      "duplicate_count_for_proposed_key": 0,
+      "candidate_key": [
+        "time_period",
+        "time_identifier",
+        "geographic_level",
+        "country_code",
+        "region_code",
+        "old_la_code",
+        "new_la_code",
+        "la_name"
+      ],
+      "candidate_key_distinct": 2297,
+      "null_counts": {
+        "region_code": 14,
+        "region_name": 14,
+        "old_la_code": 168,
+        "new_la_code": 168,
+        "la_name": 168
+      },
+      "geographic_levels": {
+        "National": 14,
+        "Regional": 154,
+        "Local authority": 2129
+      },
+      "reporting_years": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+      "distinct_counts": {
+        "region_code": 11,
+        "old_la_code": 158,
+        "new_la_code": 163,
+        "la_name": 157
+      },
+      "suppression_token_total": {
+        "c": 137,
+        "u": 20,
+        "x": 260
+      },
+      "field_states": {
+        "episodes_any_point_count": {"x": 5, "u": 1},
+        "cin_any_point_count": {"x": 5, "u": 1},
+        "episodes_started_count": {"x": 5, "u": 2, "c": 1},
+        "cin_started_count": {"x": 5, "u": 2, "c": 1},
+        "episodes_ended_count": {"x": 7, "u": 1, "c": 1},
+        "cin_ended_count": {"x": 7, "u": 1, "c": 3},
+        "cin_31march_count": {"x": 6, "u": 1, "c": 2},
+        "awaiting_assessment_start_count": {"x": 6, "u": 1, "c": 61},
+        "episodes_any_point_rate": {"x": 26, "u": 1},
+        "cin_any_point_rate": {"x": 26, "u": 1},
+        "episodes_started_rate": {"x": 26, "u": 2, "c": 1},
+        "cin_started_rate": {"x": 26, "u": 2, "c": 1},
+        "episodes_ended_rate": {"x": 28, "u": 1, "c": 1},
+        "cin_ended_rate": {"x": 28, "u": 1, "c": 3},
+        "cin_31march_rate": {"x": 27, "u": 1, "c": 2},
+        "awaiting_assessment_start_rate": {"x": 27, "u": 1, "c": 60}
+      },
+      "reconciliation": {
+        "national_count_vs_sum_of_local_authority_counts": "Small integer differences were observed in 2015-2020 and 2023-2026; rate sums are not valid reconciliation measures.",
+        "rate_sums": "No row has the required denominators to create a weighted rate; local-authority rates must not be summed.",
+        "missing_evidence": "No live database constraints, source schema, raw child-level extract or denominator population is available locally."
+      }
+    }
+  ],
+  "limitations": [
+    "Null values are structural geographic blanks, not evidence that a value is unknown.",
+    "Candidate-key uniqueness establishes only that no duplicate rows exist for the tested key; it does not prove an approved identity.",
+    "No person-level or episode-level identity is present.",
+    "Official methodology was retrieved through the public web page; the local dataset catalogue was not downloaded.",
+    "No live SQL, database or external execution was used."
+  ]
+}

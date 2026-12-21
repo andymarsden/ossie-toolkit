@@ -1,0 +1,22 @@
+{
+  "status": "pass_with_blocked_live_physical_and_business_checks",
+  "checks": [
+    {"id":"VAL-001","scope":"structural","status":"pass","evidence":"Pinned OSSIE lock and official validator"},
+    {"id":"VAL-002","scope":"structural","status":"pass","evidence":"Ontology official validator passed; 1 expression not syntax-checked"},
+    {"id":"VAL-004","scope":"structural","status":"pass","evidence":"Semantic official validator passed; 76 fields across 5 datasets and 16 metrics"},
+    {"id":"VAL-006","scope":"referential","status":"pass","evidence":"Mapping official validator passed"},
+    {"id":"VAL-007","scope":"physical_source","status":"pass","evidence":"Local CSV profiling: 2297 rows, 2297 distinct proposed keys, 0 duplicates"},
+    {"id":"VAL-008","scope":"business","status":"pass","evidence":"Observed c/u/x profile: c=137, u=20, x=260; no k/z observed"},
+    {"id":"VAL-010","scope":"physical_execution","status":"not_run","evidence":"No Supabase connection or SQL execution"},
+    {"id":"VAL-011","scope":"business","status":"not_run","evidence":"No independent business acceptance result"},
+    {"id":"VAL-015","scope":"physical_schema","status":"pass_as_static_evidence","evidence":"Tagged schema extract contains B1 Gold/Silver tables and columns; no live constraints or execution"},
+    {"id":"VAL-016","scope":"physical_schema","status":"blocked","evidence":"No public.open_data_b1_cin schema row in tagged extract"},
+    {"id":"VAL-017","scope":"physical_execution","status":"blocked","evidence":"Duplicate fact, orphan-key and official-total SQL checks exist but have not been run"},
+    {"id":"VAL-020","scope":"referential","status":"pass","evidence":"Approved remap: ontology unchanged; Gold-oriented semantic model and mapping passed official OSSIE validators"}
+  ],
+  "blockers": [
+    "Live Supabase SQL execution not performed",
+    "public.open_data_b1_cin absent from tagged schema extract",
+    "Independent business acceptance not recorded"
+  ]
+}

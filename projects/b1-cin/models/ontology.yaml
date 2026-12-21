@@ -1,0 +1,344 @@
+version: 0.3.0.dev0
+name: B1 Children in Need
+description: >-
+  Ontology for published aggregate Children in Need observations in England
+  for reporting years 2013 to 2026.
+ai_context:
+  instructions: >-
+    This ontology describes aggregate published observations, not identifiable
+    children or episodes. Pre-2018 and post-2018 episode comparability is
+    constrained by the official revised-method change. Stable local-authority
+    identity across boundary changes is unresolved.
+  evidence:
+    - projects/b1-cin/inputs/datasets/b1_cin_2013_to_2026.csv
+    - projects/b1-cin/inputs/reference/data-guidance.txt
+    - projects/b1-cin/inputs/reference/web-sources.md
+    - https://explore-education-statistics.service.gov.uk/methodology/children-in-need
+concepts:
+  - name: ReportingYearCode
+    type: ValueType
+    extends: [Integer]
+    description: Reporting year ending 31 March.
+
+  - name: ReportingYear
+    type: EntityType
+    identify_by: [year]
+    relationships:
+      - name: year
+        roles:
+          - concept: ReportingYearCode
+        verbalizes:
+          - '{ReportingYear} is identified by {ReportingYearCode}'
+        multiplicity: OneToOne
+
+  - name: GeographicLevel
+    type: ValueType
+    extends: [String]
+    requires:
+      - "GeographicLevel == 'National' OR GeographicLevel == 'Regional' OR GeographicLevel == 'Local authority'"
+
+  - name: CountryCode
+    type: ValueType
+    extends: [String]
+
+  - name: CountryName
+    type: ValueType
+    extends: [String]
+
+  - name: Country
+    type: EntityType
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: CountryCode
+        verbalizes:
+          - '{Country} is identified by {CountryCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: CountryName
+        verbalizes:
+          - '{Country} has {CountryName}'
+        multiplicity: ManyToOne
+
+  - name: RegionCode
+    type: ValueType
+    extends: [String]
+
+  - name: RegionName
+    type: ValueType
+    extends: [String]
+
+  - name: Region
+    type: EntityType
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: RegionCode
+        verbalizes:
+          - '{Region} is identified by {RegionCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: RegionName
+        verbalizes:
+          - '{Region} has {RegionName}'
+        multiplicity: ManyToOne
+    annotations:
+      unresolved:
+        - "historical region membership and boundary changes"
+
+  - name: LocalAuthorityCode
+    type: ValueType
+    extends: [String]
+
+  - name: LocalAuthorityName
+    type: ValueType
+    extends: [String]
+
+  - name: LocalAuthority
+    type: EntityType
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: LocalAuthorityCode
+        verbalizes:
+          - '{LocalAuthority} is identified by {LocalAuthorityCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: LocalAuthorityName
+        verbalizes:
+          - '{LocalAuthority} has {LocalAuthorityName}'
+        multiplicity: ManyToOne
+    annotations:
+      unresolved:
+        - "period-aware old/new local-authority code crosswalk"
+
+  - name: ReportingGeography
+    type: EntityType
+    identify_by: [geographic_level]
+    relationships:
+      - name: geographic_level
+        roles:
+          - concept: GeographicLevel
+        verbalizes:
+          - '{ReportingGeography} has geographic level {GeographicLevel}'
+        multiplicity: OneToOne
+      - name: in_country
+        roles:
+          - concept: Country
+        verbalizes:
+          - '{ReportingGeography} is in {Country}'
+        multiplicity: ManyToOne
+      - name: in_region
+        roles:
+          - concept: Region
+        verbalizes:
+          - '{ReportingGeography} is in {Region}'
+        multiplicity: ManyToOne
+      - name: at_local_authority
+        roles:
+          - concept: LocalAuthority
+        verbalizes:
+          - '{ReportingGeography} is at {LocalAuthority}'
+        multiplicity: ManyToOne
+
+  - name: ChildrenInNeedPopulation
+    type: EntityType
+    description: Published population of children in need represented by the B1 source.
+
+  - name: CIN31MarchCount
+    type: ValueType
+    extends: [Integer]
+  - name: CIN31MarchRate
+    type: ValueType
+    extends: [Decimal]
+  - name: CINAnyPointCount
+    type: ValueType
+    extends: [Integer]
+  - name: CINAnyPointRate
+    type: ValueType
+    extends: [Decimal]
+  - name: CINStartedCount
+    type: ValueType
+    extends: [Integer]
+  - name: CINStartedRate
+    type: ValueType
+    extends: [Decimal]
+  - name: CINEndedCount
+    type: ValueType
+    extends: [Integer]
+  - name: CINEndedRate
+    type: ValueType
+    extends: [Decimal]
+  - name: EpisodesAnyPointCount
+    type: ValueType
+    extends: [Integer]
+  - name: EpisodesAnyPointRate
+    type: ValueType
+    extends: [Decimal]
+  - name: EpisodesStartedCount
+    type: ValueType
+    extends: [Integer]
+  - name: EpisodesStartedRate
+    type: ValueType
+    extends: [Decimal]
+  - name: EpisodesEndedCount
+    type: ValueType
+    extends: [Integer]
+  - name: EpisodesEndedRate
+    type: ValueType
+    extends: [Decimal]
+  - name: CINAwaitingAssessmentCount
+    type: ValueType
+    extends: [Integer]
+  - name: CINAwaitingAssessmentRate
+    type: ValueType
+    extends: [Decimal]
+
+  - name: SuppressionState
+    type: ValueType
+    extends: [String]
+
+  - name: MethodologyVersion
+    type: EntityType
+    description: Published methodology comparability context for episode measures.
+    identify_by: [name]
+    relationships:
+      - name: name
+        roles:
+          - concept: String
+        verbalizes:
+          - '{MethodologyVersion} is identified by {String}'
+        multiplicity: OneToOne
+
+  - name: ChildrenInNeedObservation
+    type: EntityType
+    description: One published aggregate B1 observation for a reporting year and geography.
+    identify_by: [reporting_year, reported_at]
+    relationships:
+      - name: reporting_year
+        roles:
+          - concept: ReportingYear
+        verbalizes:
+          - '{ChildrenInNeedObservation} is reported for {ReportingYear}'
+        multiplicity: ManyToOne
+      - name: reported_at
+        roles:
+          - concept: ReportingGeography
+        verbalizes:
+          - '{ChildrenInNeedObservation} is reported at {ReportingGeography}'
+        multiplicity: ManyToOne
+      - name: population
+        roles:
+          - concept: ChildrenInNeedPopulation
+        verbalizes:
+          - '{ChildrenInNeedObservation} describes {ChildrenInNeedPopulation}'
+        multiplicity: ManyToOne
+      - name: cin_31_march_count
+        roles:
+          - concept: CIN31MarchCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN at 31 March count {CIN31MarchCount}'
+        multiplicity: ManyToOne
+      - name: cin_31_march_rate
+        roles:
+          - concept: CIN31MarchRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN at 31 March rate {CIN31MarchRate}'
+        multiplicity: ManyToOne
+      - name: cin_any_point_count
+        roles:
+          - concept: CINAnyPointCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN at any point count {CINAnyPointCount}'
+        multiplicity: ManyToOne
+      - name: cin_any_point_rate
+        roles:
+          - concept: CINAnyPointRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN at any point rate {CINAnyPointRate}'
+        multiplicity: ManyToOne
+      - name: cin_started_count
+        roles:
+          - concept: CINStartedCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN started count {CINStartedCount}'
+        multiplicity: ManyToOne
+      - name: cin_started_rate
+        roles:
+          - concept: CINStartedRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN started rate {CINStartedRate}'
+        multiplicity: ManyToOne
+      - name: cin_ended_count
+        roles:
+          - concept: CINEndedCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN ended count {CINEndedCount}'
+        multiplicity: ManyToOne
+      - name: cin_ended_rate
+        roles:
+          - concept: CINEndedRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has CIN ended rate {CINEndedRate}'
+        multiplicity: ManyToOne
+      - name: episodes_any_point_count
+        roles:
+          - concept: EpisodesAnyPointCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has episodes at any point count {EpisodesAnyPointCount}'
+        multiplicity: ManyToOne
+      - name: episodes_any_point_rate
+        roles:
+          - concept: EpisodesAnyPointRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has episodes at any point rate {EpisodesAnyPointRate}'
+        multiplicity: ManyToOne
+      - name: episodes_started_count
+        roles:
+          - concept: EpisodesStartedCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has episodes started count {EpisodesStartedCount}'
+        multiplicity: ManyToOne
+      - name: episodes_started_rate
+        roles:
+          - concept: EpisodesStartedRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has episodes started rate {EpisodesStartedRate}'
+        multiplicity: ManyToOne
+      - name: episodes_ended_count
+        roles:
+          - concept: EpisodesEndedCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has episodes ended count {EpisodesEndedCount}'
+        multiplicity: ManyToOne
+      - name: episodes_ended_rate
+        roles:
+          - concept: EpisodesEndedRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has episodes ended rate {EpisodesEndedRate}'
+        multiplicity: ManyToOne
+      - name: cin_awaiting_assessment_count
+        roles:
+          - concept: CINAwaitingAssessmentCount
+        verbalizes:
+          - '{ChildrenInNeedObservation} has awaiting assessment count {CINAwaitingAssessmentCount}'
+        multiplicity: ManyToOne
+      - name: cin_awaiting_assessment_rate
+        roles:
+          - concept: CINAwaitingAssessmentRate
+        verbalizes:
+          - '{ChildrenInNeedObservation} has awaiting assessment rate {CINAwaitingAssessmentRate}'
+        multiplicity: ManyToOne
+    annotations:
+      source_evidence:
+        - "source CSV: 2297 rows"
+        - "candidate key uniqueness: 2297 distinct under the proposed source key"
+      unmapped_or_unresolved:
+        - "stable local-authority crosswalk"
+        - "person-level and episode-level lifecycle"

@@ -1,0 +1,1 @@
+No OSSIE YAML templates are supplied because the upstream snapshot is not yet pinned. After satisfying the reference gate use the actual schemas to create ontology.yaml, semantic-model.yaml and mapping.yaml.

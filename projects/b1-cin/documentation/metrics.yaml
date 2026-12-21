@@ -1,0 +1,138 @@
+# Toolkit supplemental metadata, not OSSIE. Reference supported semantic expressions.
+metrics:
+  - name: episodes_any_point_count_sum
+    classification: confirmed
+    business_definition: Episodes of need open at any point in the reporting year.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.episodes_any_point_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded; no state becomes zero.
+    limitations:
+      - Revised episode-method comparability is not established for pre-2018 values.
+  - name: episodes_any_point_rate_sum
+    classification: confirmed
+    business_definition: Published episodes-at-any-point rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.episodes_any_point_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+    limitations:
+      - No approved weighted denominator or cross-geography aggregation rule exists.
+  - name: cin_any_point_count_sum
+    classification: confirmed
+    business_definition: Children with an episode of need at any point in the reporting year.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_any_point_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_any_point_rate_sum
+    classification: confirmed
+    business_definition: Published CIN-at-any-point rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_any_point_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: episodes_started_count_sum
+    classification: confirmed
+    business_definition: Episodes of need starting during the reporting year.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.episodes_started_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+    limitations:
+      - Revised episode-method comparability is not established for pre-2018 values.
+  - name: episodes_started_rate_sum
+    classification: confirmed
+    business_definition: Published episodes-started rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.episodes_started_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_started_count_sum
+    classification: confirmed
+    business_definition: Children starting an episode of need during the reporting year.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_started_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_started_rate_sum
+    classification: confirmed
+    business_definition: Published CIN-started rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_started_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: episodes_ended_count_sum
+    classification: confirmed
+    business_definition: Episodes of need ending during the reporting year.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.episodes_ended_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+    limitations:
+      - Revised episode-method comparability is not established for pre-2018 values.
+  - name: episodes_ended_rate_sum
+    classification: confirmed
+    business_definition: Published episodes-ended rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.episodes_ended_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_ended_count_sum
+    classification: confirmed
+    business_definition: Children ending an episode of need during the reporting year.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_ended_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_ended_rate_sum
+    classification: confirmed
+    business_definition: Published CIN-ended rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_ended_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_31march_count_sum
+    classification: confirmed
+    business_definition: Children in need at 31 March.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_31march_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: cin_31march_rate_sum
+    classification: confirmed
+    business_definition: Published CIN-at-31-March rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.cin_31march_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: awaiting_assessment_start_count_sum
+    classification: confirmed
+    business_definition: Children in need at 31 March awaiting assessment to start.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.awaiting_assessment_start_count_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c/u/x/z/k states are excluded.
+  - name: awaiting_assessment_start_rate_sum
+    classification: confirmed
+    business_definition: Published awaiting-assessment-at-31-March rate per 10,000 children aged 0-17.
+    expression_reference: models/semantic-model.yaml::B1_CIN_OBSERVATION.metrics.awaiting_assessment_start_rate_sum
+    grain: Reporting year and reporting geography.
+    population: Published aggregate B1 observations.
+    aggregation: Source-published value; non-additive.
+    null_and_suppression: c/u/x/z/k states are excluded.

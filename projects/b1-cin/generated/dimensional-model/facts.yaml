@@ -1,0 +1,280 @@
+status: proposed
+style: dimensional-model
+approval_status: approved_for_implementation_planning
+
+facts:
+  - name: fact_b1_cin_observation
+    purpose: >-
+      Stores published B1 Children in Need observations for each reporting year
+      and reporting geography.
+    business_process: DfE annual Children in Need B1 reporting.
+    fact_type: Periodic snapshot / annual aggregate
+    grain: One row per reporting period and reporting geography.
+    population: >-
+      2,297 rows from projects/b1-cin/inputs/datasets/b1_cin_2013_to_2026.csv.
+      Every source row is retained, including numeric and publication-state values.
+    primary_natural_key:
+      - time_period
+      - time_identifier
+      - geographic_level
+      - country_code
+      - region_code
+      - old_la_code
+      - new_la_code
+      - la_name
+    foreign_keys:
+      - ReportingPeriodKey -> dim_reporting_period.ReportingPeriodKey
+      - ReportingGeographyKey -> dim_geography.ReportingGeographyKey
+      - MethodologyComparabilityKey -> dim_methodology_comparability.MethodologyComparabilityKey
+      - 16 publication status keys -> dim_suppression_status.SuppressionStatusKey
+    columns:
+      - name: ObservationKey
+        datatype: bigint
+        source: surrogate
+        population_rule: Required
+      - name: ReportingPeriodKey
+        datatype: bigint
+        source: dim_reporting_period surrogate
+        population_rule: Required
+      - name: ReportingGeographyKey
+        datatype: bigint
+        source: dim_geography surrogate
+        population_rule: Required
+      - name: MethodologyComparabilityKey
+        datatype: bigint
+        source: derived from time_period and the revised episode-method change
+        population_rule: Pre-2018 caveat or from-2018 revised-method row
+      - name: episodes_any_point_count_raw
+        datatype: varchar(20)
+        source: episodes_any_point_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: episodes_any_point_count_numeric
+        datatype: bigint
+        source: episodes_any_point_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: episodes_any_point_count_status_key
+        datatype: bigint
+        source: episodes_any_point_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_any_point_count_raw
+        datatype: varchar(20)
+        source: cin_any_point_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_any_point_count_numeric
+        datatype: bigint
+        source: cin_any_point_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: cin_any_point_count_status_key
+        datatype: bigint
+        source: cin_any_point_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: episodes_started_count_raw
+        datatype: varchar(20)
+        source: episodes_started_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: episodes_started_count_numeric
+        datatype: bigint
+        source: episodes_started_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: episodes_started_count_status_key
+        datatype: bigint
+        source: episodes_started_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_started_count_raw
+        datatype: varchar(20)
+        source: cin_started_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_started_count_numeric
+        datatype: bigint
+        source: cin_started_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: cin_started_count_status_key
+        datatype: bigint
+        source: cin_started_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: episodes_ended_count_raw
+        datatype: varchar(20)
+        source: episodes_ended_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: episodes_ended_count_numeric
+        datatype: bigint
+        source: episodes_ended_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: episodes_ended_count_status_key
+        datatype: bigint
+        source: episodes_ended_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_ended_count_raw
+        datatype: varchar(20)
+        source: cin_ended_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_ended_count_numeric
+        datatype: bigint
+        source: cin_ended_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: cin_ended_count_status_key
+        datatype: bigint
+        source: cin_ended_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_31march_count_raw
+        datatype: varchar(20)
+        source: cin_31march_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_31march_count_numeric
+        datatype: bigint
+        source: cin_31march_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: cin_31march_count_status_key
+        datatype: bigint
+        source: cin_31march_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: awaiting_assessment_start_count_raw
+        datatype: varchar(20)
+        source: awaiting_assessment_start_count
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: awaiting_assessment_start_count_numeric
+        datatype: bigint
+        source: awaiting_assessment_start_count
+        population_rule: Integer when numeric; NULL for c/u/x and any future z/k.
+      - name: awaiting_assessment_start_count_status_key
+        datatype: bigint
+        source: awaiting_assessment_start_count
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: episodes_any_point_rate_raw
+        datatype: varchar(20)
+        source: episodes_any_point_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: episodes_any_point_rate_published
+        datatype: decimal(8,1)
+        source: episodes_any_point_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: episodes_any_point_rate_status_key
+        datatype: bigint
+        source: episodes_any_point_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_any_point_rate_raw
+        datatype: varchar(20)
+        source: cin_any_point_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_any_point_rate_published
+        datatype: decimal(8,1)
+        source: cin_any_point_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: cin_any_point_rate_status_key
+        datatype: bigint
+        source: cin_any_point_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: episodes_started_rate_raw
+        datatype: varchar(20)
+        source: episodes_started_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: episodes_started_rate_published
+        datatype: decimal(8,1)
+        source: episodes_started_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: episodes_started_rate_status_key
+        datatype: bigint
+        source: episodes_started_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_started_rate_raw
+        datatype: varchar(20)
+        source: cin_started_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_started_rate_published
+        datatype: decimal(8,1)
+        source: cin_started_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: cin_started_rate_status_key
+        datatype: bigint
+        source: cin_started_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: episodes_ended_rate_raw
+        datatype: varchar(20)
+        source: episodes_ended_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: episodes_ended_rate_published
+        datatype: decimal(8,1)
+        source: episodes_ended_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: episodes_ended_rate_status_key
+        datatype: bigint
+        source: episodes_ended_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_ended_rate_raw
+        datatype: varchar(20)
+        source: cin_ended_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_ended_rate_published
+        datatype: decimal(8,1)
+        source: cin_ended_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: cin_ended_rate_status_key
+        datatype: bigint
+        source: cin_ended_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: cin_31march_rate_raw
+        datatype: varchar(20)
+        source: cin_31march_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: cin_31march_rate_published
+        datatype: decimal(8,1)
+        source: cin_31march_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: cin_31march_rate_status_key
+        datatype: bigint
+        source: cin_31march_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: awaiting_assessment_start_rate_raw
+        datatype: varchar(20)
+        source: awaiting_assessment_start_rate
+        population_rule: Preserve numeric text or c/u/x exactly
+      - name: awaiting_assessment_start_rate_published
+        datatype: decimal(8,1)
+        source: awaiting_assessment_start_rate
+        population_rule: Decimal one-place value when numeric; NULL for c/u/x/z/k.
+      - name: awaiting_assessment_start_rate_status_key
+        datatype: bigint
+        source: awaiting_assessment_start_rate
+        population_rule: Numeric or c/u/x/z/k/not_applicable status
+      - name: SourceRowHash
+        datatype: char(64)
+        source: deterministic hash of source natural key and 16 raw measures
+        population_rule: Required reconciliation aid
+    measure_aggregation:
+      count_numeric_measures: >-
+        Semi-additive/additive by approved reporting context. Sum only numeric
+        values, within compatible reporting level and period. Do not mix National,
+        Regional and Local authority populations.
+      snapshot_counts: >-
+        CIN at 31 March and awaiting-assessment snapshot counts are semi-additive
+        across time; compare periods rather than summing snapshot counts.
+      flow_counts: >-
+        CIN and episode started/ended counts are reporting-year flow counts.
+      episode_counts: >-
+        Pre-2018 episode values require revised-method comparability caveats.
+      published_rates: >-
+        Non-additive source-published rates; never sum or average without an
+        approved population denominator and weighting rule.
+      raw_measures: >-
+        Non-additive audit text; never cast publication states as zero.
+    reconciliation_checks:
+      - name: source_fact_row_count
+        rule: Proposed fact row count equals 2,297 for the complete source.
+      - name: candidate_key_uniqueness
+        rule: 0 duplicate rows for the complete proposed natural key.
+      - name: raw_measure_round_trip
+        rule: All 16 raw count/rate values equal their source CSV fields after loading.
+      - name: observed_status_total
+        rule: Profile observed c/u/x state totals must be retained by status fields; no k/z was observed.
+      - name: suppression_exclusion
+        rule: Numeric count/rate columns are NULL for c/u/x/z/k and no source state is converted to zero.
+      - name: geographic_null_shape
+        rule: Region fields are NULL on National rows; region and LA fields follow source geographic-level shape.
+      - name: national_vs_la_count
+        rule: National counts may differ from sums of LA rows because of rounding/substitution; record but do not force equality.
+      - name: rate_reconciliation
+        rule: Source-published rates are not required to equal recomputed sums; no denominator evidence exists.
+      - name: period_coverage
+        rule: Distinct source period count is 14 and values cover 2013-2026.
+      - name: geography_coverage
+        rule: 14 National, 154 Regional and 2,129 Local authority source rows are retained.

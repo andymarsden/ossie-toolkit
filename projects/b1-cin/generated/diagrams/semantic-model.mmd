@@ -1,0 +1,19 @@
+flowchart LR
+    CSV["CSV source<br/>2297 aggregate rows<br/>Confirmed"]
+    OBS["B1_CIN_OBSERVATION<br/>Existing source dataset"]
+    PERIOD["time_period<br/>Integer time dimension<br/>Confirmed"]
+    GEO["Geography fields<br/>level/country/region/LA<br/>Confirmed source values"]
+    RAW["16 raw count/rate fields<br/>Confirmed"]
+    STATUS["16 status fields<br/>Proposed projection"]
+    COUNT["8 count/episode metrics<br/>Confirmed"]
+    RATES["8 published-rate metrics<br/>Confirmed; non-additive"]
+    LA["Local Authority crosswalk<br/>Unresolved"]
+
+    CSV --> OBS
+    OBS --> PERIOD
+    OBS --> GEO
+    OBS --> RAW
+    RAW --> STATUS
+    RAW --> COUNT
+    RAW --> RATES
+    GEO -. "Period-aware identity blocked" .-> LA
