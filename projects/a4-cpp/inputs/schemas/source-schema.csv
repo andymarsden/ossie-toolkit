@@ -1,0 +1,92 @@
+table_schema,table_name,column_name,data_type,is_nullable
+ehe_gold,dim_breakdown,breakdown_key,bigint,NO
+ehe_gold,dim_breakdown,natural_key,text,NO
+ehe_gold,dim_breakdown,breakdown_topic,text,NO
+ehe_gold,dim_breakdown,breakdown_category,text,NO
+ehe_gold,dim_breakdown,first_loaded_at,timestamp with time zone,NO
+ehe_gold,dim_breakdown,last_updated_at,timestamp with time zone,NO
+ehe_gold,dim_geography,geography_key,bigint,NO
+ehe_gold,dim_geography,natural_key,text,NO
+ehe_gold,dim_geography,geographic_level,text,NO
+ehe_gold,dim_geography,country_code,text,YES
+ehe_gold,dim_geography,country_name,text,YES
+ehe_gold,dim_geography,region_code,text,YES
+ehe_gold,dim_geography,region_name,text,YES
+ehe_gold,dim_geography,old_la_code,text,YES
+ehe_gold,dim_geography,new_la_code,text,YES
+ehe_gold,dim_geography,la_name,text,YES
+ehe_gold,dim_geography,first_loaded_at,timestamp with time zone,NO
+ehe_gold,dim_geography,last_updated_at,timestamp with time zone,NO
+ehe_gold,dim_reporting_period,reporting_period_key,bigint,NO
+ehe_gold,dim_reporting_period,natural_key,text,NO
+ehe_gold,dim_reporting_period,academic_period_code,integer,NO
+ehe_gold,dim_reporting_period,academic_year_start,smallint,NO
+ehe_gold,dim_reporting_period,academic_year_end,smallint,NO
+ehe_gold,dim_reporting_period,academic_year_display,character varying,NO
+ehe_gold,dim_reporting_period,census_term,text,NO
+ehe_gold,dim_reporting_period,source_row_count,integer,NO
+ehe_gold,dim_reporting_period,first_loaded_at,timestamp with time zone,NO
+ehe_gold,dim_reporting_period,last_updated_at,timestamp with time zone,NO
+ehe_gold,dim_suppression_status,suppression_status_code,text,NO
+ehe_gold,dim_suppression_status,status_meaning,text,NO
+ehe_gold,dim_suppression_status,first_loaded_at,timestamp with time zone,NO
+ehe_gold,fact_ehe_census_snapshot,source_row_key,text,NO
+ehe_gold,fact_ehe_census_snapshot,reporting_period_key,bigint,NO
+ehe_gold,fact_ehe_census_snapshot,geography_key,bigint,NO
+ehe_gold,fact_ehe_census_snapshot,breakdown_key,bigint,NO
+ehe_gold,fact_ehe_census_snapshot,published_count,bigint,YES
+ehe_gold,fact_ehe_census_snapshot,published_percent,numeric,YES
+ehe_gold,fact_ehe_census_snapshot,published_rate_per_100,numeric,YES
+ehe_gold,fact_ehe_census_snapshot,count_status_code,text,NO
+ehe_gold,fact_ehe_census_snapshot,percent_status_code,text,NO
+ehe_gold,fact_ehe_census_snapshot,rate_status_code,text,NO
+ehe_gold,fact_ehe_census_snapshot,source_row_count,integer,NO
+ehe_gold,fact_ehe_census_snapshot,duplicate_conflict,boolean,NO
+ehe_gold,fact_ehe_census_snapshot,source_present_in_current_run,boolean,NO
+ehe_gold,fact_ehe_census_snapshot,first_loaded_at,timestamp with time zone,NO
+ehe_gold,fact_ehe_census_snapshot,last_updated_at,timestamp with time zone,NO
+ehe_silver,data_quality_issue,issue_key,text,NO
+ehe_silver,data_quality_issue,run_id,timestamp with time zone,NO
+ehe_silver,data_quality_issue,source_row_key,text,YES
+ehe_silver,data_quality_issue,issue_code,text,NO
+ehe_silver,data_quality_issue,issue_detail,text,NO
+ehe_silver,ehe_census_observation,source_row_key,text,NO
+ehe_silver,ehe_census_observation,time_period,integer,YES
+ehe_silver,ehe_census_observation,time_identifier,text,YES
+ehe_silver,ehe_census_observation,academic_year_start,smallint,YES
+ehe_silver,ehe_census_observation,academic_year_end,smallint,YES
+ehe_silver,ehe_census_observation,academic_year_display,character varying,YES
+ehe_silver,ehe_census_observation,geographic_level,text,YES
+ehe_silver,ehe_census_observation,country_code,text,YES
+ehe_silver,ehe_census_observation,country_name,text,YES
+ehe_silver,ehe_census_observation,region_code,text,YES
+ehe_silver,ehe_census_observation,region_name,text,YES
+ehe_silver,ehe_census_observation,old_la_code,text,YES
+ehe_silver,ehe_census_observation,new_la_code,text,YES
+ehe_silver,ehe_census_observation,la_name,text,YES
+ehe_silver,ehe_census_observation,breakdown_topic,text,YES
+ehe_silver,ehe_census_observation,breakdown_category,text,YES
+ehe_silver,ehe_census_observation,child_count_source_value,text,YES
+ehe_silver,ehe_census_observation,child_count_value,bigint,YES
+ehe_silver,ehe_census_observation,child_count_status,text,NO
+ehe_silver,ehe_census_observation,child_percent_source_value,text,YES
+ehe_silver,ehe_census_observation,child_percent_value,numeric,YES
+ehe_silver,ehe_census_observation,child_percent_status,text,NO
+ehe_silver,ehe_census_observation,rate_per_100_source_value,text,YES
+ehe_silver,ehe_census_observation,rate_per_100_value,numeric,YES
+ehe_silver,ehe_census_observation,rate_per_100_status,text,NO
+ehe_silver,ehe_census_observation,source_row_count,integer,NO
+ehe_silver,ehe_census_observation,duplicate_conflict,boolean,NO
+ehe_silver,ehe_census_observation,source_seen_in_current_run,boolean,NO
+ehe_silver,ehe_census_observation,first_loaded_at,timestamp with time zone,NO
+ehe_silver,ehe_census_observation,last_updated_at,timestamp with time zone,NO
+ehe_silver,vw_source_quality,source_row_key,text,YES
+ehe_silver,vw_source_quality,issue_code,text,YES
+ehe_silver,vw_source_quality,time_period,bigint,YES
+ehe_silver,vw_source_quality,time_identifier,text,YES
+ehe_silver,vw_source_quality,geographic_level,text,YES
+ehe_silver,vw_source_quality,breakdown_topic,text,YES
+ehe_silver,vw_source_quality,breakdown,text,YES
+ehe_silver,vw_source_quality,child_count,text,YES
+ehe_silver,vw_source_quality,child_percent,text,YES
+ehe_silver,vw_source_quality,rate_per_100,text,YES

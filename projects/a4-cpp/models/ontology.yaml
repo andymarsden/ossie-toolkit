@@ -1,0 +1,294 @@
+version: 0.3.0.dev0
+name: A4 Child Protection Plans
+description: >-
+  Business ontology for aggregate Children in Need child protection plan
+  observations published for England.
+ai_context:
+  instructions: >-
+    This ontology describes published aggregate observations, not individual
+    children or child protection plans. The source grain is reporting year,
+    reporting geography, breakdown category and abuse category.
+  evidence:
+    - projects/a4-cpp/inputs/datasets/a4_cpp.csv
+    - projects/a4-cpp/inputs/reference/data-guidance.txt
+    - projects/a4-cpp/inputs/reference/web-sources.md
+    - https://explore-education-statistics.service.gov.uk/methodology/children-in-need
+concepts:
+  - name: ReportingYear
+    type: EntityType
+    description: Annual reporting period ending 31 March.
+    identify_by: [year]
+    relationships:
+      - name: year
+        roles:
+          - concept: ReportingYearCode
+        verbalizes:
+          - '{ReportingYear} is identified by {ReportingYearCode}'
+        multiplicity: OneToOne
+    annotations:
+      source_evidence:
+        - "source column: time_period"
+        - "data-guidance: each reporting year covers the year ending 31 March"
+
+  - name: ReportingYearCode
+    type: ValueType
+    extends: [Integer]
+    description: Reporting year as published in the A4 source.
+
+  - name: ReportingGeography
+    type: EntityType
+    description: National, regional or local-authority geography for a reporting observation.
+    identify_by: [geographic_level]
+    relationships:
+      - name: geographic_level
+        roles:
+          - concept: GeographicLevel
+        verbalizes:
+          - '{ReportingGeography} has geographic level {GeographicLevel}'
+        multiplicity: OneToOne
+      - name: in_country
+        roles:
+          - concept: Country
+        verbalizes:
+          - '{ReportingGeography} is in {Country}'
+        multiplicity: ManyToOne
+      - name: in_region
+        roles:
+          - concept: Region
+        verbalizes:
+          - '{ReportingGeography} is in {Region}'
+        multiplicity: ManyToOne
+      - name: at_local_authority
+        roles:
+          - concept: LocalAuthority
+        verbalizes:
+          - '{ReportingGeography} is at {LocalAuthority}'
+        multiplicity: ManyToOne
+    annotations:
+      source_evidence:
+        - "source column: geographic_level"
+        - "source geography columns: country_code, region_code, old_la_code, new_la_code"
+      unresolved:
+        - "authoritative region-to-local-authority crosswalk and effective boundaries"
+
+  - name: GeographicLevel
+    type: ValueType
+    extends: [String]
+    requires:
+      - "GeographicLevel == 'National' OR GeographicLevel == 'Regional' OR GeographicLevel == 'Local authority'"
+
+  - name: Country
+    type: EntityType
+    description: Country providing the national reporting population.
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: CountryCode
+        verbalizes:
+          - '{Country} is identified by {CountryCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: CountryName
+        verbalizes:
+          - '{Country} has {CountryName}'
+        multiplicity: ManyToOne
+
+  - name: CountryCode
+    type: ValueType
+    extends: [String]
+  - name: CountryName
+    type: ValueType
+    extends: [String]
+
+  - name: Region
+    type: EntityType
+    description: DfE reporting region represented in the aggregate source.
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: RegionCode
+        verbalizes:
+          - '{Region} is identified by {RegionCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: RegionName
+        verbalizes:
+          - '{Region} has {RegionName}'
+        multiplicity: ManyToOne
+    annotations:
+      unresolved:
+        - "historical region membership and boundary changes"
+
+  - name: RegionCode
+    type: ValueType
+    extends: [String]
+  - name: RegionName
+    type: ValueType
+    extends: [String]
+
+  - name: LocalAuthority
+    type: EntityType
+    description: Local authority represented in an aggregate published observation.
+    identify_by: [code]
+    relationships:
+      - name: code
+        roles:
+          - concept: LocalAuthorityCode
+        verbalizes:
+          - '{LocalAuthority} is identified by {LocalAuthorityCode}'
+        multiplicity: OneToOne
+      - name: name
+        roles:
+          - concept: LocalAuthorityName
+        verbalizes:
+          - '{LocalAuthority} has {LocalAuthorityName}'
+        multiplicity: ManyToOne
+    annotations:
+      unresolved:
+        - "period-aware old/new local-authority code crosswalk"
+
+  - name: LocalAuthorityCode
+    type: ValueType
+    extends: [String]
+  - name: LocalAuthorityName
+    type: ValueType
+    extends: [String]
+
+  - name: BreakdownTopic
+    type: EntityType
+    description: Characteristic topic used to partition observations.
+    identify_by: [name]
+    relationships:
+      - name: name
+        roles:
+          - concept: BreakdownTopicName
+        verbalizes:
+          - '{BreakdownTopic} is identified by {BreakdownTopicName}'
+        multiplicity: OneToOne
+    annotations:
+      source_evidence:
+        - "observed source values: Total, Age, Sex, Ethnicity"
+
+  - name: BreakdownTopicName
+    type: ValueType
+    extends: [String]
+
+  - name: BreakdownCategory
+    type: EntityType
+    description: Category within a breakdown topic.
+    identify_by: [topic, name]
+    relationships:
+      - name: topic
+        roles:
+          - concept: BreakdownTopic
+        verbalizes:
+          - '{BreakdownCategory} belongs to {BreakdownTopic}'
+        multiplicity: ManyToOne
+      - name: name
+        roles:
+          - concept: BreakdownCategoryName
+        verbalizes:
+          - '{BreakdownCategory} is identified by {BreakdownCategoryName}'
+        multiplicity: ManyToOne
+
+  - name: BreakdownCategoryName
+    type: ValueType
+    extends: [String]
+
+  - name: AbusePlanType
+    type: EntityType
+    description: Total, Initial or Latest child protection plan view.
+    identify_by: [name]
+    relationships:
+      - name: name
+        roles:
+          - concept: AbusePlanTypeName
+        verbalizes:
+          - '{AbusePlanType} is identified by {AbusePlanTypeName}'
+        multiplicity: OneToOne
+
+  - name: AbusePlanTypeName
+    type: ValueType
+    extends: [String]
+    requires:
+      - "AbusePlanTypeName == 'Total' OR AbusePlanTypeName == 'Initial' OR AbusePlanTypeName == 'Latest'"
+
+  - name: AbuseCategory
+    type: EntityType
+    description: Main category of abuse associated with a child protection plan observation.
+    identify_by: [name]
+    relationships:
+      - name: name
+        roles:
+          - concept: AbuseCategoryName
+        verbalizes:
+          - '{AbuseCategory} is identified by {AbuseCategoryName}'
+        multiplicity: OneToOne
+
+  - name: AbuseCategoryName
+    type: ValueType
+    extends: [String]
+
+  - name: A4CppObservation
+    type: EntityType
+    description: One published aggregate A4 child protection plan observation.
+    identify_by: [reporting_year, reported_at, classified_by, abuse_type, abuse_category]
+    relationships:
+      - name: reporting_year
+        roles:
+          - concept: ReportingYear
+        verbalizes:
+          - '{A4CppObservation} is recorded in {ReportingYear}'
+        multiplicity: ManyToOne
+      - name: reported_at
+        roles:
+          - concept: ReportingGeography
+        verbalizes:
+          - '{A4CppObservation} is reported at {ReportingGeography}'
+        multiplicity: ManyToOne
+      - name: classified_by
+        roles:
+          - concept: BreakdownCategory
+        verbalizes:
+          - '{A4CppObservation} is classified by {BreakdownCategory}'
+        multiplicity: ManyToOne
+      - name: abuse_type
+        roles:
+          - concept: AbusePlanType
+        verbalizes:
+          - '{A4CppObservation} has abuse plan type {AbusePlanType}'
+        multiplicity: ManyToOne
+      - name: abuse_category
+        roles:
+          - concept: AbuseCategory
+        verbalizes:
+          - '{A4CppObservation} has abuse category {AbuseCategory}'
+        multiplicity: ManyToOne
+      - name: at_31_march_count
+        roles:
+          - concept: A4CppAt31MarchCount
+        verbalizes:
+          - '{A4CppObservation} has child protection plan count at 31 March {A4CppAt31MarchCount}'
+        multiplicity: ManyToOne
+      - name: started_count
+        roles:
+          - concept: A4CppStartedCount
+        verbalizes:
+          - '{A4CppObservation} has child protection plans started {A4CppStartedCount}'
+        multiplicity: ManyToOne
+
+  - name: A4CppAt31MarchCount
+    type: ValueType
+    extends: [String]
+  - name: A4CppStartedCount
+    type: ValueType
+    extends: [String]
+  - name: SuppressionState
+    type: ValueType
+    extends: [String]
+    requires:
+      - "SuppressionState == 'numeric' OR SuppressionState == 'confidentiality_suppressed' OR SuppressionState == 'unavailable' OR SuppressionState == 'low_reliability'"

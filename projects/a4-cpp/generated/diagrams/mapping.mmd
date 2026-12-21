@@ -1,0 +1,14 @@
+flowchart LR
+  ReportingYear[Ontology ReportingYear] -->|Confirmed: time_period| Semantic[A4_CPP_OBSERVATION]
+  ReportingGeography[Ontology ReportingGeography] -->|Confirmed: geographic_level| Semantic
+  Country[Ontology Country] -->|Confirmed: country_code| Semantic
+  Region[Ontology Region] -->|Confirmed fields; hierarchy unresolved| Semantic
+  LocalAuthority[Ontology LocalAuthority] -->|Conditional: new_la_code| Semantic
+  BreakdownTopic[Ontology BreakdownTopic] -->|Confirmed: breakdown_topic| Semantic
+  BreakdownCategory[Ontology BreakdownCategory] -->|Confirmed: topic/breakdown| Semantic
+  AbuseType[Ontology AbusePlanType] -->|Confirmed: abuse_type| Semantic
+  AbuseCategory[Ontology AbuseCategory] -->|Confirmed: abuse_category| Semantic
+  At31[Ontology A4CppAt31MarchCount] -->|Confirmed: cpp_31march_count| Semantic
+  Started[Ontology A4CppStartedCount] -->|Confirmed: cpp_started_count| Semantic
+  RegionHierarchy[Region contains LocalAuthority] -. unresolved .- Unmapped[No mapping]
+  Lifecycle[Person/plan lifecycle] -. unsupported aggregate source .- Unmapped

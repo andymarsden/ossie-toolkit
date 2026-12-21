@@ -1,0 +1,131 @@
+version: 0.3.0.dev0
+name: a4_cpp_mapping
+description: Maps the A4 CPP ontology onto the aggregate CSV semantic model.
+ontology_ref:
+  name: A4 Child Protection Plans
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: a4_cpp
+  iri: ./semantic-model.yaml
+concept_mappings:
+  - concept: ReportingYear
+    object_mappings:
+      - referent_mappings:
+          - relationship: year
+            expression: A4_CPP_OBSERVATION.time_period
+
+  - concept: Country
+    object_mappings:
+      - referent_mappings:
+          - relationship: code
+            expression: A4_CPP_OBSERVATION.country_code
+
+  - concept: Region
+    object_mappings:
+      - referent_mappings:
+          - relationship: code
+            expression: A4_CPP_OBSERVATION.region_code
+
+  - concept: LocalAuthority
+    object_mappings:
+      - referent_mappings:
+          - relationship: code
+            expression: A4_CPP_OBSERVATION.new_la_code
+
+  - concept: ReportingGeography
+    object_mappings:
+      - referent_mappings:
+          - relationship: geographic_level
+            expression: A4_CPP_OBSERVATION.geographic_level
+
+  - concept: BreakdownTopic
+    object_mappings:
+      - referent_mappings:
+          - relationship: name
+            expression: A4_CPP_OBSERVATION.breakdown_topic
+
+  - concept: BreakdownCategory
+    object_mappings:
+      - referent_mappings:
+          - relationship: topic
+            referent_mappings:
+              - relationship: name
+                expression: A4_CPP_OBSERVATION.breakdown_topic
+          - relationship: name
+            expression: A4_CPP_OBSERVATION.breakdown
+
+  - concept: AbusePlanType
+    object_mappings:
+      - referent_mappings:
+          - relationship: name
+            expression: A4_CPP_OBSERVATION.abuse_type
+
+  - concept: AbuseCategory
+    object_mappings:
+      - referent_mappings:
+          - relationship: name
+            expression: A4_CPP_OBSERVATION.abuse_category
+
+  - concept: A4CppObservation
+    object_mappings:
+      - referent_mappings:
+          - relationship: reporting_year
+            referent_mappings:
+              - relationship: year
+                expression: A4_CPP_OBSERVATION.time_period
+          - relationship: reported_at
+            referent_mappings:
+              - relationship: geographic_level
+                expression: A4_CPP_OBSERVATION.geographic_level
+          - relationship: classified_by
+            referent_mappings:
+              - relationship: topic
+                referent_mappings:
+                  - relationship: name
+                    expression: A4_CPP_OBSERVATION.breakdown_topic
+              - relationship: name
+                expression: A4_CPP_OBSERVATION.breakdown
+          - relationship: abuse_type
+            referent_mappings:
+              - relationship: name
+                expression: A4_CPP_OBSERVATION.abuse_type
+          - relationship: abuse_category
+            referent_mappings:
+              - relationship: name
+                expression: A4_CPP_OBSERVATION.abuse_category
+    link_mappings:
+      - object_mapping:
+          referent_mappings:
+            - relationship: reporting_year
+              referent_mappings:
+                - relationship: year
+                  expression: A4_CPP_OBSERVATION.time_period
+            - relationship: reported_at
+              referent_mappings:
+                - relationship: geographic_level
+                  expression: A4_CPP_OBSERVATION.geographic_level
+            - relationship: classified_by
+              referent_mappings:
+                - relationship: topic
+                  referent_mappings:
+                    - relationship: name
+                      expression: A4_CPP_OBSERVATION.breakdown_topic
+                - relationship: name
+                  expression: A4_CPP_OBSERVATION.breakdown
+            - relationship: abuse_type
+              referent_mappings:
+                - relationship: name
+                  expression: A4_CPP_OBSERVATION.abuse_type
+            - relationship: abuse_category
+              referent_mappings:
+                - relationship: name
+                  expression: A4_CPP_OBSERVATION.abuse_category
+        children:
+          - relationship: at_31_march_count
+            object_mapping:
+              concept: A4CppAt31MarchCount
+              expression: A4_CPP_OBSERVATION.cpp_31march_count
+          - relationship: started_count
+            object_mapping:
+              concept: A4CppStartedCount
+              expression: A4_CPP_OBSERVATION.cpp_started_count

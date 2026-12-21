@@ -1,0 +1,116 @@
+status: proposed
+style: dimensional-model
+approval_status: approved_for_implementation_planning
+
+facts:
+  - name: fact_a4_cpp_observation
+    purpose: Stores published child protection plan observations for each reporting year, geography and classification.
+    business_process: DfE annual Children in Need A4 child protection plan reporting.
+    fact_type: Periodic snapshot / annual aggregate
+    grain: >-
+      One row per reporting period, reporting geography, breakdown topic/category,
+      abuse plan type and abuse category.
+    population: 26,950 rows from projects/a4-cpp/inputs/datasets/a4_cpp.csv.
+    primary_natural_key:
+      - time_period
+      - time_identifier
+      - geographic_level
+      - country_code
+      - region_code
+      - old_la_code
+      - new_la_code
+      - la_name
+      - breakdown_topic
+      - breakdown
+      - abuse_type
+      - abuse_category
+    foreign_keys:
+      - ReportingPeriodKey -> dim_reporting_period.ReportingPeriodKey
+      - ReportingGeographyKey -> dim_geography.ReportingGeographyKey
+      - BreakdownKey -> dim_breakdown.BreakdownKey
+      - AbusePlanTypeKey -> dim_abuse_plan_type.AbusePlanTypeKey
+      - AbuseCategoryKey -> dim_abuse_category.AbuseCategoryKey
+      - At31MarchStatusKey -> dim_suppression_status.SuppressionStatusKey
+      - StartedStatusKey -> dim_suppression_status.SuppressionStatusKey
+    columns:
+      - name: ReportingPeriodKey
+        datatype: bigint
+        source: dim_reporting_period surrogate
+        population_rule: Required
+      - name: ReportingGeographyKey
+        datatype: bigint
+        source: dim_geography surrogate
+        population_rule: Required
+      - name: BreakdownKey
+        datatype: bigint
+        source: dim_breakdown surrogate
+        population_rule: Required
+      - name: AbusePlanTypeKey
+        datatype: bigint
+        source: dim_abuse_plan_type surrogate
+        population_rule: Required
+      - name: AbuseCategoryKey
+        datatype: bigint
+        source: dim_abuse_category surrogate
+        population_rule: Required
+      - name: cpp_31march_raw
+        datatype: varchar(20)
+        source: cpp_31march_count
+        population_rule: Preserve numeric text or c/x/u exactly
+      - name: cpp_31march_numeric
+        datatype: bigint
+        source: cpp_31march_count
+        population_rule: Integer when source is numeric; NULL for c, x or u.
+      - name: At31MarchStatusKey
+        datatype: int
+        source: cpp_31march_count
+        population_rule: Numeric, confidentiality_suppressed, unavailable or low_reliability
+      - name: cpp_started_raw
+        datatype: varchar(20)
+        source: cpp_started_count
+        population_rule: Preserve numeric text or c/x/u exactly
+      - name: cpp_started_numeric
+        datatype: bigint
+        source: cpp_started_count
+        population_rule: Integer when source is numeric; NULL for c, x or u.
+      - name: StartedStatusKey
+        datatype: int
+        source: cpp_started_count
+        population_rule: Numeric, confidentiality_suppressed, unavailable or low_reliability
+      - name: SourceRowHash
+        datatype: char(64)
+        source: deterministic hash of the natural key and raw measures
+        population_rule: Required reconciliation aid
+      - name: SourceRowNumber
+        datatype: bigint
+        source: physical load audit
+        population_rule: Optional load aid; not a business key
+    measure_aggregation:
+      cpp_31march_numeric: >-
+        Semi-additive snapshot count. Sum numeric values only within compatible
+        reporting level and period; do not mix levels or sum Total rows with category rows.
+      cpp_started_numeric: >-
+        Semi-additive reporting-year flow count. Sum numeric values only within
+        compatible reporting level and period.
+      cpp_31march_raw: Non-additive audit text; never used as a numeric measure.
+      cpp_started_raw: Non-additive audit text; never used as a numeric measure.
+    reconciliation_checks:
+      - name: source_fact_row_count
+        rule: Proposed fact row count equals 26,950 when the complete source is loaded.
+      - name: candidate_key_uniqueness
+        rule: 0 duplicate fact rows for the complete natural-key tuple.
+      - name: raw_measure_round_trip
+        rule: Raw count fields equal source fields after loading.
+      - name: status_count
+        rule: 31 March status counts should be c=3664, x=712, u=16 and numeric=22558.
+      - name: started_status_count
+        rule: Started status counts should be c=2963, x=1342, u=16 and numeric=22629.
+      - name: numeric_range
+        rule: 31 March numeric values are 0-53790; started numeric values are 0-68770.
+      - name: rounding_difference
+        rule: >-
+          2026 national category sums may differ from grand totals; do not force exact reconciliation.
+      - name: geographic_null_shape
+        rule: >-
+          Region fields should be NULL on national rows; LA fields should be NULL
+          outside local-authority rows according to the source profile.

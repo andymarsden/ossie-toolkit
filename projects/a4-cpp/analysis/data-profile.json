@@ -1,0 +1,138 @@
+{
+  "status": "completed",
+  "method": "Python 3 csv.DictReader deterministic structural and aggregate checks",
+  "scope": "Complete local CSV; no raw sample restriction",
+  "datasets": [
+    {
+      "path": "inputs/datasets/a4_cpp.csv",
+      "row_count": 26950,
+      "column_count": 16,
+      "columns": [
+        "time_period",
+        "time_identifier",
+        "geographic_level",
+        "country_code",
+        "country_name",
+        "region_code",
+        "region_name",
+        "old_la_code",
+        "new_la_code",
+        "la_name",
+        "breakdown_topic",
+        "breakdown",
+        "abuse_type",
+        "abuse_category",
+        "cpp_31march_count",
+        "cpp_started_count"
+      ],
+      "time_periods": ["2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
+      "geographic_levels": {
+        "National": 1837,
+        "Regional": 1694,
+        "Local authority": 23419
+      },
+      "distinct_geographies": {
+        "countries": 1,
+        "regions": 11,
+        "old_local_authorities": 158,
+        "new_local_authorities": 163
+      },
+      "local_authorities_by_period": {
+        "2013": 152,
+        "2014": 152,
+        "2015": 152,
+        "2016": 152,
+        "2017": 152,
+        "2018": 152,
+        "2019": 152,
+        "2020": 151,
+        "2021": 151,
+        "2022": 152,
+        "2023": 152,
+        "2024": 153,
+        "2025": 153,
+        "2026": 153
+      },
+      "breakdown_topics": {
+        "Total": 25267,
+        "Age": 693,
+        "Sex": 396,
+        "Ethnicity": 594
+      },
+      "breakdowns": [
+        "1 to 4 years",
+        "10 to 15 years",
+        "16 years and over",
+        "5 to 9 years",
+        "Asian / Asian British",
+        "Black / African / Caribbean / Black British",
+        "Female",
+        "Male",
+        "Mixed / Multiple ethnic groups",
+        "Other ethnic group",
+        "Total",
+        "Unborn",
+        "Under 1 year",
+        "Unknown",
+        "Unknown or indeterminate sex",
+        "White"
+      ],
+      "abuse_types": ["Total", "Initial", "Latest"],
+      "abuse_categories": ["Total", "Neglect", "Physical abuse", "Sexual abuse", "Emotional abuse", "Multiple / not recommended"],
+      "candidate_key": [
+        "time_period",
+        "time_identifier",
+        "geographic_level",
+        "country_code",
+        "region_code",
+        "old_la_code",
+        "new_la_code",
+        "la_name",
+        "breakdown_topic",
+        "breakdown",
+        "abuse_type",
+        "abuse_category"
+      ],
+      "candidate_key_distinct": 26950,
+      "candidate_key_duplicate_rows": 0,
+      "blank_counts": {
+        "time_period": 0,
+        "time_identifier": 0,
+        "geographic_level": 0,
+        "country_code": 0,
+        "country_name": 0,
+        "region_code": 1837,
+        "region_name": 1837,
+        "old_la_code": 3531,
+        "new_la_code": 3531,
+        "la_name": 3531,
+        "breakdown_topic": 0,
+        "breakdown": 0,
+        "abuse_type": 0,
+        "abuse_category": 0,
+        "cpp_31march_count": 0,
+        "cpp_started_count": 0
+      },
+      "special_values": {
+        "cpp_31march_count": {"c": 3664, "x": 712, "u": 16},
+        "cpp_started_count": {"c": 2963, "x": 1342, "u": 16}
+      },
+      "numeric_ranges": {
+        "cpp_31march_count": {"numeric_count": 22558, "min": 0, "max": 53790},
+        "cpp_started_count": {"numeric_count": 22629, "min": 0, "max": 68770}
+      },
+      "2026_national_category_check": {
+        "cpp_31march_count": {"grand_total": 50710, "initial_category_sum": 50710, "latest_category_sum": 50720},
+        "cpp_started_count": {"grand_total": 63760, "initial_category_sum": 63770, "latest_category_sum": 63770}
+      }
+    }
+  ],
+  "limitations": [
+    "Blank geography columns are structurally expected for national and regional/local rows respectively.",
+    "c, x and u require interpretation and are not numeric measures.",
+    "The candidate key establishes distinctness only in this file; it does not establish stable business identity.",
+    "National and regional values are rounded and category sums may differ from grand totals.",
+    "The requirements directory contains no requirements.",
+    "No OSSIE schema validation or model generation was performed."
+  ]
+}

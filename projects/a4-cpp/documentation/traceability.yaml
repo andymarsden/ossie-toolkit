@@ -1,0 +1,37 @@
+# Toolkit-owned evidence index, not OSSIE.
+links:
+  - source: projects/a4-cpp/inputs/datasets/a4_cpp.csv
+    artifact: models/semantic-model.yaml
+    elements:
+      - A4_CPP_OBSERVATION
+      - cpp_31march_count_numeric
+      - cpp_started_count_numeric
+    status: confirmed
+  - source: projects/a4-cpp/inputs/reference/data-guidance.txt
+    artifact: models/ontology.yaml
+    elements:
+      - ReportingYear
+      - ReportingGeography
+      - A4CppAt31MarchCount
+      - A4CppStartedCount
+    status: confirmed
+  - source: projects/a4-cpp/analysis/modelling-plan.md
+    artifact: models/mapping.yaml
+    elements:
+      - concept_mappings
+    status: approved
+  - source: projects/a4-cpp/analysis/data-profile.json
+    artifact: models/semantic-model.yaml
+    elements:
+      - primary_key
+      - unique_keys
+      - count status fields
+      - metric exclusions
+    status: inferred
+  - source: projects/a4-cpp/analysis/data-gaps.md
+    artifact: models/ontology.yaml
+    elements:
+      - Region
+      - LocalAuthority
+      - region-to-local-authority hierarchy
+    status: unresolved

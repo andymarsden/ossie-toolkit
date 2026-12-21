@@ -1,0 +1,30 @@
+# Toolkit supplemental metadata, not OSSIE. Reference supported semantic expressions.
+metrics:
+  - name: cpp_31march_count_numeric
+    classification: confirmed
+    business_definition: Number of children on child protection plans at 31 March.
+    expression_reference: models/semantic-model.yaml::A4_CPP_OBSERVATION.metrics.cpp_31march_count_numeric
+    expression:
+      sql: SUM(CASE WHEN cpp_31march_count NOT IN ('c','x','u') THEN CAST(cpp_31march_count AS INTEGER) ELSE NULL END)
+    grain: Reporting year, reporting geography, breakdown category, abuse type and abuse category.
+    population: Published aggregate A4 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c, x and u are excluded from numeric sums; cpp_31march_status distinguishes the publication state.
+    limitations:
+      - National and regional rounding may prevent exact reconciliation.
+      - Total rows must not be summed with category rows.
+      - Low-reliability u values are excluded rather than estimated.
+  - name: cpp_started_count_numeric
+    classification: confirmed
+    business_definition: Number of child protection plans starting in the reporting year.
+    expression_reference: models/semantic-model.yaml::A4_CPP_OBSERVATION.metrics.cpp_started_count_numeric
+    expression:
+      sql: SUM(CASE WHEN cpp_started_count NOT IN ('c','x','u') THEN CAST(cpp_started_count AS INTEGER) ELSE NULL END)
+    grain: Reporting year, reporting geography, breakdown category, abuse type and abuse category.
+    population: Published aggregate A4 observations.
+    aggregation: Sum numeric source values only.
+    null_and_suppression: c, x and u are excluded from numeric sums; cpp_started_status distinguishes the publication state.
+    limitations:
+      - National and regional rounding may prevent exact reconciliation.
+      - Total rows must not be summed with category rows.
+      - Low-reliability u values are excluded rather than estimated.

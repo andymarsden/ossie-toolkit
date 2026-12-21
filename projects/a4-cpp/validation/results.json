@@ -1,0 +1,20 @@
+{
+  "status": "pass_with_blocked_physical_validation",
+  "checks": [
+    {"id": "VAL-001", "scope": "reference-lock", "method": "lock-file inspection", "status": "pass", "severity": "critical"},
+    {"id": "VAL-002", "scope": "ontology-schema", "method": "official OSSIE ontology validator", "status": "pass", "severity": "critical"},
+    {"id": "VAL-003", "scope": "ontology-constraints", "method": "official validator warning", "status": "pass_with_warning", "severity": "major"},
+    {"id": "VAL-004", "scope": "semantic-schema", "method": "official OSSIE core validator", "status": "pass", "severity": "critical"},
+    {"id": "VAL-005", "scope": "semantic-sql", "method": "sqlglot-backed official validator", "status": "pass", "severity": "major"},
+    {"id": "VAL-006", "scope": "mapping-schema-references", "method": "official OSSIE mapping validator", "status": "pass", "severity": "critical"},
+    {"id": "VAL-007", "scope": "candidate-key", "method": "Python csv.DictReader", "status": "pass", "evidence": "26950 distinct, 0 duplicates", "severity": "major"},
+    {"id": "VAL-008", "scope": "suppression-profile", "method": "Python csv.DictReader", "status": "pass", "evidence": "31march c=3664,x=712,u=16; started c=2963,x=1342,u=16", "severity": "major"},
+    {"id": "VAL-009", "scope": "official-national-totals", "method": "Python csv.DictReader", "status": "pass", "evidence": "Initial/Latest category sums and grand totals recorded; rounded differences observed", "severity": "major"},
+    {"id": "VAL-010", "scope": "proposed-sql-syntax", "method": "SQLGlot PostgreSQL parser", "status": "pass", "severity": "major"},
+    {"id": "VAL-011", "scope": "a4-physical-schema-evidence", "method": "local file inspection", "status": "blocked", "severity": "critical", "evidence": "source-schema.csv describes ehe_* tables, not public.open_data_a4_cpp"},
+    {"id": "VAL-012", "scope": "live-supabase-execution", "method": "not connected", "status": "not_run", "severity": "critical"},
+    {"id": "VAL-013", "scope": "duplicate-fact-live-check", "method": "no execution evidence", "status": "not_run", "severity": "critical"},
+    {"id": "VAL-014", "scope": "orphan-key-live-check", "method": "no execution evidence", "status": "not_run", "severity": "critical"},
+    {"id": "VAL-015", "scope": "geography-crosswalk", "method": "evidence review", "status": "blocked", "severity": "critical"}
+  ]
+}
