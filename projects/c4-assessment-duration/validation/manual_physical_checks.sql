@@ -143,3 +143,17 @@ FROM public.open_data_c4_assessment_duration
 WHERE time_period = 2026
   AND geographic_level = 'National'
 ORDER BY breakdown_topic, breakdown;
+
+-- 10. Official Total spot reconciliation for a repeatable 2026 national result.
+-- Import the result and compare only with the locally evidenced values:
+-- count=653580, rate=546.6, percentage=100, days_count=z.
+SELECT
+    assessments_completed_count,
+    assessments_completed_rate,
+    assessments_completed_pct,
+    days_count
+FROM public.open_data_c4_assessment_duration
+WHERE time_period = 2026
+  AND geographic_level = 'National'
+  AND breakdown_topic = 'Total'
+  AND breakdown = 'Total';

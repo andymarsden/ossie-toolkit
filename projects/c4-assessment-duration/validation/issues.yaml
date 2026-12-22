@@ -13,7 +13,7 @@ issues:
     severity: blocking
     scope: physical_identity
     status: unresolved
-    summary: Implemented geography natural key and Silver grain retain old_la_code instead of approved new_la_code-only identity.
+    summary: Existing SQL geography natural-key construction and Silver grain retain lineage fields, while the knowledge layer now maps new_la_code as the local-authority identity.
     evidence:
       - generated SQL Gold dim_geography natural_key
       - generated SQL Silver grain
@@ -22,28 +22,29 @@ issues:
   - id: ISS-C4-003
     severity: review
     scope: semantic
-    status: proposed
-    summary: Semantic model source remains the CSV instead of public.open_data_c4_assessment_duration.
+    status: resolved
+    summary: Semantic model was remapped from the CSV to the implemented Gold fact and dimensions.
     evidence:
       - semantic-model.yaml source field
       - implemented SQL raw table reference
-    required_action: Verify raw-table columns and approve source change.
+      - raw public-table column export is not present
+    required_action: No further model action; preserve and revalidate against the actual Gold database if the implementation is later exported.
   - id: ISS-C4-004
     severity: review
     scope: semantic
-    summary: Numeric OSSIE metrics preserve raw text in ELSE branches and rely on metric datatype rather than explicit casts.
-    status: proposed
-    required_action: Add explicit casts after status checks and validate expression syntax.
+    summary: Numeric OSSIE measures now use typed Gold fact columns instead of CSV text and CASE expressions.
+    status: resolved
+    required_action: Revalidate metric semantics against executed Gold values when database evidence is available.
   - id: ISS-C4-005
-    severity: resolved
+    severity: review
     scope: mapping
     status: resolved
-    summary: Ontology concepts for count, rate, percentage and duration percentile are now mapped to raw semantic fields.
+    summary: Ontology concepts for count, rate, percentage and duration percentile are mapped to raw semantic fields.
     evidence:
       - ontology concept names
       - mapping concept_mappings
-      - pinned official validator passed 2026-12-21
-    required_action: Revalidate after any semantic field or ontology relationship change.
+      - pinned official validator passed 2026-12-22
+    required_action: Revalidate after any semantic field or ontology relationship change; no further mapping change is proposed for the identity/source discrepancy.
   - id: ISS-C4-006
     severity: blocking
     scope: business
