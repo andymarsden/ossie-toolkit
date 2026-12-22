@@ -84,34 +84,19 @@ material business logic; it is a physical-type consistency correction.
 
 ## Mapping changes
 
-Approved by the project owner on 2026-12-21:
+Current status:
 
-- Add relationships from `AssessmentDurationObservation` to the four measure
-  value concepts.
-- Add direct semantic-metric mappings for count, rate, percentage and percentile
-  values.
+- The mapping defines direct relationships from `AssessmentDurationObservation`
+  to count, rate, percentage and duration-day value concepts.
+- All mapped expressions resolve to declared fields in the semantic model.
+- The pinned mapping validator passed on 2026-12-22.
+- No unmapped measure concept or additional mapping change is identified.
 
 No ontology meaning change is proposed.
 
-The mapping is structurally valid and all direct mappings are consistent with
-source field names. No additional mapping change is required if the semantic
-dataset source is changed and its dataset name/field names remain stable.
-
-Unmapped ontology concepts:
-
-- `CompletedAssessmentCount`
-- `CompletedAssessmentRate`
-- `CompletedAssessmentPercentage`
-- `AssessmentDurationDays`
-
-Reason:
-
-- The ontology defines these value concepts, but the mapping contains no
-  relationship under `AssessmentDurationObservation` to map them.
-- The mapping could add relationships, but that requires an ontology change
-  or a separate ontology relationship decision.
-- Preserve the ontology until business meaning and relationship semantics are
-  approved.
+The mapping should remain unchanged while the semantic source and local-authority
+identity proposals await approval. Revalidate the mapping after any semantic
+field or ontology relationship change.
 
 ## Physical discrepancy
 
