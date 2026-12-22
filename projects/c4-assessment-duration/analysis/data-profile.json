@@ -1,0 +1,100 @@
+{
+  "status": "profiled",
+  "profile_date": "2026-12-21",
+  "method": "Python csv.DictReader; complete file parse; no third-party parsing library",
+  "datasets": [
+    {
+      "path": "projects/c4-assessment-duration/inputs/datasets/c4_assessments_duration_2014_to_2026.csv",
+      "row_count": 31995,
+      "column_count": 16,
+      "time_period_range": [2014, 2026],
+      "time_period_count": 13,
+      "time_identifier_values": ["Reporting year"],
+      "geographic_levels": {
+        "National": 195,
+        "Regional": 2145,
+        "Local authority": 29655
+      },
+      "columns": [
+        {"name": "time_period", "type": "integer", "blank_count": 0, "distinct_count": 13},
+        {"name": "time_identifier", "type": "string", "blank_count": 0, "distinct_count": 1},
+        {"name": "geographic_level", "type": "string", "blank_count": 0, "distinct_count": 3},
+        {"name": "country_code", "type": "string", "blank_count": 0, "distinct_count": 1},
+        {"name": "country_name", "type": "string", "blank_count": 0, "distinct_count": 1},
+        {"name": "region_code", "type": "string", "blank_count": 195, "distinct_count": 11},
+        {"name": "region_name", "type": "string", "blank_count": 195, "distinct_count": 11},
+        {"name": "old_la_code", "type": "string", "blank_count": 2340, "distinct_count": 158},
+        {"name": "new_la_code", "type": "string", "blank_count": 2340, "distinct_count": 163},
+        {"name": "la_name", "type": "string", "blank_count": 2340, "distinct_count": 157},
+        {"name": "breakdown_topic", "type": "string", "blank_count": 0, "distinct_count": 3},
+        {"name": "breakdown", "type": "string", "blank_count": 0, "distinct_count": 15},
+        {"name": "assessments_completed_count", "type": "integer or suppression code", "blank_count": 0, "distinct_count": 4561},
+        {"name": "assessments_completed_rate", "type": "decimal or suppression code", "blank_count": 0, "distinct_count": 639},
+        {"name": "assessments_completed_pct", "type": "decimal or suppression code", "blank_count": 0, "distinct_count": 810},
+        {"name": "days_count", "type": "integer or suppression code", "blank_count": 0, "distinct_count": 82}
+      ],
+      "candidate_key": ["time_period", "geographic_level", "country_code", "region_code", "old_la_code", "new_la_code", "breakdown_topic", "breakdown"],
+      "duplicate_key_rows_in_excess": 0,
+      "duplicate_key_groups": 0,
+      "suppression_codes": {
+        "assessments_completed_count": {"c": 759, "u": 24, "x": 2948, "z": 6419},
+        "assessments_completed_rate": {"c": 1, "u": 2, "x": 1465, "z": 29862},
+        "assessments_completed_pct": {"c": 765, "k": 5, "u": 24, "x": 2948, "z": 6883},
+        "days_count": {"u": 6, "z": 25737}
+      },
+      "breakdown_topics": {
+        "Total": 2133,
+        "Assessment duration": 23463,
+        "Assessment duration: summary statistic": 6399
+      },
+      "breakdowns": [
+        "Total",
+        "Same day",
+        "1-10 days",
+        "11-20 days",
+        "21-30 days",
+        "31-40 days",
+        "41-45 days",
+        "46-50 days",
+        "51-60 days",
+        "61+ days",
+        "Unknown",
+        "Completed within 45 days",
+        "25th percentile",
+        "Median",
+        "75th percentile"
+      ],
+      "geographic_hierarchy_blank_counts": {
+        "country_code": 0,
+        "country_name": 0,
+        "region_code": 195,
+        "region_name": 195,
+        "old_la_code": 2340,
+        "new_la_code": 2340,
+        "la_name": 2340
+      },
+      "geography_entities": {
+        "country": 1,
+        "regions": 11,
+        "old_la_codes": 158,
+        "new_la_codes": 163,
+        "la_names": 157
+      },
+      "reconciliation": {
+        "year_geography_groups": 2133,
+        "groups_with_one_total_row": 2133,
+        "count_band_sum_mismatches": 108,
+        "percentage_sum_mismatches": 33,
+        "completed_within_45_sum_mismatches": 23,
+        "interpretation": "Differences occur with national, regional and local-authority counts and are consistent with rounding/suppression caveats, but the exact set is not fully attributable without provenance or a lower-level aggregate."
+      }
+    }
+  ],
+  "limitations": [
+    "CSV fields contain published aggregate symbols rather than true empty values.",
+    "Schema-only or source-level uniqueness was not checked beyond the complete CSV candidate-key check.",
+    "No approved requirements or separate schema extract was supplied.",
+    "No live database, Power BI or external execution was used.",
+    "The official methodology was reviewed via live web fetch; no separate local methodology copy was present."
+  ]
+}

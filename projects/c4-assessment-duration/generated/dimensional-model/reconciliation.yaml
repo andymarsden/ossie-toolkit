@@ -1,0 +1,97 @@
+status: proposed
+checks:
+  - id: DWH-REC-001
+    name: source_row_count
+    severity: blocking
+    method: Count source and target proposed fact rows.
+    expected: 31,995 source rows and 31,995 proposed fact rows.
+    status: proposed_not_executed
+  - id: DWH-REC-002
+    name: source_natural_key_uniqueness
+    severity: blocking
+    method: Group by all proposed natural-key fields and count duplicates.
+    expected: 0 duplicate groups and 0 duplicate rows in excess.
+    evidence: Complete local CSV check already found 0.
+    status: pass_from_source_profile
+  - id: DWH-REC-003
+    name: geographic_row_counts
+    severity: blocking
+    method: Count proposed fact rows by geographic_level.
+    expected:
+      National: 195
+      Regional: 2145
+      Local authority: 29655
+    status: proposed_not_executed
+  - id: DWH-REC-004
+    name: reporting_year_counts
+    severity: blocking
+    method: Count source and proposed fact rows by time_period.
+    expected: 13 reporting years from 2014-2026.
+    status: proposed_not_executed
+  - id: DWH-REC-005
+    name: breakdown_topic_counts
+    severity: blocking
+    method: Count proposed fact rows by breakdown_topic.
+    expected:
+      Total: 2133
+      Assessment duration: 23463
+      Assessment duration summary statistic: 6399
+    status: proposed_not_executed
+  - id: DWH-REC-006
+    name: suppression_code_counts
+    severity: blocking
+    method: Count raw status values before numeric conversion.
+    expected:
+      count:
+        c: 759
+        u: 24
+        x: 2948
+        z: 6419
+      rate:
+        c: 1
+        u: 2
+        x: 1465
+        z: 29862
+      percentage:
+        c: 765
+        k: 5
+        u: 24
+        x: 2948
+        z: 6883
+      percentile:
+        u: 6
+        z: 25737
+    status: proposed_not_executed
+  - id: DWH-REC-007
+    name: count_band_reconciliation
+    severity: informational
+    method: Sum the nine source duration-band count values and compare with Total and source rounding context.
+    observed: 108 year/geography groups differ.
+    rule: No fixed tolerance or failure threshold approved.
+    status: source_profile_pass_with_caveat
+  - id: DWH-REC-008
+    name: percentage_reconciliation
+    severity: informational
+    method: Sum source percentage bands and compare to 100 subject to rounding.
+    observed: 33 year/geography groups differ.
+    rule: Published one-decimal rounding may explain differences.
+    status: source_profile_pass_with_caveat
+  - id: DWH-REC-009
+    name: within_45_reconciliation
+    severity: informational
+    method: Compare Completed within 45 days with Same day through 41-45-day bands.
+    observed: 23 year/geography groups differ.
+    rule: No fixed tolerance; source and status provenance may affect the result.
+    status: source_profile_pass_with_caveat
+  - id: DWH-REC-010
+    name: national_regional_local_authority_no_double_count
+    severity: blocking
+    method: Verify aggregation queries filter a single geographic_level or apply an approved geographic rollup.
+    expected: National, regional and local-authority rows are never implicitly summed together.
+    status: proposed_not_executed
+  - id: DWH-REC-011
+    name: caveat_records
+    severity: informational
+    method: Preserve or flag Hackney 2021/2022, Hampshire 2024 and Herefordshire 2024 records.
+    expected: No caveat is silently removed or relabeled.
+    status: proposed_not_executed

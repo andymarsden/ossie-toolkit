@@ -1,0 +1,150 @@
+version: "0.3.0.dev0"
+name: C4 Assessment Duration semantic model
+description: >
+  Published C4 assessment-duration observations for reporting years 2014-2026
+  at national, regional and local-authority geographic levels.
+datasets:
+- name: C4_ASSESSMENT_DURATION
+  source: projects/c4-assessment-duration/inputs/datasets/c4_assessments_duration_2014_to_2026.csv
+  description: >
+    One published aggregate row per reporting year, geographic area and
+    breakdown topic/category.
+  primary_key:
+  - time_period
+  - geographic_level
+  - country_code
+  - region_code
+  - old_la_code
+  - new_la_code
+  - breakdown_topic
+  - breakdown
+  fields:
+  - name: time_period
+    description: Reporting year; data covers years ending 31 March.
+    expression:
+      sql: time_period
+    datatype: Integer
+    dimension:
+      is_time: true
+  - name: time_identifier
+    description: Time-period label. The source currently uses Reporting year.
+    expression:
+      sql: time_identifier
+    datatype: String
+  - name: geographic_level
+    description: National, Regional or Local authority.
+    expression:
+      sql: geographic_level
+    datatype: String
+  - name: country_code
+    description: England country code.
+    expression:
+      sql: country_code
+    datatype: String
+  - name: country_name
+    description: England country name.
+    expression:
+      sql: country_name
+    datatype: String
+  - name: region_code
+    description: Region code; empty for national rows.
+    expression:
+      sql: region_code
+    datatype: String
+  - name: region_name
+    description: Region name; empty for national rows.
+    expression:
+      sql: region_name
+    datatype: String
+  - name: old_la_code
+    description: >
+      Historical local-authority code retained for source traceability.
+      Not the selected identity for this model.
+    expression:
+      sql: old_la_code
+    datatype: String
+  - name: new_la_code
+    description: >
+      Current local-authority code selected as the local-authority identity.
+      Empty for national and regional rows.
+    expression:
+      sql: new_la_code
+    datatype: String
+  - name: la_name
+    description: Local-authority name; empty for national and regional rows.
+    expression:
+      sql: la_name
+    datatype: String
+  - name: breakdown_topic
+    description: >
+      Source breakdown topic: Total, Assessment duration or
+      Assessment duration: summary statistic.
+    expression:
+      sql: breakdown_topic
+    datatype: String
+  - name: breakdown
+    description: >
+      Source breakdown category, including duration bands, Total, Unknown,
+      Completed within 45 days and duration summary percentiles.
+    expression:
+      sql: breakdown
+    datatype: String
+  - name: assessments_completed_count
+    description: >
+      Raw published count. Values c, u, x and z are source status codes;
+      preserve the raw field and exclude those codes from numeric use.
+    expression:
+      sql: assessments_completed_count
+    datatype: String
+  - name: assessments_completed_rate
+    description: >
+      Raw published rate per 10,000 children aged 0-17. Values c, u, x and z
+      are source status codes and must be excluded from numeric use.
+    expression:
+      sql: assessments_completed_rate
+    datatype: String
+  - name: assessments_completed_pct
+    description: >
+      Raw published percentage. Values c, u, x, z and k are source status
+      codes or rounded-to-zero markers and must be excluded from numeric use.
+    expression:
+      sql: assessments_completed_pct
+    datatype: String
+  - name: days_count
+    description: >
+      Raw published duration percentile value. z is not applicable and u is
+      low reliability; preserve the raw field and exclude status codes.
+    expression:
+      sql: days_count
+    datatype: String
+  metrics:
+  - name: assessments_completed_count_numeric
+    description: >
+      Numeric count measure. Source status codes c, u, x and z evaluate to
+      NULL and are not aggregated. No aggregation across geography levels or
+      across breakdown categories is implied.
+    expression:
+      sql: "CASE WHEN assessments_completed_count IN ('c','u','x','z') THEN NULL ELSE assessments_completed_count END"
+    datatype: Integer
+  - name: assessments_completed_rate_numeric
+    description: >
+      Numeric rate per 10,000 children. Source status codes c, u, x and z
+      evaluate to NULL.
+    expression:
+      sql: "CASE WHEN assessments_completed_rate IN ('c','u','x','z') THEN NULL ELSE assessments_completed_rate END"
+    datatype: Decimal
+  - name: assessments_completed_percentage_numeric
+    description: >
+      Numeric percentage measure. Source status codes c, u, x, z and k
+      evaluate to NULL. k represents a percentage rounded to zero.
+    expression:
+      sql: "CASE WHEN assessments_completed_pct IN ('c','u','x','z','k') THEN NULL ELSE assessments_completed_pct END"
+    datatype: Decimal
+  - name: assessment_duration_days_numeric
+    description: >
+      Numeric duration percentile measure for project use in calendar days.
+      z and u evaluate to NULL. This does not invent an elapsed-day
+      calculation; it exposes the published source value.
+    expression:
+      sql: "CASE WHEN days_count IN ('z','u') THEN NULL ELSE days_count END"
+    datatype: Integer

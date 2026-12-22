@@ -1,0 +1,181 @@
+status: proposed
+evidence:
+  - SRC-001
+  - SRC-002
+dimensions:
+  - name: dim_reporting_year
+    description: Reporting-year period dimension for C4 observations.
+    grain: One row per reporting year.
+    surrogate_key: reporting_year_key
+    natural_key: reporting_year
+    columns:
+      - name: reporting_year_key
+        datatype: integer
+        role: surrogate key
+      - name: reporting_year
+        source: time_period
+        datatype: integer
+        role: natural key
+      - name: time_identifier
+        source: time_identifier
+        datatype: varchar
+        role: descriptive label
+      - name: period_start_date
+        datatype: date
+        transformation: Not available in the source; proposed only if a date target is approved.
+        role: proposed
+      - name: period_end_date
+        source: reporting guidance
+        datatype: date
+        transformation: Reporting year ending 31 March in year; example 2026-03-31.
+        role: proposed date label
+    scd: >
+      Type 1 attributes are appropriate for the reporting label. No SCD history
+      is evidenced for reporting years.
+    population: 2014-2026.
+    unknown_member:
+      key: 0
+      label: Not applicable / unknown
+      use: Not required unless a physical load has missing reporting years.
+
+  - name: dim_geography
+    description: >
+      Geography dimension for country, region and selected current
+      local-authority identities.
+    grain: >
+      One row per national context, region or current local authority.
+      Geographic-level values must remain explicit.
+    surrogate_key: geography_key
+    natural_key:
+      - geographic_level
+      - country_code
+      - region_code
+      - new_la_code
+    columns:
+      - name: geography_key
+        datatype: integer
+        role: surrogate key
+      - name: geographic_level
+        source: geographic_level
+        datatype: varchar
+        role: hierarchy level
+      - name: country_code
+        source: country_code
+        datatype: varchar
+      - name: country_name
+        source: country_name
+        datatype: varchar
+      - name: region_code
+        source: region_code
+        datatype: varchar
+      - name: region_name
+        source: region_name
+        datatype: varchar
+      - name: new_la_code
+        source: new_la_code
+        datatype: varchar
+        role: selected local-authority identity
+      - name: la_name
+        source: la_name
+        datatype: varchar
+      - name: old_la_code
+        source: old_la_code
+        datatype: varchar
+        role: lineage only
+    scd: >
+      Boundary and renaming behavior is not evidenced. Use Type 1 only until
+      an authoritative crosswalk/SCD policy is approved. Do not silently merge
+      or remap new_la_code values.
+    population:
+      - One England/national row.
+      - Eleven source region values.
+      - Current source local-authority values derived from new_la_code.
+      - Unknown/not-applicable member for national/region roles.
+    relationship_status: >
+      Country-to-region and region-to-local-authority hierarchy is inferable
+      from source fields but remains proposed until a crosswalk/boundary policy
+      is approved.
+
+  - name: dim_breakdown
+    description: >
+      Source breakdown topic/category dimension. It separates source totals,
+      duration bands, the within-45-days category and summary percentiles.
+    grain: One row per breakdown topic/category pair.
+    surrogate_key: breakdown_key
+    natural_key:
+      - breakdown_topic
+      - breakdown
+    columns:
+      - name: breakdown_key
+        datatype: integer
+        role: surrogate key
+      - name: breakdown_topic
+        source: breakdown_topic
+        datatype: varchar
+      - name: breakdown
+        source: breakdown
+        datatype: varchar
+      - name: breakdown_type
+        transformation: >
+          Derive Total, Duration band, Within-45 category or Summary statistic
+          from the two source values.
+        datatype: varchar
+        status: proposed derived classification
+      - name: band_start_days
+        transformation: Proposed only for bounded bands; not source calculations.
+        datatype: integer
+        status: proposed
+      - name: band_end_days
+        transformation: Proposed only for bounded bands; not source calculations.
+        datatype: integer
+        status: proposed
+      - name: band_order
+        transformation: Proposed display ordering for source bands.
+        datatype: integer
+        status: proposed
+    scd: Source categories are stable descriptive attributes; no change history is evidenced.
+    population:
+      - Total
+      - Same day
+      - 1-10 days
+      - 11-20 days
+      - 21-30 days
+      - 31-40 days
+      - 41-45 days
+      - 46-50 days
+      - 51-60 days
+      - 61+ days
+      - Unknown
+      - Completed within 45 days
+      - 25th percentile
+      - Median
+      - 75th percentile
+
+  - name: dim_publication_status
+    description: >
+      Publication status code for raw c/u/x/z/k values. It is role-played
+      separately for count, rate, percentage and percentile measures.
+    grain: One row per status code.
+    surrogate_key: publication_status_key
+    natural_key: status_code
+    columns:
+      - name: publication_status_key
+        datatype: integer
+        role: surrogate key
+      - name: status_code
+        datatype: varchar
+        role: c/u/x/z/k source code
+      - name: status_label
+        transformation: Map only from source guidance.
+        datatype: varchar
+      - name: numeric_handling
+        datatype: varchar
+        values: exclude_as_null
+    population:
+      - Not applicable
+      - c: confidential
+      - u: low reliability
+      - x: data unavailable
+      - z: data not applicable
+      - k: rounded to zero / less than threshold
+    scd: Type 1 reference data.

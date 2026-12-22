@@ -1,0 +1,44 @@
+# Toolkit-owned evidence index, not OSSIE.
+links:
+  - ontology: AssessmentDurationObservation
+    evidence: [SRC-001]
+  - ontology: ReportingYear
+    evidence: [SRC-001, SRC-002, SRC-005]
+  - ontology: Country
+    evidence: [SRC-001, SRC-002]
+  - ontology: Region
+    evidence: [SRC-001]
+  - ontology: LocalAuthority
+    evidence: [SRC-001, SRC-002]
+  - ontology: AssessmentDurationBand
+    evidence: [SRC-001, SRC-002, SRC-004]
+  - ontology: CompletedAssessmentCount
+    evidence: [SRC-001, SRC-002, SRC-004]
+  - ontology: CompletedAssessmentRate
+    evidence: [SRC-002, SRC-004]
+  - ontology: CompletedAssessmentPercentage
+    evidence: [SRC-002, SRC-004]
+  - ontology: AssessmentDurationDays
+    evidence: [SRC-001, SRC-004]
+  - semantic_dataset: C4_ASSESSMENT_DURATION
+    evidence: [SRC-001, SRC-002]
+  - mapping: AssessmentDurationObservation
+    evidence: [SRC-001]
+  - semantic_field: C4_ASSESSMENT_DURATION.time_period
+    evidence: [SRC-001, SRC-002]
+  - semantic_field: C4_ASSESSMENT_DURATION.geographic_level
+    evidence: [SRC-001, SRC-002]
+  - semantic_field: C4_ASSESSMENT_DURATION.new_la_code
+    evidence: [SRC-001]
+  - semantic_field: C4_ASSESSMENT_DURATION.breakdown_topic
+    evidence: [SRC-001, SRC-002]
+  - semantic_field: C4_ASSESSMENT_DURATION.breakdown
+    evidence: [SRC-001, SRC-002]
+  - semantic_metric: C4_ASSESSMENT_DURATION.assessments_completed_count_numeric
+    evidence: [SRC-001, SRC-002]
+  - semantic_metric: C4_ASSESSMENT_DURATION.assessments_completed_rate_numeric
+    evidence: [SRC-002, SRC-004]
+  - semantic_metric: C4_ASSESSMENT_DURATION.assessments_completed_percentage_numeric
+    evidence: [SRC-002, SRC-004]
+  - semantic_metric: C4_ASSESSMENT_DURATION.assessment_duration_days_numeric
+    evidence: [SRC-001, SRC-004, SRC-005]
