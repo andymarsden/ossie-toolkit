@@ -1,0 +1,18 @@
+# Assumptions
+
+| ID | Assumption | Rationale | Impact | Status |
+| --- | --- | --- | --- | --- |
+| ASM-001 | The C4 assessment-duration dataset is the authoritative model source for the requested analysis | It is the only populated dataset and has explicit schema and guidance | Data interpretation may proceed; requirements remain unapproved | Proposed |
+| ASM-002 | `time_period` is a reporting-year label ending 31 March | Guidance states each reporting year covers the year ending 31 March | Date modelling should represent reporting year, not calendar year | Proposed |
+| ASM-003 | `Total` rows are aggregate rows, not a duration-band fact | Dataset uses a separate `breakdown_topic=Total` | Exclude Total rows from duration-band summation | Confirmed in structure; reconciliation unresolved |
+| ASM-004 | Blank geography hierarchy fields are structural, not unknown geography values | Supplied schema marks them nullable and national/regional levels omit lower geographies | Level-aware geography grain is required | Proposed |
+| ASM-005 | External official methodology applies to the 2026 release and underlying Children in need census | Live official page was canonical and relevant; guidance explicitly directs reviewers to it | Supports historical context and data collection rules | Confirmed source; C4-year-specific changes remain unresolved |
+| ASM-006 | `breakdown_topic` and `breakdown` together distinguish duration bands, percentile summaries and Total rows | These fields are populated consistently in the profiled CSV | Separate measure types in future semantic design | Minor, reversible; proposed |
+| ASM-007 | Suppression codes should not be converted to numeric zero | Guidance defines `c`, `z`, `x`, `u` and `k` as confidentiality, non-applicable, unavailable, low-reliability and rounding cases | Numeric calculations must not include suppression codes | Minor, reversible; proposed |
+| ASM-008 | Percentages are rounded to one decimal place and should not be summed beyond the guidance tolerance | Guidance states rounding means duration bands may not sum to 100 | Reconciliation should allow rounding tolerance | Minor, reversible; proposed |
+| ASM-009 | National, regional and local-authority observations share a table grain but not the same geography-depth key | Blank lower geography fields are structural at aggregate levels | Physical/semantic joins should be geography-level-aware | Minor, reversible; proposed |
+| ASM-010 | The 10 candidate key fields contain no observed duplicate combination | A header-aware parse found no duplicate exact rows or candidate-key combinations | Useful for source profiling only, not confirmed business identity | Minor, reversible; inferred |
+| ASM-011 | Completion within 45 days may be exposed as count, percentage and rate measures | Project owner selected all three 45-day measure forms | Distinct metric definitions and expressions require separate confirmation | Minor, reversible; human-directed |
+| ASM-012 | Suppression codes are excluded from numeric calculations | Project owner selected exclusion for numeric calculations | Source codes remain available for audit and separate handling | Minor, reversible; human-directed |
+| ASM-013 | Historical local-authority identities should remain separate across boundary/code changes | Project owner selected separate historical identities | Cross-year stable mappings are not inferred | Minor, reversible; human-directed |
+| ASM-014 | Explicit Total rows are authoritative pending validation reconciliation | Project owner selected explicit Total authority | Reconciliation remains required and could expose source defects | Minor, reversible; human-directed |

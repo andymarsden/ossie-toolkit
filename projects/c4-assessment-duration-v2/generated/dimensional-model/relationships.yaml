@@ -1,0 +1,65 @@
+# Proposed dimensional warehouse relationships - not existing physical joins
+status: proposed
+
+relationships:
+- name: fact_to_reporting_year
+  from: fact_assessment_duration_observation
+  to: dim_reporting_year
+  from_columns: [dim_reporting_year_key]
+  to_columns: [dim_reporting_year_key]
+  cardinality: ManyToOne
+  status: proposed
+
+- name: fact_to_geography_level
+  from: fact_assessment_duration_observation
+  to: dim_geography_level
+  from_columns: [dim_geography_level_key]
+  to_columns: [dim_geography_level_key]
+  cardinality: ManyToOne
+  status: proposed
+
+- name: fact_to_country
+  from: fact_assessment_duration_observation
+  to: dim_country
+  from_columns: [dim_country_key]
+  to_columns: [dim_country_key]
+  cardinality: ManyToOne
+  status: proposed
+
+- name: fact_to_region
+  from: fact_assessment_duration_observation
+  to: dim_region
+  from_columns: [dim_region_key]
+  to_columns: [dim_region_key]
+  cardinality: ManyToOne
+  status: proposed; unknown member on national/local-authority rows as applicable
+
+- name: fact_to_historical_local_authority
+  from: fact_assessment_duration_observation
+  to: dim_historical_local_authority
+  from_columns: [dim_historical_local_authority_key]
+  to_columns: [dim_historical_local_authority_key]
+  cardinality: ManyToOne
+  status: proposed; unknown member outside local-authority rows
+
+- name: fact_to_breakdown
+  from: fact_assessment_duration_observation
+  to: dim_breakdown
+  from_columns: [dim_breakdown_key]
+  to_columns: [dim_breakdown_key]
+  cardinality: ManyToOne
+  status: proposed
+
+unsupported_or_deferred_relationships:
+- name: region_to_historical_local_authority
+  reason: Region-to-LA membership and boundary changes require a year-specific approved source or crosswalk.
+  status: unresolved
+- name: local_authority_to_omni_history
+  reason: Stable cross-period local-authority identity is explicitly not inferred under DEC-004.
+  status: unresolved
+- name: individual_assessment_to_fact
+  reason: The source contains aggregate published observations, not individual assessment rows or identifiers.
+  status: unmapped
+- name: country_to_region_to_la_full_hierarchy
+  reason: Geography fields are level-dependent; a full hierarchy would invent membership on national or regional rows.
+  status: deferred until approved geography data exists

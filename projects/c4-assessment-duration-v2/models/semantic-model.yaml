@@ -1,0 +1,140 @@
+version: 0.3.0.dev0
+name: C4 Assessment Duration Semantic Model
+description: Semantic model for published Children in Need assessment-duration observations in England, 2014-2026.
+datasets:
+- name: C4_ASSESSMENT_DURATION_OBSERVATIONS
+  source: inputs/datasets/c4_assessments_duration_2014_to_2026.csv
+  description: One published aggregate row per reporting year, geography level and breakdown value.
+  unique_keys:
+  - [reporting_year, reporting_period_identifier, geographic_level, country_code, region_code, old_local_authority_code, new_local_authority_code, local_authority_name, breakdown_topic, breakdown_value]
+  fields:
+  - name: reporting_year
+    expression:
+      sql: TRY_CAST(time_period AS INTEGER)
+    datatype: Integer
+    dimension:
+      is_time: true
+    description: Reporting year label, covering the year ending 31 March.
+  - name: reporting_period_identifier
+    expression:
+      sql: time_identifier
+    datatype: String
+    description: Source reporting-period identifier; profiled as Reporting year only.
+  - name: geographic_level
+    expression:
+      sql: geographic_level
+    datatype: String
+    description: National, Regional or Local authority.
+  - name: country_code
+    expression:
+      sql: country_code
+    datatype: String
+    description: Country code; E92000001 for England.
+  - name: country_name
+    expression:
+      sql: country_name
+    datatype: String
+    description: Country name; England.
+  - name: region_code
+    expression:
+      sql: region_code
+    datatype: String
+    description: Region code; blank for national and local-authority rows where not applicable.
+  - name: region_name
+    expression:
+      sql: region_name
+    datatype: String
+    description: Region name; blank for national and local-authority rows where not applicable.
+  - name: old_local_authority_code
+    expression:
+      sql: old_la_code
+    datatype: String
+    description: Historical old local-authority code; blank outside local-authority rows.
+  - name: new_local_authority_code
+    expression:
+      sql: new_la_code
+    datatype: String
+    description: Historical new local-authority code; blank outside local-authority rows.
+  - name: local_authority_name
+    expression:
+      sql: la_name
+    datatype: String
+    description: Historical local-authority name; blank outside local-authority rows.
+  - name: breakdown_topic
+    expression:
+      sql: breakdown_topic
+    datatype: String
+    description: Total, Assessment duration or Assessment duration summary statistic.
+  - name: breakdown_value
+    expression:
+      sql: breakdown
+    datatype: String
+    description: Duration band, percentile, Completed within 45 days, Unknown or Total.
+  - name: assessments_completed_count_raw
+    expression:
+      sql: assessments_completed_count
+    datatype: String
+    description: Source count text, retained for suppression-code auditability.
+  - name: assessments_completed_count_numeric
+    expression:
+      sql: TRY_CAST(assessments_completed_count AS INTEGER)
+    datatype: Integer
+    description: Numeric count; source suppression codes and unusable text become NULL.
+  - name: assessments_completed_rate_raw
+    expression:
+      sql: assessments_completed_rate
+    datatype: String
+    description: Source rate text, retained for suppression-code auditability.
+  - name: assessments_completed_rate_numeric
+    expression:
+      sql: TRY_CAST(assessments_completed_rate AS DECIMAL)
+    datatype: Decimal
+    description: Published rate per 10,000 children; suppression codes become NULL.
+  - name: assessments_completed_percentage_raw
+    expression:
+      sql: assessments_completed_pct
+    datatype: String
+    description: Source percentage text, retained for suppression-code auditability.
+  - name: assessments_completed_percentage_numeric
+    expression:
+      sql: TRY_CAST(assessments_completed_pct AS DECIMAL)
+    datatype: Decimal
+    description: Published percentage rounded to one decimal place; suppression codes become NULL.
+  - name: duration_days_raw
+    expression:
+      sql: days_count
+    datatype: String
+    description: Source percentile-duration text, retained for suppression-code auditability.
+  - name: duration_days_numeric
+    expression:
+      sql: TRY_CAST(days_count AS INTEGER)
+    datatype: Integer
+    description: Numeric percentile duration in days; suppression and placeholder values become NULL.
+  - name: completed_within_45_days_count_value
+    expression:
+      sql: "CASE WHEN breakdown = 'Completed within 45 days' THEN TRY_CAST(assessments_completed_count AS INTEGER) END"
+    datatype: Integer
+    description: Published count on the source's Completed within 45 days row only.
+  - name: completed_within_45_days_percentage_value
+    expression:
+      sql: "CASE WHEN breakdown = 'Completed within 45 days' THEN TRY_CAST(assessments_completed_pct AS DECIMAL) END"
+    datatype: Decimal
+    description: Published percentage on the source's Completed within 45 days row only.
+  - name: completed_within_45_days_rate_value
+    expression:
+      sql: "CASE WHEN breakdown = 'Completed within 45 days' THEN TRY_CAST(assessments_completed_rate AS DECIMAL) END"
+    datatype: Decimal
+    description: Published rate on the source's Completed within 45 days row only.
+  metrics:
+  - name: assessments_completed_duration_band_count
+    expression:
+      sql: "SUM(CASE WHEN breakdown_topic = 'Assessment duration' THEN assessments_completed_count_numeric END)"
+    description: Sum of numeric counts in Assessment duration rows; suppression values normalize to NULL.
+    datatype: Integer
+  - name: assessments_completed_within_45_days_count
+    expression:
+      sql: "SUM(completed_within_45_days_count_value)"
+    description: Sum of the source's Completed within 45 days count values across the current result grain.
+    datatype: Integer
+relationships: []
+metrics: []

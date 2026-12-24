@@ -1,0 +1,133 @@
+version: 0.3.0.dev0
+name: C4 Assessment Duration Ontology
+description: Ontology for published Children in Need assessment-duration observations in England.
+concepts:
+- name: ReportingYearNumber
+  description: Integer year label for a reporting period ending 31 March.
+  type: ValueType
+  extends: [ Integer ]
+- name: CountryCode
+  description: Code identifying a country reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: CountryName
+  description: Name identifying a country reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: RegionCode
+  description: Code identifying a regional reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: RegionName
+  description: Name identifying a regional reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: LocalAuthorityOldCode
+  description: Historical old code for a local-authority reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: LocalAuthorityNewCode
+  description: Historical new code for a local-authority reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: LocalAuthorityName
+  description: Name of a local-authority reporting geography.
+  type: ValueType
+  extends: [ String ]
+- name: GeographicLevelName
+  description: "Geographic publishing level: National, Regional or Local authority."
+  type: ValueType
+  extends: [ String ]
+- name: BreakdownTopicName
+  description: "Type of published breakdown: Total, Assessment duration or Assessment duration summary statistic."
+  type: ValueType
+  extends: [ String ]
+- name: BreakdownValueName
+  description: Published breakdown value for duration bands, percentiles, 45-day completion or Total.
+  type: ValueType
+  extends: [ String ]
+- name: AssessmentCount
+  description: Number of assessments completed in the reporting year and geography.
+  type: ValueType
+  extends: [ Integer ]
+- name: AssessmentPercentage
+  description: Percentage of assessments represented by a published breakdown, rounded to one decimal place.
+  type: ValueType
+  extends: [ Decimal ]
+- name: AssessmentRate
+  description: Assessments completed per 10,000 children aged 0 to 17.
+  type: ValueType
+  extends: [ Decimal ]
+- name: DurationDays
+  description: Assessment duration or reported percentile duration in days.
+  type: ValueType
+  extends: [ Integer ]
+- name: SuppressionCode
+  description: Source code for confidentiality, not applicable, unavailable, low reliability or rounding-zero values.
+  type: ValueType
+  extends: [ String ]
+- name: ReportingYear
+  description: Reporting period covering the year ending 31 March.
+  type: EntityType
+  identify_by: [ number ]
+  relationships:
+  - name: number
+    roles:
+    - concept: ReportingYearNumber
+    verbalizes: [ '{ReportingYear} is identified by {ReportingYearNumber}' ]
+    multiplicity: OneToOne
+- name: England
+  description: Country reporting geography identified by E92000001.
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles:
+    - concept: CountryCode
+    verbalizes: [ '{England} is identified by {CountryCode}' ]
+    multiplicity: OneToOne
+  - name: name
+    roles:
+    - concept: CountryName
+    verbalizes: [ '{England} has {CountryName}' ]
+    multiplicity: ManyToOne
+- name: Region
+  description: Regional reporting geography in England. Boundary continuity across years is not established by this ontology.
+  type: EntityType
+  identify_by: [ code ]
+  relationships:
+  - name: code
+    roles:
+    - concept: RegionCode
+    verbalizes: [ '{Region} is identified by {RegionCode}' ]
+    multiplicity: OneToOne
+  - name: name
+    roles:
+    - concept: RegionName
+    verbalizes: [ '{Region} has {RegionName}' ]
+    multiplicity: ManyToOne
+- name: HistoricalLocalAuthority
+  description: Local-authority reporting geography scoped to the source reporting period. Cross-period stable identity is intentionally not asserted.
+  type: EntityType
+  identify_by: [ new_code, reporting_year ]
+  relationships:
+  - name: old_code
+    roles:
+    - concept: LocalAuthorityOldCode
+    verbalizes: [ '{HistoricalLocalAuthority} has old code {LocalAuthorityOldCode}' ]
+    multiplicity: ManyToOne
+  - name: new_code
+    roles:
+    - concept: LocalAuthorityNewCode
+    verbalizes: [ '{HistoricalLocalAuthority} is identified by {LocalAuthorityNewCode}' ]
+    multiplicity: ManyToOne
+  - name: name
+    roles:
+    - concept: LocalAuthorityName
+    verbalizes: [ '{HistoricalLocalAuthority} has {LocalAuthorityName}' ]
+    multiplicity: ManyToOne
+  - name: reporting_year
+    roles:
+    - concept: ReportingYear
+    verbalizes: [ '{HistoricalLocalAuthority} applies in {ReportingYear}' ]
+    multiplicity: ManyToOne

@@ -1,0 +1,57 @@
+{
+  "status": "profiled",
+  "method": "Local header-aware CSV parser plus supplied schema and text review",
+  "datasets": [
+    {
+      "path": "inputs/datasets/c4_assessments_duration_2014_to_2026.csv",
+      "rowCount": 31995,
+      "columnCount": 16,
+      "byteCount": 4730548,
+      "reportingYears": [2014, 2026],
+      "distinctReportingYears": 13,
+      "geographicLevels": ["National", "Regional", "Local authority"],
+      "grain": "One row per reporting year, reporting-period identifier, geographic unit and breakdown value",
+      "candidateKey": ["time_period", "time_identifier", "geographic_level", "country_code", "region_code", "old_la_code", "new_la_code", "la_name", "breakdown_topic", "breakdown"],
+      "duplicateExactRows": 0,
+      "duplicateCandidateKeyRows": 0,
+      "columns": {
+        "time_period": {"sourceType": "bigint", "observed": "13 integer year values", "nullCount": 0},
+        "time_identifier": {"sourceType": "text", "observed": "Reporting year only", "nullCount": 0},
+        "geographic_level": {"sourceType": "text", "observed": "National, Regional, Local authority", "nullCount": 0},
+        "country_code": {"sourceType": "text", "observed": "E92000001 only", "nullCount": 0},
+        "country_name": {"sourceType": "text", "observed": "England only", "nullCount": 0},
+        "region_code": {"sourceType": "text", "distinctCount": 11, "nullCount": 195},
+        "region_name": {"sourceType": "text", "distinctCount": 11, "nullCount": 195},
+        "old_la_code": {"sourceType": "text", "distinctCount": 158, "nullCount": 2340},
+        "new_la_code": {"sourceType": "text", "distinctCount": 163, "nullCount": 2340},
+        "la_name": {"sourceType": "text", "distinctCount": 157, "nullCount": 2340},
+        "breakdown_topic": {"sourceType": "text", "observed": ["Total", "Assessment duration", "Assessment duration: summary statistic"], "nullCount": 0},
+        "breakdown": {"sourceType": "text", "distinctCount": 15, "nullCount": 0},
+        "assessments_completed_count": {"sourceType": "text", "numericCount": 21845, "distinctCount": 4561, "nullCount": 0},
+        "assessments_completed_rate": {"sourceType": "text", "numericCount": 665, "distinctCount": 639, "nullCount": 0},
+        "assessments_completed_pct": {"sourceType": "text", "numericCount": 21370, "distinctCount": 810, "nullCount": 0},
+        "days_count": {"sourceType": "text", "numericCount": 6252, "distinctCount": 82, "nullCount": 0}
+      },
+      "suppressionCodes": {
+        "assessments_completed_count": {"c": 759, "u": 24, "x": 2948, "z": 6419},
+        "assessments_completed_rate": {"c": 1, "u": 2, "x": 1465, "z": 29862},
+        "assessments_completed_pct": {"c": 765, "k": 5, "u": 24, "x": 2948, "z": 6883},
+        "days_count": {"u": 6, "z": 25737}
+      },
+      "totalsAndSubtotals": {
+        "totalRows": 2133,
+        "breakdownTopic": "Total",
+        "breakdown": "Total"
+      },
+      "geographyRowCounts": {"National": 195, "Regional": 2145, "Local authority": 29655},
+      "breakdownTopicRowCounts": {"Assessment duration": 23463, "Assessment duration: summary statistic": 6399, "Total": 2133}
+    }
+  ],
+  "limitations": [
+    "The supplied requirements file contains no actual requirements.",
+    "Null CSV fields are structural geography hierarchy blanks, not data-quality null values.",
+    "The candidate key is not a confirmed business identity without human confirmation.",
+    "Percentage and count reconciliation across every geography/year group was not completed by a second aggregate script after a shell/parser failure; no reconciliation result is claimed.",
+    "No source file was downloaded to preserve the methodology HTML in the project."
+  ]
+}
