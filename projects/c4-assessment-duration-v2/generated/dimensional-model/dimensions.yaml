@@ -1,0 +1,166 @@
+# Proposed dimensional warehouse structures - not existing physical tables
+status: proposed
+
+dimensions:
+- name: dim_reporting_year
+  status: proposed
+  grain: One row per reporting year.
+  natural_key: reporting_year
+  surrogate_key: dim_reporting_year_key
+  data_types:
+    reporting_year: INTEGER
+    reporting_year_label: VARCHAR
+    reporting_period_identifier: VARCHAR
+    year_ending_31_march: BOOLEAN
+  source_columns:
+  - time_period
+  - time_identifier
+  source_to_target:
+  - "dim_reporting_year.reporting_year = TRY_CAST(time_period AS INTEGER)."
+  - "reporting_year_label = 'Year ending 31 March ' + reporting_year."
+  - "reporting_period_identifier = time_identifier."
+  scd: Type 1 or static reference; year labels should not change.
+  unknown_member:
+    key: 0
+    label: Unknown/Not Applicable
+  population: 13 distinct reporting years, 2014-2026.
+  relationships:
+  - fact_assessment_duration_observation.dim_reporting_year_key to dim_reporting_year.dim_reporting_year_key
+  aggregation_role:
+  - grouping and reporting period filter
+  reconciliation_checks:
+  - Count 13 distinct source time_period values.
+  - Count source rows 31,995 across the year distribution.
+
+- name: dim_geography_level
+  status: proposed
+  grain: One row per published geography level.
+  natural_key: geographic_level_code
+  surrogate_key: dim_geography_level_key
+  data_types:
+    geographic_level_code: VARCHAR
+    geographic_level_name: VARCHAR
+  source_columns:
+  - geographic_level
+  scd: Type 1 static reference.
+  unknown_member:
+    key: 0
+    label: Unknown/Not Applicable
+  population:
+  - National
+  - Regional
+  - Local authority
+  relationships:
+  - fact_assessment_duration_observation.dim_geography_level_key to dim_geography_level.dim_geography_level_key
+  reconciliation_checks:
+  - Count source rows by level: 195 National, 2,145 Regional, 29,655 Local authority.
+
+- name: dim_country
+  status: confirmed source identity; physical table proposed
+  grain: One row per country reporting identity.
+  natural_key: country_code
+  surrogate_key: dim_country_key
+  data_types:
+    country_code: VARCHAR
+    country_name: VARCHAR
+  source_columns:
+  - country_code
+  - country_name
+  scd: Type 1; England source identity is constant in the profiled file.
+  unknown_member:
+    key: 0
+    label: Unknown/Not Applicable
+  population:
+  - E92000001, England
+  relationships:
+  - fact_assessment_duration_observation.dim_country_key to dim_country.dim_country_key
+  reconciliation_checks:
+  - Verify all 31,995 source rows map to E92000001/England.
+
+- name: dim_region
+  status: proposed
+  grain: One row per region reporting identity.
+  natural_key: region_code
+  alternate_key: region_name
+  surrogate_key: dim_region_key
+  data_types:
+    region_code: VARCHAR
+    region_name: VARCHAR
+  source_columns:
+  - region_code
+  - region_name
+  scd: Proposed Type 2 if names or codes change historically; no approved cross-period mapping exists in the source.
+  unknown_member:
+    key: 0
+    label: Unknown/Not Applicable
+  population: 11 observed region codes/names; unknown member for 195 national rows and all local-authority rows where region fields are blank.
+  relationships:
+  - fact_assessment_duration_observation.dim_region_key to dim_region.dim_region_key
+  reconciliation_checks:
+  - Verify 11 distinct source region code/name pairs.
+  - Verify region fields are blank on national rows and local-authority membership is not inferred.
+
+- name: dim_historical_local_authority
+  status: proposed; human-approved historical identity policy
+  grain: One row per local-authority reporting identity in a reporting year.
+  natural_key:
+  - reporting_year
+  - new_la_code
+  surrogate_key: dim_historical_local_authority_key
+  alternate_keys:
+  - old_la_code
+  - local_authority_name
+  data_types:
+    old_la_code: VARCHAR nullable
+    new_la_code: VARCHAR
+    local_authority_name: VARCHAR
+    reporting_year: INTEGER
+  source_columns:
+  - time_period
+  - old_la_code
+  - new_la_code
+  - la_name
+  scd: Type 1 within a reporting-year row or separate year-scoped identity; no Type 2 cross-period equivalence inferred.
+  unknown_member:
+    key: 0
+    label: Unknown/Not Applicable
+  population: Local-authority source rows only; 158 old codes, 163 new codes and 157 names observed.
+  relationships:
+  - fact_assessment_duration_observation.dim_historical_local_authority_key to dim_historical_local_authority.dim_historical_local_authority_key
+  - optional region relationship should not be implemented until boundary membership is evidenced by reporting year
+  reconciliation_checks:
+  - Verify 29,655 local-authority source rows map to a historical LA member.
+  - Verify Hackney 2021/2022 and Hampshire 2024 omissions are preserved from guidance.
+  - Do not infer a stable ID across years from matching names or codes.
+
+- name: dim_breakdown
+  status: proposed
+  grain: One row per breakdown topic and breakdown value pair.
+  natural_key:
+  - breakdown_topic_code
+  - breakdown_value_code
+  surrogate_key: dim_breakdown_key
+  data_types:
+    breakdown_topic_code: VARCHAR
+    breakdown_topic_name: VARCHAR
+    breakdown_value_code: VARCHAR
+    breakdown_value_name: VARCHAR
+    measure_family: VARCHAR
+  source_columns:
+  - breakdown_topic
+  - breakdown
+  scd: Type 1 static reference.
+  unknown_member:
+    key: 0
+    breakdown_topic_name: Unknown/Not Applicable
+    breakdown_value_name: Unknown/Not Applicable
+  population:
+  - Total
+  - "Assessment duration: Same day through 61+ days, Unknown and Completed within 45 days"
+  - "Assessment duration: summary statistic: 25th percentile, Median, 75th percentile"
+  relationships:
+  - fact_assessment_duration_observation.dim_breakdown_key to dim_breakdown.dim_breakdown_key
+  reconciliation_checks:
+  - Verify 3 distinct breakdown topics.
+  - Verify 15 distinct breakdown values overall.
+  - Verify 10 duration-band breakdown values plus the separate Total, Unknown and summary-statistic categories are classified by topic, with exact values checked against the CSV.

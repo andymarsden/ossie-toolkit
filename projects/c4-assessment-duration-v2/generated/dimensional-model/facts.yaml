@@ -1,0 +1,102 @@
+# Proposed dimensional warehouse structures - not existing physical tables
+status: proposed
+source_status: existing raw file only
+
+facts:
+- name: fact_assessment_duration_observation
+  process: Published C4 assessment-duration observation
+  status: proposed
+  grain: One fact row per reporting year, geography publishing unit and breakdown value.
+  source:
+    path: inputs/datasets/c4_assessments_duration_2014_to_2026.csv
+    relationship: direct aggregate source row projection
+  keys:
+    natural_key:
+    - reporting_year
+    - geographic_level_code
+    - country_natural_key
+    - region_natural_key_nullable
+    - historical_local_authority_natural_key_nullable
+    - breakdown_topic_code
+    - breakdown_value_code
+    surrogate_key: fact_assessment_duration_observation_key
+  dimensions:
+  - dim_reporting_year_key
+  - dim_geography_level_key
+  - dim_country_key
+  - dim_region_key
+  - dim_historical_local_authority_key
+  - dim_breakdown_key
+  measures:
+  - name: assessments_completed_count
+    source_column: assessments_completed_count
+    data_type: BIGINT nullable
+    transformation: "TRY_PARSE integer after trimming; c, z, x, u and k remain NULL rather than zero."
+    additivity: additive across reporting years and breakdown geography values only when source grain and population rules permit; not additive across percentage or rate measures.
+    status: proposed
+  - name: assessments_completed_percentage
+    source_column: assessments_completed_pct
+    data_type: DECIMAL(5,1) nullable
+    transformation: "TRY_PARSE decimal; c, z, x, u and k remain NULL. Preserve source value at one decimal place."
+    additivity: non_additive
+    status: confirmed source field; aggregation rule unresolved
+  - name: assessments_completed_rate
+    source_column: assessments_completed_rate
+    data_type: DECIMAL(12,1) nullable
+    transformation: "TRY_PARSE decimal; c, z, x, u and k remain NULL. Unit remains assessments per 10,000 children aged 0 to 17."
+    additivity: non_additive
+    status: confirmed source field; independent denominator verification unresolved
+  - name: duration_days
+    source_column: days_count
+    data_type: INTEGER nullable
+    transformation: "TRY_PARSE integer for percentile rows; u and z remain NULL."
+    additivity: semi_additive or non_additive; percentile rows must not be summed
+    status: confirmed source field
+  - name: completed_within_45_days_count
+    source_column: assessments_completed_count
+    data_type: BIGINT nullable
+    transformation: "Populate only where breakdown_topic='Completed within 45 days' or approved equivalent; otherwise NULL."
+    additivity: additive at the same published geography-year-breakdown grain
+    status: proposed; source-backed and human-approved measure family
+  - name: completed_within_45_days_percentage
+    source_column: assessments_completed_pct
+    data_type: DECIMAL(5,1) nullable
+    transformation: "Populate only where breakdown='Completed within 45 days'; otherwise NULL."
+    additivity: non_additive
+    status: proposed source field
+  - name: completed_within_45_days_rate
+    source_column: assessments_completed_rate
+    data_type: DECIMAL(12,1) nullable
+    transformation: "Populate only where breakdown='Completed within 45 days'; otherwise NULL."
+    additivity: non_additive
+    status: proposed source field
+  degenerates:
+  - reporting_period_identifier
+  - source_suppression_code_count
+  - source_suppression_code_rate
+  - source_suppression_code_percentage
+  - source_suppression_code_days
+  population:
+  - Include all 31,995 published source rows from reporting years 2014-2026.
+  - Exclude none by geography level or breakdown in the base fact; filtering is query-time by breakdown and geography dimensions.
+  - Retain source suppression codes separately for audit; they are not physical numeric measures.
+  - Do not infer individual assessment rows or stable cross-period local-authority mappings.
+  transformation_rules:
+  - Trim source text fields before parsing.
+  - TRY_PARSE source numbers; invalid or suppression values become NULL.
+  - Add level-aware geography dimension keys; national rows use unknown region and local-authority keys.
+  - Use unknown members instead of assigning lower-level geography values inferred from names.
+  - Preserve raw source text for count, rate, percentage and days in audit columns.
+  reconciliation_checks:
+  - Compare source row count 31,995 to fact row count.
+  - Compare 13 reporting-year distinct values and counts by year.
+  - Compare 195 National, 2,145 Regional and 29,655 Local authority source rows by geography level.
+  - Compare 2,133 explicit Total rows to fact rows where breakdown_topic=Total and breakdown=Total.
+  - Compare numeric source counts, rates and percentages to typed target values excluding suppression codes.
+  - Count source suppression codes by measure and retain them in audit columns.
+  - Check duration-band percentage sums by reporting year/geography/unit within an approved tolerance; do not claim trend comparability until C4-specific methodology evidence is available.
+  - Verify no exact duplicate fact natural key rows.
+  impact_on_semantic_model:
+  - The existing semantic dataset remains the logical published aggregate source.
+  - Proposed warehouse keys and dimensions do not replace the semantic source dataset until the physical design is approved and implemented.
+  - Percentages and rates remain non-additive; duration percentile values must not be summed.

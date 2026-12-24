@@ -1,0 +1,50 @@
+# Toolkit-owned evidence index, not OSSIE.
+links:
+- id: TR-001
+  target: models/ontology.yaml
+  evidence:
+  - analysis/identified-concepts.md
+  - analysis/identified-relationships.md
+  - inputs/reference/data-guidance.txt
+  status: confirmed source concepts and proposed ontology relationships identified separately
+- id: TR-002
+  target: models/semantic-model.yaml
+  evidence:
+  - analysis/data-profile.json
+  - inputs/schemas/source-schema.csv
+  - inputs/datasets/c4_assessments_duration_2014_to_2026.csv
+  status: source-backed; candidate-key uniqueness limited to profiled file
+- id: TR-003
+  target: models/mapping.yaml
+  evidence:
+  - analysis/modelling-plan.md
+  - analysis/decisions.md
+  status: direct mappings are implemented; unmapped concepts remain documented
+- id: TR-004
+  target: documentation/metrics.yaml
+  evidence:
+  - inputs/reference/data-guidance.txt
+  - analysis/decisions.md
+  - models/semantic-model.yaml
+  status: metric catalogue references model expressions; unresolved business meanings remain explicit
+- id: TR-005
+  target: documentation/data-dictionary.md
+  evidence:
+  - models/semantic-model.yaml
+  - analysis/data-profile.json
+  - inputs/schemas/source-schema.csv
+  status: source and normalized fields identified; normalization is inferred from TRY_CAST handling
+- id: TR-006
+  target: documentation/model-overview.md
+  evidence:
+  - models/ontology.yaml
+  - models/semantic-model.yaml
+  - models/mapping.yaml
+  status: proposed visualization; render not tested
+- id: TR-007
+  target: validation/report.md
+  evidence:
+  - analysis/data-profile.json
+  - analysis/uncertainties.md
+  - validation results recorded in this report
+  status: partial validation; blocking business checks remain

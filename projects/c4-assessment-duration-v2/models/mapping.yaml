@@ -1,0 +1,93 @@
+version: 0.3.0.dev0
+name: C4 Assessment Duration Mapping
+description: Maps published C4 assessment-duration observations onto the C4 assessment-duration ontology.
+ontology_ref:
+  name: C4 Assessment Duration Ontology
+  iri: ./ontology.yaml
+semantic_model_ref:
+  name: C4 Assessment Duration Semantic Model
+  iri: ./semantic-model.yaml
+concept_mappings:
+- concept: ReportingYear
+  object_mappings:
+  - referent_mappings:
+    - relationship: number
+      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.reporting_year
+- concept: England
+  object_mappings:
+  - referent_mappings:
+    - relationship: code
+      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.country_code
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: code
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.country_code
+    children:
+    - object_mapping:
+        concept: CountryName
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.country_name
+      relationship: name
+- concept: Region
+  object_mappings:
+  - referent_mappings:
+    - relationship: code
+      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.region_code
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: code
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.region_code
+    children:
+    - object_mapping:
+        concept: RegionName
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.region_name
+      relationship: name
+- concept: HistoricalLocalAuthority
+  object_mappings:
+  - referent_mappings:
+    - relationship: new_code
+      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.new_local_authority_code
+    - relationship: reporting_year
+      referent_mappings:
+      - relationship: number
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.reporting_year
+  link_mappings:
+  - object_mapping:
+      referent_mappings:
+      - relationship: new_code
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.new_local_authority_code
+      - relationship: reporting_year
+        referent_mappings:
+        - relationship: number
+          expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.reporting_year
+    children:
+    - object_mapping:
+        concept: LocalAuthorityOldCode
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.old_local_authority_code
+      relationship: old_code
+    - object_mapping:
+        concept: LocalAuthorityName
+        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.local_authority_name
+      relationship: name
+- concept: GeographicLevelName
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.geographic_level
+- concept: BreakdownTopicName
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.breakdown_topic
+- concept: BreakdownValueName
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.breakdown_value
+- concept: AssessmentCount
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.assessments_completed_count_numeric
+- concept: AssessmentPercentage
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.assessments_completed_percentage_numeric
+- concept: AssessmentRate
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.assessments_completed_rate_numeric
+- concept: DurationDays
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.duration_days_numeric
