@@ -15,9 +15,9 @@ issues:
   scope: physical/referential
   severity: major
   status: resolved
-  resolution: The project owner confirmed the Gold design process and the semantic model now uses c4_assessment_duration_gold.fact_assessment_duration_observation as the observation source.
+  resolution: The project owner confirmed the Gold design process and the semantic model now uses open_data_c4_assessment_duration_v2_gold.fact_assessment_duration_observation as the observation source.
   evidence:
-  - models/semantic-model.yaml fact dataset source is c4_assessment_duration_gold.fact_assessment_duration_observation
+  - models/semantic-model.yaml fact dataset source is open_data_c4_assessment_duration_v2_gold.fact_assessment_duration_observation
   - Gold dimension datasets are declared in the semantic model
   proposal:
   - Revalidate fact/dimension column types against the actual PostgreSQL catalog before claiming physical execution compatibility.

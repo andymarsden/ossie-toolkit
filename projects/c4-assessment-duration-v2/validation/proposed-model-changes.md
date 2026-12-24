@@ -7,13 +7,13 @@ Status: proposal only; not applied.
 The source alignment is implemented:
 
 - Previous: flat/local source or raw public source
-- Implemented: `c4_assessment_duration_gold.fact_assessment_duration_observation`
+- Implemented: `open_data_c4_assessment_duration_v2_gold.fact_assessment_duration_observation`
 
 Approved by the project owner after confirmation that the implemented source contains the required 16 columns.
 
 Before applying:
 
-1. Confirm that `c4_assessment_duration_gold` contains the fact and dimension tables declared in the semantic model.
+1. Confirm that `open_data_c4_assessment_duration_v2_gold` contains the fact and dimension tables declared in the semantic model.
 2. Confirm actual PostgreSQL data types and nullability.
 3. Confirm row count and grain against the source CSV.
 4. Confirm suppression-code values and numeric text in the actual table.
