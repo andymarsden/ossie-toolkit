@@ -1,4 +1,4 @@
--- Generated review script: unexecuted; proposed warehouse DDL only.
+-- Generated review script: unexecuted; exact schema extract only.
 
 BEGIN;
 

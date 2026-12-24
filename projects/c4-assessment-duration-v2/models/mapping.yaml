@@ -1,6 +1,6 @@
 version: 0.3.0.dev0
-name: C4 Assessment Duration Mapping
-description: Maps published C4 assessment-duration observations onto the implemented Gold ontology and semantic model.
+name: C4 Assessment Duration mapping
+description: Maps C4 ontology concepts onto the exact Gold fact-and-dimension schema.
 ontology_ref:
   name: C4 Assessment Duration Ontology
   iri: ./ontology.yaml
@@ -12,79 +12,41 @@ concept_mappings:
   object_mappings:
   - referent_mappings:
     - relationship: number
-      expression: REPORTING_YEAR.reporting_year
+      expression: DIM_REPORTING_YEAR.reporting_year
 
 - concept: England
   object_mappings:
   - referent_mappings:
     - relationship: code
-      expression: COUNTRY.country_code
-  link_mappings:
-  - object_mapping:
-      referent_mappings:
-      - relationship: code
-        expression: COUNTRY.country_code
-    children:
-    - object_mapping:
-        concept: CountryName
-        expression: COUNTRY.country_name
-      relationship: name
+      expression: DIM_COUNTRY.country_code
 
 - concept: Region
   object_mappings:
   - referent_mappings:
     - relationship: code
-      expression: REGION.region_code
-  link_mappings:
-  - object_mapping:
-      referent_mappings:
-      - relationship: code
-        expression: REGION.region_code
-    children:
-    - object_mapping:
-        concept: RegionName
-        expression: REGION.region_name
-      relationship: name
+      expression: DIM_REGION.region_code
 
 - concept: HistoricalLocalAuthority
   object_mappings:
   - referent_mappings:
     - relationship: new_code
-      expression: HISTORICAL_LOCAL_AUTHORITY.new_la_code
+      expression: DIM_HISTORICAL_LOCAL_AUTHORITY.new_la_code
     - relationship: reporting_year
       referent_mappings:
       - relationship: number
-        expression: HISTORICAL_LOCAL_AUTHORITY.reporting_year
-  link_mappings:
-  - object_mapping:
-      referent_mappings:
-      - relationship: new_code
-        expression: HISTORICAL_LOCAL_AUTHORITY.new_la_code
-      - relationship: reporting_year
-        referent_mappings:
-        - relationship: number
-          expression: HISTORICAL_LOCAL_AUTHORITY.reporting_year
-    children:
-    - object_mapping:
-        concept: LocalAuthorityOldCode
-        expression: HISTORICAL_LOCAL_AUTHORITY.old_la_code
-      relationship: old_code
-    - object_mapping:
-        concept: LocalAuthorityName
-        expression: HISTORICAL_LOCAL_AUTHORITY.local_authority_name
-      relationship: name
+        expression: DIM_HISTORICAL_LOCAL_AUTHORITY.reporting_year
 
 - concept: GeographicLevelName
   object_mappings:
-  - expression: GEOGRAPHY_LEVEL.geographic_level_code
+  - expression: DIM_GEOGRAPHY_LEVEL.geographic_level_code
 
 - concept: BreakdownTopicName
   object_mappings:
-  - expression: BREAKDOWN.breakdown_topic
+  - expression: DIM_BREAKDOWN.breakdown_topic
 
 - concept: BreakdownValueName
   object_mappings:
-  - expression: BREAKDOWN.breakdown_value
+  - expression: DIM_BREAKDOWN.breakdown_value
 
 - concept: AssessmentCount
   object_mappings:

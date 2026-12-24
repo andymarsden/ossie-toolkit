@@ -1,21 +1,12 @@
 version: 0.3.0.dev0
 name: C4 Assessment Duration Semantic Model
-description: Semantic model for the implemented C4 Assessment Duration Gold fact and dimensions in England, 2014-2026.
-ai_context:
-  instructions: >-
-    Use the Gold fact and dimensions for published aggregate observations.
-    One fact row represents a reporting year, geography level, geography identity
-    and breakdown. Preserve source suppression codes separately. Exclude c/u/x/z/k
-    states from numeric measures. Do not sum percentages, rates or percentile duration
-    values. Do not sum total and duration-band counts together as if they share one population.
-    Keep historical local-authority identities year-scoped.
+description: Semantic model for the implemented C4 Assessment Duration Gold fact and dimensions.
 datasets:
 - name: C4_ASSESSMENT_DURATION_OBSERVATION
-  source: c4_assessment_duration_gold.fact_assessment_duration_observation
-  primary_key: [source_silver_row_key]
+  source: open_data_c4_assessment_duration_v2_gold.fact_assessment_duration_observation
+  primary_key: [fact_assessment_duration_observation_key]
   unique_keys:
   - [dim_reporting_year_key, dim_geography_level_key, dim_country_key, dim_region_key, dim_historical_local_authority_key, dim_breakdown_key]
-  description: One Gold aggregate observation at reporting-year, geography and breakdown grain.
   fields:
   - name: fact_assessment_duration_observation_key
     expression: {sql: fact_assessment_duration_observation_key}
@@ -44,30 +35,24 @@ datasets:
   - name: assessments_completed_count
     expression: {sql: assessments_completed_count}
     datatype: Integer
-    description: Published numeric count; source suppression states are not numeric values.
   - name: assessments_completed_rate
     expression: {sql: assessments_completed_rate}
     datatype: Decimal
-    description: Published assessments rate per 10,000 children; non-additive.
   - name: assessments_completed_pct
     expression: {sql: assessments_completed_pct}
     datatype: Decimal
-    description: Published percentage rounded to one decimal place; non-additive.
   - name: duration_days
     expression: {sql: duration_days}
     datatype: Integer
-    description: Published percentile duration in days; percentile values are not additive.
   - name: completed_within_45_days_count
     expression: {sql: completed_within_45_days_count}
     datatype: Integer
   - name: completed_within_45_days_pct
     expression: {sql: completed_within_45_days_pct}
     datatype: Decimal
-    description: Source-published 45-day percentage; non-additive.
   - name: completed_within_45_days_rate
     expression: {sql: completed_within_45_days_rate}
     datatype: Decimal
-    description: Source-published 45-day rate; non-additive.
   - name: count_suppression_code
     expression: {sql: count_suppression_code}
     datatype: String
@@ -80,20 +65,10 @@ datasets:
   - name: days_suppression_code
     expression: {sql: days_suppression_code}
     datatype: String
-  metrics:
-  - name: assessments_completed_count_sum
-    expression: {sql: "SUM(assessments_completed_count)"}
-    datatype: Integer
-    description: Additive only after filtering to a compatible breakdown and geography population; explicit Total and duration-band rows must not be mixed.
-  - name: completed_within_45_days_count_sum
-    expression: {sql: "SUM(completed_within_45_days_count)"}
-    datatype: Integer
-    description: Additive 45-day count measure; source 45-day rows only should have this field populated.
 
-- name: REPORTING_YEAR
-  source: c4_assessment_duration_gold.dim_reporting_year
+- name: DIM_REPORTING_YEAR
+  source: open_data_c4_assessment_duration_v2_gold.dim_reporting_year
   primary_key: [dim_reporting_year_key]
-  unique_keys: [[reporting_year]]
   fields:
   - name: dim_reporting_year_key
     expression: {sql: dim_reporting_year_key}
@@ -112,10 +87,9 @@ datasets:
     expression: {sql: year_ending_31_march}
     datatype: Boolean
 
-- name: GEOGRAPHY_LEVEL
-  source: c4_assessment_duration_gold.dim_geography_level
+- name: DIM_GEOGRAPHY_LEVEL
+  source: open_data_c4_assessment_duration_v2_gold.dim_geography_level
   primary_key: [dim_geography_level_key]
-  unique_keys: [[geographic_level_code]]
   fields:
   - name: dim_geography_level_key
     expression: {sql: dim_geography_level_key}
@@ -127,10 +101,9 @@ datasets:
     expression: {sql: geographic_level_name}
     datatype: String
 
-- name: COUNTRY
-  source: c4_assessment_duration_gold.dim_country
+- name: DIM_COUNTRY
+  source: open_data_c4_assessment_duration_v2_gold.dim_country
   primary_key: [dim_country_key]
-  unique_keys: [[country_code]]
   fields:
   - name: dim_country_key
     expression: {sql: dim_country_key}
@@ -142,10 +115,9 @@ datasets:
     expression: {sql: country_name}
     datatype: String
 
-- name: REGION
-  source: c4_assessment_duration_gold.dim_region
+- name: DIM_REGION
+  source: open_data_c4_assessment_duration_v2_gold.dim_region
   primary_key: [dim_region_key]
-  unique_keys: [[region_code]]
   fields:
   - name: dim_region_key
     expression: {sql: dim_region_key}
@@ -157,10 +129,9 @@ datasets:
     expression: {sql: region_name}
     datatype: String
 
-- name: HISTORICAL_LOCAL_AUTHORITY
-  source: c4_assessment_duration_gold.dim_historical_local_authority
+- name: DIM_HISTORICAL_LOCAL_AUTHORITY
+  source: open_data_c4_assessment_duration_v2_gold.dim_historical_local_authority
   primary_key: [dim_historical_local_authority_key]
-  unique_keys: [[reporting_year, new_la_code]]
   fields:
   - name: dim_historical_local_authority_key
     expression: {sql: dim_historical_local_authority_key}
@@ -179,10 +150,9 @@ datasets:
     expression: {sql: local_authority_name}
     datatype: String
 
-- name: BREAKDOWN
-  source: c4_assessment_duration_gold.dim_breakdown
+- name: DIM_BREAKDOWN
+  source: open_data_c4_assessment_duration_v2_gold.dim_breakdown
   primary_key: [dim_breakdown_key]
-  unique_keys: [[breakdown_topic, breakdown_value]]
   fields:
   - name: dim_breakdown_key
     expression: {sql: dim_breakdown_key}
@@ -196,40 +166,41 @@ datasets:
   - name: measure_family
     expression: {sql: measure_family}
     datatype: String
+
 relationships:
 - name: observation_to_reporting_year
   from: C4_ASSESSMENT_DURATION_OBSERVATION
-  to: REPORTING_YEAR
+  to: DIM_REPORTING_YEAR
   from_columns: [dim_reporting_year_key]
   to_columns: [dim_reporting_year_key]
   cardinality: ManyToOne
 - name: observation_to_geography_level
   from: C4_ASSESSMENT_DURATION_OBSERVATION
-  to: GEOGRAPHY_LEVEL
+  to: DIM_GEOGRAPHY_LEVEL
   from_columns: [dim_geography_level_key]
   to_columns: [dim_geography_level_key]
   cardinality: ManyToOne
 - name: observation_to_country
   from: C4_ASSESSMENT_DURATION_OBSERVATION
-  to: COUNTRY
+  to: DIM_COUNTRY
   from_columns: [dim_country_key]
   to_columns: [dim_country_key]
   cardinality: ManyToOne
 - name: observation_to_region
   from: C4_ASSESSMENT_DURATION_OBSERVATION
-  to: REGION
+  to: DIM_REGION
   from_columns: [dim_region_key]
   to_columns: [dim_region_key]
   cardinality: ManyToOne
 - name: observation_to_historical_local_authority
   from: C4_ASSESSMENT_DURATION_OBSERVATION
-  to: HISTORICAL_LOCAL_AUTHORITY
+  to: DIM_HISTORICAL_LOCAL_AUTHORITY
   from_columns: [dim_historical_local_authority_key]
   to_columns: [dim_historical_local_authority_key]
   cardinality: ManyToOne
 - name: observation_to_breakdown
   from: C4_ASSESSMENT_DURATION_OBSERVATION
-  to: BREAKDOWN
+  to: DIM_BREAKDOWN
   from_columns: [dim_breakdown_key]
   to_columns: [dim_breakdown_key]
   cardinality: ManyToOne

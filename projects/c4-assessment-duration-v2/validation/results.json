@@ -41,7 +41,7 @@
       "scope": "physical",
       "method": "manual/generated-SQL static review",
       "status": "blocked",
-      "evidence": "No PostgreSQL schema or execution result was available; c4_assessment_duration_gold is the intended Gold schema but actual types and constraints are not evidenced"
+      "evidence": "No PostgreSQL schema or execution result was available; open_data_c4_assessment_duration_v2_gold is the intended Gold schema but actual types and constraints are not evidenced"
     },
     {
       "id": "VAL-007",
@@ -76,7 +76,7 @@
       "scope": "physical",
       "method": "static SQL and semantic-model review",
       "status": "pass",
-      "evidence": "The semantic observation dataset now references c4_assessment_duration_gold.fact_assessment_duration_observation and Gold dimension datasets are declared",
+      "evidence": "The semantic observation dataset now references open_data_c4_assessment_duration_v2_gold.fact_assessment_duration_observation and Gold dimension datasets are declared",
       "severity": "major",
       "approval_required": false
     },
@@ -91,7 +91,7 @@
   ],
   "blockers": [
     "No PostgreSQL/ Supabase execution evidence",
-    "Actual c4_assessment_duration_gold schema not inspected",
+    "Actual open_data_c4_assessment_duration_v2_gold schema not inspected",
     "Silver and Gold implemented row counts unknown",
     "Orphan keys, duplicate facts and official totals unknown",
     "C4-specific methodology comparability unresolved"
