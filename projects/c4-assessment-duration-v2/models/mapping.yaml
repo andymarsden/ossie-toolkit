@@ -56,6 +56,10 @@ concept_mappings:
   object_mappings:
   - expression: C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_pct
 
+- concept: CompletedWithin45DaysPercentage
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.completed_within_45_days_pct
+
 - concept: AssessmentRate
   object_mappings:
   - expression: C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_rate
