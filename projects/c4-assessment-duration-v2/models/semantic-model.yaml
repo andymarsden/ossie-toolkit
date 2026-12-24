@@ -1,6 +1,46 @@
 version: 0.3.0.dev0
 name: C4 Assessment Duration Semantic Model
 description: Semantic model for the implemented C4 Assessment Duration Gold fact and dimensions.
+ai_context:
+  instructions: >-
+    Use only the exact breakdown values declared below. Assessment duration bands
+    and cumulative completed-within-45-days observations share breakdown_topic
+    Assessment duration but are different measure families. Do not aggregate
+    Completed within 45 days together with duration bands or Total rows.
+    For England questions, filter the geography dimension to country_code E92000001
+    and country_name England as applicable, plus the requested geographic_level.
+  breakdown_topics:
+    duration: "Assessment duration"
+    percentile: "Assessment duration: summary statistic"
+    total: "Total"
+  breakdown_values:
+    duration_bands:
+      - "Same day"
+      - "1-10 days"
+      - "11-20 days"
+      - "21-30 days"
+      - "31-40 days"
+      - "41-45 days"
+      - "46-50 days"
+      - "51-60 days"
+      - "61+ days"
+      - "Unknown"
+    completed_within_45_days: "Completed within 45 days"
+    percentiles:
+      - "25th percentile"
+      - "Median"
+      - "75th percentile"
+    total: "Total"
+  measure_families:
+    duration_band: "Individual duration-band observations; use breakdown value for the requested band."
+    completed_within_45_days: "Cumulative observation overlapping the 0-45 day duration bands; use assessments_completed_pct for the dedicated published percentage."
+    duration_percentile: "Published percentile statistics; use duration_days."
+    total: "Published overall total; use assessments_completed_count for the total count."
+  measure_selection:
+    percentage_completed_within_45_days: "Filter DIM_BREAKDOWN.breakdown_topic=Assessment duration, DIM_BREAKDOWN.breakdown_value=Completed within 45 days and DIM_BREAKDOWN.measure_family=completed_within_45_days, then use C4_ASSESSMENT_DURATION_OBSERVATION.completed_within_45_days_pct. Do not reconstruct it from individual bands."
+    percentage_for_individual_band: "Filter the exact duration band and use C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_pct."
+    median_duration: "Filter breakdown_topic=Assessment duration: summary statistic and breakdown_value=Median, then use C4_ASSESSMENT_DURATION_OBSERVATION.duration_days."
+    count_for_2025_total: "Filter breakdown_topic=Total and breakdown_value=Total, then use C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_count."
 datasets:
 - name: C4_ASSESSMENT_DURATION_OBSERVATION
   source: open_data_c4_assessment_duration_v2_gold.fact_assessment_duration_observation
@@ -41,6 +81,7 @@ datasets:
   - name: assessments_completed_pct
     expression: {sql: assessments_completed_pct}
     datatype: Decimal
+    description: Published percentage for the selected breakdown row. For Completed within 45 days use this field on the completed_within_45_days breakdown; do not derive it by summing duration bands.
   - name: duration_days
     expression: {sql: duration_days}
     datatype: Integer
@@ -50,6 +91,7 @@ datasets:
   - name: completed_within_45_days_pct
     expression: {sql: completed_within_45_days_pct}
     datatype: Decimal
+    description: Dedicated cumulative 45-day published percentage. Use only on the fact row whose breakdown dimension has breakdown_topic=Assessment duration, breakdown_value=Completed within 45 days and measure_family=completed_within_45_days.
   - name: completed_within_45_days_rate
     expression: {sql: completed_within_45_days_rate}
     datatype: Decimal
@@ -160,12 +202,40 @@ datasets:
   - name: breakdown_topic
     expression: {sql: breakdown_topic}
     datatype: String
+    ai_context:
+      allowed_values:
+        - "Assessment duration"
+        - "Assessment duration: summary statistic"
+        - "Total"
   - name: breakdown_value
     expression: {sql: breakdown_value}
     datatype: String
+    ai_context:
+      allowed_values:
+        - "Same day"
+        - "1-10 days"
+        - "11-20 days"
+        - "21-30 days"
+        - "31-40 days"
+        - "41-45 days"
+        - "46-50 days"
+        - "51-60 days"
+        - "61+ days"
+        - "Unknown"
+        - "Completed within 45 days"
+        - "25th percentile"
+        - "Median"
+        - "75th percentile"
+        - "Total"
   - name: measure_family
     expression: {sql: measure_family}
     datatype: String
+    ai_context:
+      allowed_values:
+        - "duration_band"
+        - "completed_within_45_days"
+        - "duration_percentile"
+        - "total"
 
 relationships:
 - name: observation_to_reporting_year

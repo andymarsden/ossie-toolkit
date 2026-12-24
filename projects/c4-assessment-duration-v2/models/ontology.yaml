@@ -39,7 +39,7 @@ concepts:
   type: ValueType
   extends: [ String ]
 - name: BreakdownTopicName
-  description: "Type of published breakdown: Total, Assessment duration or Assessment duration summary statistic."
+  description: "Physical breakdown-topic category. Exact values are Assessment duration, Assessment duration: summary statistic and Total; this is not a free-text measure name."
   type: ValueType
   extends: [ String ]
 - name: BreakdownValueName
@@ -51,9 +51,29 @@ concepts:
   type: ValueType
   extends: [ Integer ]
 - name: AssessmentPercentage
-  description: Percentage of assessments represented by a published breakdown, rounded to one decimal place.
+  description: Percentage of assessments represented by a published breakdown, rounded to one decimal place. It must be selected for the breakdown row identified by breakdown topic, breakdown value and measure family, not reconstructed unless a documented calculation is approved.
   type: ValueType
   extends: [ Decimal ]
+- name: CompletedWithin45DaysPercentage
+  description: Dedicated published percentage measure for assessments completed within 45 days. It is identified by breakdown_topic=Assessment duration, breakdown_value=Completed within 45 days and measure_family=completed_within_45_days. It overlaps with individual duration-band observations and must not be summed with them.
+  type: ValueType
+  extends: [ Decimal ]
+- name: DurationBand
+  description: Individual or discrete assessment-duration category, such as Same day or 11-20 days. Duration bands are separate published observations and must not be combined with the cumulative completed-within-45-days category in a sum of bands.
+  type: ValueType
+  extends: [ String ]
+- name: DurationPercentileStatistic
+  description: Published percentile summary for assessment duration, including 25th percentile, median and 75th percentile. These are summary-statistic observations, not duration bands.
+  type: ValueType
+  extends: [ String ]
+- name: AssessmentDurationTotal
+  description: Published aggregate Total observation. It is separate from duration bands and percentile statistics and must not be summed with them.
+  type: ValueType
+  extends: [ String ]
+- name: AssessmentDurationMeasureFamily
+  description: Breakdown classification that identifies duration_band, completed_within_45_days, duration_percentile or total measures.
+  type: ValueType
+  extends: [ String ]
 - name: AssessmentRate
   description: Assessments completed per 10,000 children aged 0 to 17.
   type: ValueType
