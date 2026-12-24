@@ -1,7 +1,99 @@
 {
-  "status": "not_run",
-  "checks": [],
+  "status": "partial",
+  "checks": [
+    {
+      "id": "VAL-001",
+      "scope": "structural",
+      "method": "official pinned ontology schema validator",
+      "status": "pass",
+      "evidence": "models/ontology.yaml: Validation PASSED"
+    },
+    {
+      "id": "VAL-002",
+      "scope": "structural",
+      "method": "official pinned semantic-model core schema validator",
+      "status": "pass",
+      "evidence": "models/semantic-model.yaml: Validation PASSED"
+    },
+    {
+      "id": "VAL-003",
+      "scope": "structural",
+      "method": "official pinned standalone mapping schema validator",
+      "status": "pass",
+      "evidence": "models/mapping.yaml: Validation PASSED"
+    },
+    {
+      "id": "VAL-004",
+      "scope": "referential",
+      "method": "manual local cross-document review",
+      "status": "pass",
+      "evidence": "Mapping names and relative IRIs match ontology and semantic-model document names"
+    },
+    {
+      "id": "VAL-005",
+      "scope": "physical",
+      "method": "local CSV header-aware profile",
+      "status": "pass",
+      "evidence": "31,995 CSV rows; 10-field candidate key produced 0 duplicates"
+    },
+    {
+      "id": "VAL-006",
+      "scope": "physical",
+      "method": "manual/generated-SQL static review",
+      "status": "blocked",
+      "evidence": "No PostgreSQL schema or execution result was available; c4_assessment_duration_gold is the intended Gold schema but actual types and constraints are not evidenced"
+    },
+    {
+      "id": "VAL-007",
+      "scope": "physical",
+      "method": "local CSV profile",
+      "status": "pass",
+      "evidence": "195 National, 2,145 Regional, 29,655 Local authority rows; 2,133 explicit Total rows"
+    },
+    {
+      "id": "VAL-008",
+      "scope": "physical",
+      "method": "read-only SQL check script prepared, not executed",
+      "status": "not_run",
+      "evidence": "validation/manual_read_only_checks.sql has not been run in Supabase or another PostgreSQL database"
+    },
+    {
+      "id": "VAL-009",
+      "scope": "physical",
+      "method": "review of generated SQL scripts",
+      "status": "blocked",
+      "evidence": "SQL scripts are labelled unexecuted; duplicate facts, orphan keys, actual join cardinality and official totals have no database execution evidence"
+    },
+    {
+      "id": "VAL-010",
+      "scope": "business",
+      "method": "source and metric review",
+      "status": "blocked",
+      "evidence": "C4-specific 2014-2026 comparability and exact metric acceptance rules remain unresolved"
+    },
+    {
+      "id": "VAL-011",
+      "scope": "physical",
+      "method": "static SQL and semantic-model review",
+      "status": "pass",
+      "evidence": "The semantic observation dataset now references c4_assessment_duration_gold.fact_assessment_duration_observation and Gold dimension datasets are declared",
+      "severity": "major",
+      "approval_required": false
+    },
+    {
+      "id": "VAL-012",
+      "scope": "referential",
+      "method": "mapping and ontology review",
+      "status": "pass",
+      "evidence": "Existing mapping identifiers resolve to current ontology concepts and semantic fields; no ontology meaning change is evidenced",
+      "approval_required": false
+    }
+  ],
   "blockers": [
-    "Reference snapshot is not installed."
+    "No PostgreSQL/ Supabase execution evidence",
+    "Actual c4_assessment_duration_gold schema not inspected",
+    "Silver and Gold implemented row counts unknown",
+    "Orphan keys, duplicate facts and official totals unknown",
+    "C4-specific methodology comparability unresolved"
   ]
 }

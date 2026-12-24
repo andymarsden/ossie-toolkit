@@ -1,2 +1,78 @@
 # Toolkit-owned issue register.
-issues: []
+issues:
+- id: ISS-001
+  scope: physical
+  severity: major
+  status: blocked
+  finding: No actual PostgreSQL schema evidence is available. The source table and target table types, constraints and key uniqueness are not established by script presence alone.
+  evidence:
+  - generated/sql/README.md declares scripts unexecuted
+  - no database execution log or schema catalog result is in the project
+  required_evidence:
+  - information_schema column and type results for public.open_data_c4_assessment_duration
+  - information_schema constraint and index results for Silver and Gold tables
+- id: ISS-002
+  scope: physical/referential
+  severity: major
+  status: resolved
+  resolution: The project owner confirmed the Gold design process and the semantic model now uses c4_assessment_duration_gold.fact_assessment_duration_observation as the observation source.
+  evidence:
+  - models/semantic-model.yaml fact dataset source is c4_assessment_duration_gold.fact_assessment_duration_observation
+  - Gold dimension datasets are declared in the semantic model
+  proposal:
+  - Revalidate fact/dimension column types against the actual PostgreSQL catalog before claiming physical execution compatibility.
+  approval_required: false
+- id: ISS-003
+  scope: physical
+  severity: blocking
+  status: not_run
+  finding: Duplicate fact, orphan-key, join-cardinality and reconciliation checks have no execution result.
+  evidence:
+  - validation/manual_read_only_checks.sql is prepared
+  - no result set or execution artifact exists
+  required_evidence:
+  - duplicate fact query result
+  - orphan fact foreign-key query result
+  - raw/Silver/Gold count and Total reconciliation result
+- id: ISS-004
+  scope: business
+  severity: blocking
+  status: blocked
+  finding: Percentage-band sums, explicit Total reconciliation and C4 official-total calculation rules have no successful database or approved-business evidence.
+  evidence:
+  - source guidance states percentages round to one decimal and components need not sum to 100
+  - 880 local CSV percentage groups were outside a provisional 0.2-point tolerance
+  required_evidence:
+  - approved tolerance
+  - official Total and duration-band reconciliation definition
+- id: ISS-005
+  scope: physical
+  severity: major
+  status: blocked
+  finding: Suppression-code handling is preserved in scripts, but actual source values and resulting Silver/Gold counts are not executed or evidenced.
+  evidence:
+  - scripts normalize c, z, x, u and k values to NULL
+  - no result set exists for source or target suppression-code counts
+  required_evidence:
+  - source and target counts by suppression code and field
+- id: ISS-006
+  scope: referential
+  severity: major
+  status: pass
+  finding: The current mapping names and relative IRIs match the ontology and semantic-model document names. No ontology meaning change is indicated.
+  evidence:
+  - mapping ontology_ref name matches ontology document name
+  - semantic_model_ref name matches semantic-model document name
+  - concept mappings reference existing semantic field names
+  proposed_change: none without approved source/metric changes
+- id: ISS-007
+  scope: physical
+  severity: major
+  status: blocked
+  finding: Data API exposure of Silver and Gold objects is not evidenced. Schema/table privilege revokes and script comments do not prove Supabase PostgREST exposure.
+  evidence:
+  - scripts revoke PUBLIC privileges
+  - no Supabase exposure catalog or manual result is available
+  required_evidence:
+  - schema/table privilege query
+  - Supabase exposed-schemas and publication configuration evidence
