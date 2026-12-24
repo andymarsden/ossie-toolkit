@@ -1,6 +1,6 @@
 version: 0.3.0.dev0
 name: C4 Assessment Duration Mapping
-description: Maps published C4 assessment-duration observations onto the C4 assessment-duration ontology.
+description: Maps published C4 assessment-duration observations onto the implemented Gold ontology and semantic model.
 ontology_ref:
   name: C4 Assessment Duration Ontology
   iri: ./ontology.yaml
@@ -12,82 +12,99 @@ concept_mappings:
   object_mappings:
   - referent_mappings:
     - relationship: number
-      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.reporting_year
+      expression: REPORTING_YEAR.reporting_year
+
 - concept: England
   object_mappings:
   - referent_mappings:
     - relationship: code
-      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.country_code
+      expression: COUNTRY.country_code
   link_mappings:
   - object_mapping:
       referent_mappings:
       - relationship: code
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.country_code
+        expression: COUNTRY.country_code
     children:
     - object_mapping:
         concept: CountryName
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.country_name
+        expression: COUNTRY.country_name
       relationship: name
+
 - concept: Region
   object_mappings:
   - referent_mappings:
     - relationship: code
-      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.region_code
+      expression: REGION.region_code
   link_mappings:
   - object_mapping:
       referent_mappings:
       - relationship: code
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.region_code
+        expression: REGION.region_code
     children:
     - object_mapping:
         concept: RegionName
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.region_name
+        expression: REGION.region_name
       relationship: name
+
 - concept: HistoricalLocalAuthority
   object_mappings:
   - referent_mappings:
     - relationship: new_code
-      expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.new_local_authority_code
+      expression: HISTORICAL_LOCAL_AUTHORITY.new_la_code
     - relationship: reporting_year
       referent_mappings:
       - relationship: number
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.reporting_year
+        expression: HISTORICAL_LOCAL_AUTHORITY.reporting_year
   link_mappings:
   - object_mapping:
       referent_mappings:
       - relationship: new_code
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.new_local_authority_code
+        expression: HISTORICAL_LOCAL_AUTHORITY.new_la_code
       - relationship: reporting_year
         referent_mappings:
         - relationship: number
-          expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.reporting_year
+          expression: HISTORICAL_LOCAL_AUTHORITY.reporting_year
     children:
     - object_mapping:
         concept: LocalAuthorityOldCode
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.old_local_authority_code
+        expression: HISTORICAL_LOCAL_AUTHORITY.old_la_code
       relationship: old_code
     - object_mapping:
         concept: LocalAuthorityName
-        expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.local_authority_name
+        expression: HISTORICAL_LOCAL_AUTHORITY.local_authority_name
       relationship: name
+
 - concept: GeographicLevelName
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.geographic_level
+  - expression: GEOGRAPHY_LEVEL.geographic_level_code
+
 - concept: BreakdownTopicName
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.breakdown_topic
+  - expression: BREAKDOWN.breakdown_topic
+
 - concept: BreakdownValueName
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.breakdown_value
+  - expression: BREAKDOWN.breakdown_value
+
 - concept: AssessmentCount
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.assessments_completed_count_numeric
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_count
+
 - concept: AssessmentPercentage
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.assessments_completed_percentage_numeric
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_pct
+
 - concept: AssessmentRate
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.assessments_completed_rate_numeric
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.assessments_completed_rate
+
 - concept: DurationDays
   object_mappings:
-  - expression: C4_ASSESSMENT_DURATION_OBSERVATIONS.duration_days_numeric
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.duration_days
+
+- concept: SuppressionCode
+  object_mappings:
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.count_suppression_code
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.rate_suppression_code
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.pct_suppression_code
+  - expression: C4_ASSESSMENT_DURATION_OBSERVATION.days_suppression_code
